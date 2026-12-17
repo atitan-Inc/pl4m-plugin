@@ -1,0 +1,13 @@
+{
+  "name": "pl4m",
+  "displayName": "Platform",
+  "version": "0.1.0",
+  "description": "Publish, share and host artifacts on Platform (pl4m): the pl4m MCP server, a skill for publishing well, and a skill that builds link-in-bio pages.",
+  "author": {
+    "name": "Platform",
+    "url": "https://pl4m.com"
+  },
+  "homepage": "https://pl4m.com",
+  "repository": "https://github.com/tylew/pl4m-plugin",
+  "keywords": ["pl4m", "platform", "publish", "hosting", "artifacts", "mcp", "link-in-bio"]
+}

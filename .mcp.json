@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pl4m": {
+      "type": "http",
+      "url": "https://app.pl4m.com/mcp"
+    }
+  }
+}
