@@ -1,6 +1,6 @@
 ---
 name: pl4m-links
-description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
+description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Standard or Pro), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
 ---
 
 # Link pages with pl4m
@@ -58,7 +58,12 @@ Claude Code).
    artifact). On a Pro owner it's a draft: preview with `get_preview_url`, then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
-6. **Ask before mounting.** Say exactly what will happen: "This puts the page
+6. **Check the plan, then ask before mounting.** Read `list_orgs`: if
+   `may_enable_site` is **false** (Free, or the email isn't confirmed), **stop
+   here**. The one link is the page's address. Tell the user that a public
+   `handle.pl4m.site` address needs Standard or higher, and don't call
+   `mount_artifact` (it is refused with `QUOTA_EXCEEDED`). If it's true, say
+   exactly what will happen: "This puts the page
    at **https://&lt;handle&gt;.pl4m.site/** (or `/links`), readable by anyone on
    the internet. OK?" Check `list_site` first: the built-in index lives at `/`
    by default, and mounting at `/` takes that path over (a route always wins
@@ -66,7 +71,8 @@ Claude Code).
    or move the index with `configure_index`. Only after a yes:
    `mount_artifact(artifact_id, path)`. Then set `page.url` to the public URL,
    rebuild and republish so the canonical/og:url tags are right.
-7. **Hand over**: print the public URL (or the one link if not mounted), the
+7. **Hand over**: print the public URL (or the one link if not mounted, which is
+   always the case on Free), the
    artifact id, where `links.json` lives, and how to update ("tell me what to
    change; I'll edit links.json, rebuild and republish to the same artifact.
    The URL doesn't change").
@@ -93,8 +99,10 @@ page back down with a tool.
   `/work/`. Never use an artifact host (`<code>.pl4m.site`) or an
   `app.pl4m.com/a/<code>` link for a page that's mounted: those are private
   addresses that ask visitors to sign in.
-- External links open in a new tab automatically (the app view frames the
-  page and doesn't let it navigate the top window).
+- External links open in a new tab: `build.mjs` adds `target="_blank"
+  rel="noopener noreferrer"` to every http(s) link. It does that because the
+  app view frames the page without letting it navigate the top window, so a
+  same-tab link to another site would try to load inside the frame.
 - Allowed link schemes: `https:`, `http:`, `mailto:`, `tel:`, `sms:`.
   The schema refuses anything else, `javascript:` included.
 

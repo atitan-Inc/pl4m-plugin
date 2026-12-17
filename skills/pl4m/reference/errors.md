@@ -16,8 +16,8 @@ carries `code`, `message`, `file` / `line` / `column` where they apply, and a
 | `NO_INDEX_HTML` | a directory/archive has no `index.html` at its root | publish the build **output** directory, not the project |
 | `TOO_LARGE` / `TOO_MANY_FILES` | over a size or file-count limit | shrink: compress images, drop source maps, split |
 | `ARCHIVE_INVALID` / `UNSAFE_ARCHIVE_ENTRY` | a corrupt archive / an entry that escapes the root (`../`, absolute) | repack the directory; the CLI packs safely |
-| `QUOTA_EXCEEDED` | a plan limit or a paid feature | read the hint; the user frees space or upgrades. Not retryable |
-| `RATE_LIMITED` | publish burst (30/min per credential) or hourly cap per owner | wait as the hint says (60 s is safe), then retry once |
+| `QUOTA_EXCEEDED` | a plan limit (account storage, artifact count) or a feature the plan lacks: mounting on a site or claiming a handle on Free ("may not publish to a site on the free tier"), a custom domain below Pro | read the hint; the user frees space or upgrades. Not retryable. On a mount: stop at the one link |
+| `RATE_LIMITED` | the per-minute publish limit (30 per credential and per owner) or the hourly cap per owner; the message names which | per-minute: wait 60 s and retry once (the hint only says "wait a few seconds", and the `Retry-After` value doesn't reach MCP results). Hourly ("publishes an hour"): stop and tell the user; it resets within the hour |
 | `UNAUTHORIZED` | the connector isn't signed in, or its sign-in was revoked | ask the user to reconnect the `pl4m` server (`/mcp` in Claude Code) |
 | `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write` |
 | `NOT_FOUND` | no such thing **for this credential** (also the answer for someone else's) | check the id; for site paths, the hint lists the paths that exist |
@@ -37,7 +37,7 @@ carries `code`, `message`, `file` / `line` / `column` where they apply, and a
 | `ABSOLUTE_ASSET_PATH` | fine on the artifact's own host, **will block a mount** |
 | `CLAUDE_API_CALL` | `window.claude.complete` won't work outside Claude |
 | `ARTIFACT_STORAGE` | the page stores data: shared data is visible to every reader; who may write is the Share dialog's "Saved data" setting |
-| `SKIPPED_FILES` | one per path a directory publish left out (dotfiles, keys, outside the directory) |
+| `SKIPPED_FILES` | one per path a directory publish left out (dotfiles, keys, outside the directory). Only from a local stdio server; the remote server can't publish a directory, and the CLI prints these to stderr instead |
 
 ## Not a code: `taken_down`
 
