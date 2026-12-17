@@ -1,0 +1,2 @@
+{ "version": 1, "page": { "title": "x" }, "profile": { "name": "x" },
+  "sections": [ { "blocks": [ { "type": "iframe", "url": "https://example.com" } ] } ] }

@@ -1,0 +1,15 @@
+{
+  "name": "pl4m-plugin-dev",
+  "private": true,
+  "description": "Dev checks for the pl4m plugin. Nothing here ships to users: the plugin itself has no dependencies.",
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate-templates.mjs",
+    "build-templates": "for t in minimal creator business portfolio; do node skills/pl4m-links/scripts/build.mjs skills/pl4m-links/templates/$t/links.json; done",
+    "screenshots": "node tools/screenshots.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "playwright-core": "^1.57.0"
+  }
+}

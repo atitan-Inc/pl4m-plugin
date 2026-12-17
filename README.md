@@ -1,2 +1,92 @@
 # pl4m-plugin
-Platform (pl4m) plugin for Claude Code and other agents: MCP config + skills
+
+The **Platform (pl4m)** plugin for Claude Code and other agents: the pl4m MCP
+server, plus two skills that teach an agent to use it well.
+
+| | |
+|---|---|
+| `.mcp.json` | the `pl4m` MCP server: `https://app.pl4m.com/mcp`. You sign in with OAuth when first used. **No token or key lives in this repo, or in your config** |
+| `skills/pl4m/` | the general skill: choosing what to publish, draft vs release, sharing (private by default), sites and the one step that makes something public, artifact storage, reading errors and limits, the CLI fallback |
+| `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
+
+## Install in Claude Code
+
+```
+/plugin marketplace add tylew/pl4m-plugin
+/plugin install pl4m@pl4m
+```
+
+or from a shell:
+
+```sh
+claude plugin marketplace add tylew/pl4m-plugin
+claude plugin install pl4m@pl4m
+```
+
+On Claude Code 2.1.275 or later it's one step:
+`/plugin install pl4m --marketplace tylew/pl4m-plugin`.
+
+Then run `/mcp`, pick **pl4m**, and sign in. Ask for something like "publish
+this page to pl4m" or "make me a link-in-bio page". The skills load on their own.
+
+## Other agents (same URL, no key)
+
+The server is a standard remote MCP server (Streamable HTTP) that discovers
+OAuth from the server itself. Point any MCP client at the same URL:
+
+- **Cursor**: the entry lands in `~/.cursor/mcp.json`:
+  ```json
+  { "mcpServers": { "pl4m": { "url": "https://app.pl4m.com/mcp" } } }
+  ```
+  then sign in from Cursor's MCP settings.
+- **VS Code**: an HTTP server (Streamable HTTP):
+  ```json
+  { "servers": { "pl4m": { "type": "http", "url": "https://app.pl4m.com/mcp" } } }
+  ```
+- **claude.ai / Claude Desktop / Cowork**: add a custom connector with the URL
+  `https://app.pl4m.com/mcp`. On Team and Enterprise an owner adds it once for
+  the organisation.
+- **ChatGPT**: Plugins → **+** → *Add custom MCP server* (desktop: Settings →
+  MCP servers, type Streamable HTTP), name `pl4m`, the URL above, and sign-in
+  method **OAuth**. On ChatGPT web this is a Business / Enterprise / Edu feature.
+- **Codex**: `url = "https://app.pl4m.com/mcp"` under the server in `~/.codex/config.toml`.
+- **Gemini CLI**: `gemini mcp add --transport http pl4m https://app.pl4m.com/mcp`
+  (`httpUrl`, not `url`; it writes to the project's settings unless you pass a scope).
+- **Anything else**: a remote/HTTP MCP server at `https://app.pl4m.com/mcp`.
+
+The Platform app's **Connect agents** page generates the exact snippet for
+each client. The skills are plain Markdown (`skills/*/SKILL.md` plus their
+`reference/` files), so any agent that reads instructions can use them: copy
+the folder into its skills or instructions directory.
+
+## Without MCP: the CLI
+
+```sh
+npx @pl4m/cli login --token     # paste a personal API token on stdin
+npx @pl4m/cli publish dist/
+```
+
+The CLI publishes built directories, which a remote MCP server can't read from
+your disk.
+
+## Developing this plugin
+
+```sh
+claude plugin validate .                 # manifests, skills, MCP config
+npm install                              # dev-only: ajv, playwright-core
+npm run build-templates                  # links.json -> index.html for each template
+npm run validate                         # Ajv + build.mjs agree on every template and fixture
+npm run screenshots                      # headless Chromium under pl4m's CSP -> docs/screenshots/
+```
+
+The plugin itself has no dependencies; `package.json` is only for these checks.
+
+| minimal | creator | business | portfolio |
+|---|---|---|---|
+| ![](docs/screenshots/minimal-phone.png) | ![](docs/screenshots/creator-phone.png) | ![](docs/screenshots/business-phone.png) | ![](docs/screenshots/portfolio-phone.png) |
+
+## Privacy
+
+The plugin sends nothing anywhere by itself. It connects your agent to the
+`pl4m` MCP server, Platform's own service at `app.pl4m.com`, and Platform's
+terms and privacy policy apply to what you publish there.

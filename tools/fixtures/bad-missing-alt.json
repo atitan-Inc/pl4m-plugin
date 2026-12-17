@@ -1,0 +1,2 @@
+{ "version": 1, "page": { "title": "x" }, "profile": { "name": "x", "avatar": { "src": "https://example.com/a.png" } },
+  "sections": [ { "blocks": [ { "type": "text", "text": "hi" } ] } ] }

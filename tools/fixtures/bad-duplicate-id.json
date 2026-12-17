@@ -1,0 +1,2 @@
+{ "version": 1, "page": { "title": "x" }, "profile": { "name": "x" },
+  "sections": [ { "blocks": [ { "type": "link", "id": "a", "label": "A", "url": "https://example.com/a" }, { "type": "link", "id": "a", "label": "B", "url": "https://example.com/b" } ] } ] }
