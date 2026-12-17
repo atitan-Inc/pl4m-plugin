@@ -13,7 +13,8 @@ for email capture. Explain both to the user before you turn anything on.
 The build then adds a small script. On each click of anything with an `id`
 (links, embeds, products, booking/tip/subscribe rows, the map button) it
 increments `clicks/<id>` in the page's **shared** store. A **Link stats**
-button appears in the footer when the store is reachable, and pressing it
+button appears in the footer whenever the store is reachable (on the one link,
+even before visitors may write), and pressing it
 shows a count badge on each link. Publishing such a page returns the
 `ARTIFACT_STORAGE` warning. That's expected.
 
@@ -29,7 +30,10 @@ Tell the user all four of these:
    **Saved data** starts at *editors* (on Free: only the owner). For counts from
    the public, set it to *anyone with the link* **and** set general access to
    *Anyone with the link*. There's no tool for either; the user does it. Until
-   then, nothing is counted.
+   then, nothing is counted, and nothing tells the visitor: the **Link stats**
+   button still appears (readers may read the store), but every count stays
+   empty. Verified on a local stack: four visitor clicks at the default level
+   stored nothing, and the same clicks after widening stored `3` and `1`.
 3. **Counts are public to anyone who can open the page.** Shared data is
    readable by every reader, and the Link stats button only shows what any
    reader could read. Fine for click totals, not for anything sensitive.
@@ -56,5 +60,6 @@ Until they are:
 
 Collected-email capture is **coming soon**, pending storage rules. Don't build a
 workaround in `custom.js`: posting to a third-party endpoint is blocked by the
-page's CSP (`connect-src 'self'`, `form-action 'none'`), and storing it in the
+page's CSP (`connect-src` is the page's origin plus a few script CDNs;
+`form-action 'none'`), and storing it in the
 shared store leaks it.

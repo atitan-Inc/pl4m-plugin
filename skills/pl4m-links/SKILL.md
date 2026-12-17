@@ -106,8 +106,10 @@ pl4m serves every page with a strict CSP. The templates are built around it:
   Maps can't be embedded as players. `embed` and `map` blocks are rich cards
   that open the content on its own site (YouTube thumbnails are filled in
   automatically). Don't promise an inline player.
-- **No form posts** (`form-action 'none'`) and **no fetch to other sites**
-  (`connect-src 'self'`): the `contact` block opens the visitor's mail app;
+- **No form posts** (`form-action 'none'`) and **no fetch to arbitrary
+  sites** (`connect-src` is the page's own origin plus a handful of script CDNs
+  such as cdnjs, jsdelivr and unpkg: not a feed host, not a newsletter
+  provider): the `contact` block opens the visitor's mail app;
   `subscribe` links to the user's newsletter provider; a `post` block is
   captured at build time (`latest-post.mjs`), so refreshing it means a rebuild
   and a republish.

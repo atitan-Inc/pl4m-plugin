@@ -21,8 +21,10 @@ const out = join(root, "docs/screenshots");
 mkdirSync(out, { recursive: true });
 
 // The site-page policy: buildCsp() minus frame-ancestors (a site route carries
-// none). SCRIPT_CDNS and the runtime origin are omitted: these pages load no
-// third-party script, so leaving them out only makes the check stricter.
+// none). SCRIPT_CDNS and the runtime origin are omitted from script/style/
+// connect/font-src: these pages load no third-party script, so leaving them
+// out only makes the check stricter. (The real header, read off a local
+// stack's site route, is in docs/verification/local-stack-run.log.)
 const CSP = [
   "default-src 'none'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",

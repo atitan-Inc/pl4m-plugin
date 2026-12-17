@@ -3,7 +3,8 @@
 //
 //   node latest-post.mjs https://example.com/feed.xml [--id latest-post] [--label "Latest post"]
 //
-// The page itself cannot fetch a feed (pl4m's CSP is `connect-src 'self'`),
+// The page itself cannot fetch a feed (pl4m's CSP `connect-src` allows only
+// the page's own origin and a few script CDNs),
 // so the post is captured here, at build time, and refreshed by running this
 // again and republishing. No dependencies; a regex reader that handles the
 // common RSS 2.0 and Atom shapes. Check what it prints before you use it.
