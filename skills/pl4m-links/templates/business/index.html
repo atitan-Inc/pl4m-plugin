@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northside Bakery</title>
+<meta name="description" content="Sourdough, pastries and coffee in Portland. Hours, directions, pre-orders and catering.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Northside Bakery">
+<meta property="og:description" content="Sourdough, pastries and coffee in Portland. Hours, directions, pre-orders and catering.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbf7f0">
+<meta name="generator" content="pl4m-links 1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A5%90%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap">
+<style>:root{--bg:#fbf7f0;--surface:#ffffff;--text:#2b1d10;--muted:#6b4f35;--accent:#9a3412;--accent-text:#ffffff;--border:#eadfce;--radius:14px;--card-radius:18px;--width:46rem;--font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--font-heading:"Fraunces", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--page-bg:#fbf7f0}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:#fbf7f0}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--page-bg)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg img,.bg video{width:100%;height:100%;object-fit:cover}
+.bg::after{content:"";position:absolute;inset:0;background:#fbf7f0;opacity:0.6}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem;border-radius:8px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.page{width:100%;max-width:var(--width);margin:0 auto;padding:clamp(2rem,6vw,4rem) 1.25rem 3rem}
+.profile{text-align:center;margin-bottom:1.75rem}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1rem;border:3px solid var(--surface);background:var(--surface)}
+h1{font:700 clamp(1.5rem,5vw,1.9rem)/1.2 var(--font-heading);margin:0 0 .25rem;letter-spacing:-.01em}
+.tagline{margin:0;color:var(--muted);font-weight:500}
+.location{margin:.25rem 0 0;color:var(--muted);font-size:.9rem;display:inline-flex;align-items:center;gap:.25rem}
+.bio{margin:.75rem auto 0;max-width:32rem;color:var(--text)}
+.bio p,.prose p{margin:0 0 .6em}.bio p:last-child,.prose p:last-child{margin-bottom:0}
+.prose a,.bio a{text-decoration-thickness:1px;text-underline-offset:3px}
+.socials ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;margin:1rem 0 0;padding:0}
+.social{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--text);transition:transform .15s}
+.social:hover{transform:translateY(-2px)}
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:16px;height:16px;vertical-align:-3px}
+section{margin:0 0 1.75rem}
+section>h2{font:600 .8rem/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem;text-align:left}
+.blocks{display:grid;gap:.75rem}
+.blocks.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blocks.cards{grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.blocks.grid,.blocks.cards{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}}
+.blocks.grid>.block-text,.blocks.grid>.block-contact,.blocks.grid>.block-faq,.blocks.grid>.block-hours,.blocks.grid>.block-gallery{grid-column:1/-1}
+h3{font:600 1.05rem/1.3 var(--font-heading);margin:0 0 .5rem;display:flex;align-items:center;gap:.4rem}
+.btn{display:flex;align-items:center;justify-content:flex-start;gap:.75rem;min-height:56px;padding:.8rem 1.1rem;border-radius:var(--radius);text-decoration:none;font-weight:600;text-align:left;transition:transform .15s,box-shadow .15s,background-color .15s;position:relative;border:2px solid transparent;font-family:inherit;font-size:1rem;cursor:pointer;width:100%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-text{display:flex;flex-direction:column;min-width:0}
+.btn-desc{font-weight:400;font-size:.85rem;opacity:.85}
+.btn.has-thumb{justify-content:flex-start;text-align:left;padding-left:.5rem}
+.btn.has-thumb .btn-text{flex:1;padding-right:44px;text-align:center}
+.btn-thumb{width:44px;height:44px;border-radius:calc(var(--radius) / 1.6);object-fit:cover;flex:none}
+.btn-solid,.style-filled .btn{background:var(--accent);color:var(--accent-text)}
+.style-outline .btn{background:transparent;color:var(--text);border-color:var(--text)}
+.style-outline .btn:hover{background:var(--text);color:var(--bg)}
+.style-soft .btn{background:var(--surface);color:var(--text)}
+.style-shadow .btn{background:var(--surface);color:var(--text);border-color:var(--text);box-shadow:4px 4px 0 var(--text)}
+.style-shadow .btn:hover{box-shadow:6px 6px 0 var(--text)}
+.style-glass .btn{background:color-mix(in srgb,var(--surface) 22%,transparent);color:var(--text);border-color:color-mix(in srgb,var(--text) 25%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.style-filled .btn.btn-solid,.btn.btn-solid{background:var(--accent);color:var(--accent-text);border-color:transparent;box-shadow:none}
+.is-highlight .btn{outline:2px solid var(--accent);outline-offset:3px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:6px}}
+.card{display:block;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--card-radius);overflow:hidden;text-decoration:none}
+a.card{transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
+.pad{padding:1rem 1.1rem}
+.media{display:block;width:100%;height:auto;aspect-ratio:var(--ratio,16/10);object-fit:cover;background:var(--border)}
+figure{margin:0}
+figcaption{padding:.6rem .9rem;font-size:.9rem;color:var(--muted)}
+.gallery{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.gallery{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}}
+.gallery figure{border-radius:calc(var(--card-radius) - 6px);overflow:hidden;background:var(--surface)}
+.gallery .media{--ratio:1/1}
+.embed{display:flex;flex-direction:column}
+.embed-media{position:relative;display:block}
+.embed-play{position:absolute;inset:0;display:grid;place-items:center}
+.embed-play .icon{width:56px;height:56px;padding:14px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;fill:#fff;stroke:none}
+.embed-text,.product-body,.post-body{display:flex;flex-direction:column;gap:.2rem;padding:.85rem 1rem 1rem}
+.embed-title,.product-title,.post-title,.feature-title{font-weight:650}
+.embed-sub,.product-desc,.post-excerpt,.feature-desc,.eyebrow{color:var(--muted);font-size:.9rem}
+.eyebrow{display:flex;align-items:center;gap:.35rem;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;font-weight:600}
+.product-media{position:relative;display:block}
+.product-media .media{--ratio:4/3}
+.badge{position:absolute;top:.6rem;left:.6rem;background:var(--accent);color:var(--accent-text);font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:999px}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem}
+.price{font-weight:700;font-size:1.05rem}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:.35rem .9rem;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:600;font-size:.9rem;text-decoration:none;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.feature{display:flex;align-items:center;gap:.85rem;padding:.9rem 1rem}
+.feature-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.feature-icon{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--bg);color:var(--text)}
+.post{display:flex;flex-direction:column}
+.post-media .media{--ratio:2/1}
+.countdown{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1rem}
+.cd-label{color:var(--muted);font-size:.9rem}
+.cd-clock{font:700 1.6rem/1.2 var(--font-heading);font-variant-numeric:tabular-nums}
+details{padding:0 1rem;margin-bottom:.5rem}
+summary{cursor:pointer;padding:.9rem 0;font-weight:600;list-style-position:inside}
+details .prose{padding:0 0 1rem;color:var(--text)}
+dl{margin:0;display:grid;gap:.35rem}
+dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--border);padding:.3rem 0}
+dt{font-weight:600}dd{margin:0;color:var(--muted);text-align:right}
+address{font-style:normal}
+.fineprint{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
+.contact{display:grid;gap:.4rem}
+.contact label{font-size:.85rem;font-weight:600}
+.contact input,.contact textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.65rem .75rem;width:100%}
+.contact .btn{margin-top:.5rem}
+.block-text.is-center{text-align:center}
+.foot{margin-top:2.5rem;text-align:center;font-size:.85rem;color:var(--muted)}
+.foot .prose{margin-bottom:.5rem}
+.stats-toggle{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.25rem}
+.pl4m-count{position:absolute;top:-.55rem;right:-.4rem;min-width:1.6rem;padding:.1rem .45rem;border-radius:999px;background:var(--text);color:var(--bg);font-size:.75rem;font-weight:700;line-height:1.3;text-align:center;pointer-events:none}
+[data-link-id]{position:relative}
+.layout-split .page{max-width:72rem}
+@media (min-width:960px){.layout-split .page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem;align-items:start}.layout-split .profile{position:sticky;top:3rem;text-align:left;margin:0}.layout-split .avatar{margin:0 0 1rem;width:128px;height:128px}.layout-split .bio{margin-left:0}.layout-split .socials ul{justify-content:flex-start}.layout-split section>h2{text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover,a.card:hover,.social:hover{transform:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="layout-split style-filled">
+<a class="skip" href="#links">Skip to links</a>
+
+<main class="page">
+<header class="profile">
+<img class="avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzgzNTBmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9Ijc0IiBmaWxsPSIjZmZmZmZmIj5OQjwvdGV4dD48L3N2Zz4=" alt="Northside Bakery logo" width="96" height="96" fetchpriority="high" decoding="async">
+<h1>Northside Bakery</h1>
+<p class="tagline">Sourdough &amp; coffee since 2014</p>
+<p class="location"><svg class="icon icon-sm" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Portland, OR</p>
+<div class="bio"><p>Naturally leavened bread, baked every morning. Pre-order for pickup, or book us for your event.</p></div>
+<nav class="socials" aria-label="Social links"><ul><li><a class="social" href="https://instagram.com/example" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg></a></li><li><a class="social" href="https://facebook.com/example" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a class="social" href="tel:+15035550100" aria-label="Phone" title="Phone"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></li><li><a class="social" href="mailto:hello@example.com" aria-label="Email" title="Email"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li></ul></nav>
+</header>
+<div class="content" id="links">
+
+<section><div class="blocks list"><div class="block block-booking"><a class="card feature" href="https://example.com/preorder" target="_blank" rel="noopener noreferrer" data-link-id="preorder"><svg class="icon feature-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="feature-text"><span class="feature-title">Pre-order for pickup</span><span class="feature-desc">Order by 6pm for next morning</span></span><span class="chip">Book</span></a></div>
+<div class="block block-booking"><a class="card feature" href="https://cal.example.com/northside/catering" target="_blank" rel="noopener noreferrer" data-link-id="catering"><svg class="icon feature-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="feature-text"><span class="feature-title">Book catering</span><span class="feature-desc">Weddings, offices, parties</span></span><span class="chip">Book</span></a></div></div></section>
+<section aria-labelledby="s-1"><h2 id="s-1">Visit</h2><div class="blocks cards" style="--cols:2"><div class="block block-hours card pad"><h3><svg class="icon icon-sm" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Hours</h3><dl><div><dt>Mon</dt><dd>Closed</dd></div><div><dt>Tue – Fri</dt><dd>7:00 – 15:00</dd></div><div><dt>Sat – Sun</dt><dd>8:00 – 14:00</dd></div></dl><p class="fineprint">Holiday hours: closed Dec 25–26.</p></div>
+<div class="block block-map card"><div class="pad"><h3><svg class="icon icon-sm" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Find us</h3><address>1234 N Example St<br>Portland, OR 97217</address><div class="row"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Northside%20Bakery%20Portland" target="_blank" rel="noopener noreferrer" data-link-id="directions">Google Maps</a><a class="chip" href="https://maps.apple.com/?q=Northside%20Bakery%20Portland" target="_blank" rel="noopener noreferrer">Apple Maps</a></div></div></div></div></section>
+<section aria-labelledby="s-2"><h2 id="s-2">This week</h2><div class="blocks cards" style="--cols:2"><div class="block block-product"><a class="card product" href="https://example.com/preorder#country" target="_blank" rel="noopener noreferrer" data-link-id="country-loaf"><span class="product-media"><img class="media" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDk3NzA2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTI0MDBlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxNDQiIGN5PSIxMjUuOTk5OTk5OTk5OTk5OTkiIHI9Ijc5LjIiIGZpbGw9IiNmZGU2OGEiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjM0NS41OTk5OTk5OTk5OTk5NyIgY3k9IjI0NC44IiByPSIxMDgiIGZpbGw9IiNmZGU2OGEiIG9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==" alt="A round sourdough loaf on a wooden board" loading="lazy" decoding="async"></span><span class="product-body"><span class="product-title">Country loaf</span><span class="product-desc">Our everyday sourdough.</span><span class="product-foot"><span class="price">$9.00</span><span class="chip">Pre-order</span></span></span></a></div>
+<div class="block block-product"><a class="card product" href="https://example.com/preorder#croissants" target="_blank" rel="noopener noreferrer" data-link-id="croissant-box"><span class="product-media"><img class="media" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxNDQiIGN5PSIxMjUuOTk5OTk5OTk5OTk5OTkiIHI9Ijc5LjIiIGZpbGw9IiNmZmY3ZWQiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjM0NS41OTk5OTk5OTk5OTk5NyIgY3k9IjI0NC44IiByPSIxMDgiIGZpbGw9IiNmZmY3ZWQiIG9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==" alt="A box of six croissants" loading="lazy" decoding="async"><span class="badge">Weekends</span></span><span class="product-body"><span class="product-title">Croissant box (6)</span><span class="product-desc">Butter, almond and chocolate.</span><span class="product-foot"><span class="price">$24.00</span><span class="chip">Pre-order</span></span></span></a></div></div></section>
+<section aria-labelledby="s-3"><h2 id="s-3">Questions</h2><div class="blocks list"><div class="block block-faq"><details class="card"><summary>Do you have gluten-free options?</summary><div class="prose"><p>We bake a gluten-free loaf on Saturdays. Our kitchen handles wheat, so it is not suitable for coeliacs.</p></div></details><details class="card"><summary>Can I order a custom cake?</summary><div class="prose"><p>Yes, with 5 days&#39; notice. Use <strong>Book catering</strong> or email us.</p></div></details></div>
+<div class="block block-contact card pad"><h3>Get in touch</h3>
+<form class="contact" data-email="hello@example.com" data-subject="Hello from your website" novalidate>
+<label for="c-contact-name">Your name</label><input id="c-contact-name" name="name" autocomplete="name">
+<label for="c-contact-msg">Message</label><textarea id="c-contact-msg" name="message" rows="4" required></textarea>
+<button class="btn btn-solid" type="submit">Write the email</button>
+<p class="fineprint">Opens your mail app with this filled in. Nothing is stored here. Or email <a href="mailto:hello@example.com?subject=Hello%20from%20your%20website">hello@example.com</a>.</p>
+</form></div></div></section>
+
+<footer class="foot"><div class="prose"><p>Northside Bakery · 1234 N Example St · (503) 555-0100</p></div><p>Made with <a href="https://pl4m.com" target="_blank" rel="noopener noreferrer">Platform</a></p></footer>
+</div>
+</main>
+<script type="application/json" id="pl4m-links-config">{"$schema":"../../reference/links.schema.json","version":1,"page":{"title":"Northside Bakery","description":"Sourdough, pastries and coffee in Portland. Hours, directions, pre-orders and catering.","favicon":"🥐"},"profile":{"name":"Northside Bakery","tagline":"Sourdough & coffee since 2014","location":"Portland, OR","bio":"Naturally leavened bread, baked every morning. Pre-order for pickup, or book us for your event.","avatar":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzgzNTBmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9Ijc0IiBmaWxsPSIjZmZmZmZmIj5OQjwvdGV4dD48L3N2Zz4=","alt":"Northside Bakery logo"}},"socials":[{"network":"instagram","url":"https://instagram.com/example"},{"network":"facebook","url":"https://facebook.com/example"},{"network":"phone","url":"tel:+15035550100"},{"network":"email","url":"mailto:hello@example.com"}],"socialsPosition":"top","layout":"split","theme":{"colors":{"background":"#fbf7f0","surface":"#ffffff","text":"#2b1d10","muted":"#6b4f35","accent":"#9a3412","accentText":"#ffffff","border":"#eadfce"},"font":{"body":"Inter","heading":"Fraunces","google":true},"buttons":{"style":"filled","radius":"rounded","align":"left"},"width":"regular"},"sections":[{"blocks":[{"type":"booking","id":"preorder","label":"Pre-order for pickup","description":"Order by 6pm for next morning","url":"https://example.com/preorder"},{"type":"booking","id":"catering","label":"Book catering","description":"Weddings, offices, parties","url":"https://cal.example.com/northside/catering"}]},{"heading":"Visit","layout":"cards","columns":2,"blocks":[{"type":"hours","id":"hours","rows":[{"days":"Mon","hours":"Closed"},{"days":"Tue – Fri","hours":"7:00 – 15:00"},{"days":"Sat – Sun","hours":"8:00 – 14:00"}],"note":"Holiday hours: closed Dec 25–26."},{"type":"map","id":"directions","title":"Find us","address":"1234 N Example St\nPortland, OR 97217","query":"Northside Bakery Portland"}]},{"heading":"This week","layout":"cards","columns":2,"blocks":[{"type":"product","id":"country-loaf","title":"Country loaf","description":"Our everyday sourdough.","price":9,"currency":"USD","image":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDk3NzA2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTI0MDBlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxNDQiIGN5PSIxMjUuOTk5OTk5OTk5OTk5OTkiIHI9Ijc5LjIiIGZpbGw9IiNmZGU2OGEiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjM0NS41OTk5OTk5OTk5OTk5NyIgY3k9IjI0NC44IiByPSIxMDgiIGZpbGw9IiNmZGU2OGEiIG9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==","alt":"A round sourdough loaf on a wooden board"},"url":"https://example.com/preorder#country","cta":"Pre-order"},{"type":"product","id":"croissant-box","title":"Croissant box (6)","description":"Butter, almond and chocolate.","price":24,"currency":"USD","image":{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNDgwIDM2MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIxNDQiIGN5PSIxMjUuOTk5OTk5OTk5OTk5OTkiIHI9Ijc5LjIiIGZpbGw9IiNmZmY3ZWQiIG9wYWNpdHk9Ii4zNSIvPjxjaXJjbGUgY3g9IjM0NS41OTk5OTk5OTk5OTk5NyIgY3k9IjI0NC44IiByPSIxMDgiIGZpbGw9IiNmZmY3ZWQiIG9wYWNpdHk9Ii4yNSIvPjwvc3ZnPg==","alt":"A box of six croissants"},"url":"https://example.com/preorder#croissants","cta":"Pre-order","badge":"Weekends"}]},{"heading":"Questions","blocks":[{"type":"faq","items":[{"q":"Do you have gluten-free options?","a":"We bake a gluten-free loaf on Saturdays. Our kitchen handles wheat, so it is not suitable for coeliacs."},{"q":"Can I order a custom cake?","a":"Yes, with 5 days' notice. Use **Book catering** or email us."}]},{"type":"contact","id":"contact","email":"hello@example.com","subject":"Hello from your website"}]}],"footer":{"text":"Northside Bakery · 1234 N Example St · (503) 555-0100"}}</script>
+<script>(function(){
+var now=Date.now();
+function when(v){return v?Date.parse(v.length===10?v+"T00:00:00":v):NaN}
+document.querySelectorAll("[data-start],[data-end]").forEach(function(el){
+  var s=when(el.getAttribute("data-start")),e=when(el.getAttribute("data-end"));
+  el.hidden=(!isNaN(s)&&now<s)||(!isNaN(e)&&now>=e);
+});
+document.querySelectorAll(".cd-clock").forEach(function(el){
+  var to=when(el.getAttribute("data-to"));
+  function tick(){var d=to-Date.now();if(d<=0){el.textContent=el.getAttribute("data-ended");return}
+    var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+    el.textContent=(days?days+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    setTimeout(tick,1000)}
+  tick();
+});
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".bg video").forEach(function(v){v.removeAttribute("autoplay");v.pause()});
+document.querySelectorAll("form.contact").forEach(function(f){
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var msg=f.elements.message.value.trim();
+    if(!msg){f.elements.message.focus();return}
+    var name=f.elements.name.value.trim();
+    var url="mailto:"+f.getAttribute("data-email")+"?subject="+encodeURIComponent(f.getAttribute("data-subject")||("Hello"+(name?" from "+name:"")))+"&body="+encodeURIComponent(msg+(name?"\n\n"+name:""));
+    if(window.top===window)location.href=url;else window.open(url,"_blank");
+  });
+});
+})();</script>
+
+
+</body>
+</html>

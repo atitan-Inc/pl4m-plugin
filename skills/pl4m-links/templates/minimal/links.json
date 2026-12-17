@@ -1,0 +1,93 @@
+{
+  "$schema": "../../reference/links.schema.json",
+  "version": 1,
+  "page": {
+    "title": "Sam Rivera",
+    "description": "Writer and editor. Links to my work, newsletter and contact.",
+    "favicon": "✏️"
+  },
+  "profile": {
+    "name": "Sam Rivera",
+    "tagline": "Writer & editor",
+    "bio": "Essays on cities, food and the people who make both. Currently editing *The Long Table*.",
+    "avatar": {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzc0MTUxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9Ijc0IiBmaWxsPSIjZmZmZmZmIj5TUjwvdGV4dD48L3N2Zz4=",
+      "alt": "Sam Rivera"
+    }
+  },
+  "socials": [
+    {
+      "network": "instagram",
+      "url": "https://instagram.com/example"
+    },
+    {
+      "network": "x",
+      "url": "https://x.com/example"
+    },
+    {
+      "network": "substack",
+      "url": "https://example.substack.com"
+    },
+    {
+      "network": "email",
+      "url": "mailto:hello@example.com"
+    }
+  ],
+  "theme": {
+    "colors": {
+      "background": "#ffffff",
+      "surface": "#f4f4f5",
+      "text": "#18181b",
+      "muted": "#52525b",
+      "accent": "#18181b",
+      "accentText": "#ffffff",
+      "border": "#e4e4e7"
+    },
+    "buttons": {
+      "style": "outline",
+      "radius": "pill"
+    }
+  },
+  "sections": [
+    {
+      "blocks": [
+        {
+          "type": "link",
+          "id": "latest-essay",
+          "label": "Latest essay: The Last Diner on 4th",
+          "url": "https://example.com/essays/last-diner",
+          "pinned": true
+        },
+        {
+          "type": "link",
+          "id": "newsletter",
+          "label": "Newsletter",
+          "description": "Every other Sunday",
+          "url": "https://example.substack.com",
+          "icon": "mail"
+        },
+        {
+          "type": "link",
+          "id": "book",
+          "label": "The Long Table (pre-order)",
+          "url": "https://example.com/long-table",
+          "icon": "book"
+        },
+        {
+          "type": "link",
+          "id": "portfolio",
+          "label": "Selected writing",
+          "url": "https://example.com/writing",
+          "icon": "pen"
+        },
+        {
+          "type": "link",
+          "id": "contact",
+          "label": "Commissions & editing",
+          "url": "mailto:hello@example.com",
+          "icon": "chat"
+        }
+      ]
+    }
+  ]
+}
