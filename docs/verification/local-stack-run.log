@@ -1,0 +1,23 @@
+$ node build.mjs templates/creator/links.json -o index.html  (exit 0)
+<plugin>/skills/pl4m-links/templates/creator/links.json: valid -> <out>/index.html (30.9 KiB)
+tools/list (16): publish_artifact, list_artifacts, get_artifact, list_versions, release_version, rollback, share, revoke_share, list_orgs, get_preview_url, mount_artifact, unmount, move_route, list_site, configure_index, get_site_url
+list_orgs -> {"owners":[{"id":"<uuid>","kind":"user","tier":"free","role":"owner","is_personal":true,"releases_on_publish":true,"may_claim_handle":true,"may_enable_site":true}],"ok":true}
+publish_artifact -> ok=true artifact_id=<uuid> code=ndrjnj3721g5w322 released=true taken_down=false url=http://localhost:12190/a/ndrjnj3721g5w322 warnings=["ARTIFACT_STORAGE"]
+get_preview_url -> http://localhost:12190/a/ndrjnj3721g5w322
+visitor opens the one link while Restricted -> artifact frame present: false
+PUT /v1/artifacts/{id}/general-access {access: anyone_with_link} -> 200 {"access":"anyone_with_link","permission":"view","expires_at":null}
+GET  /v1/artifacts/{id}/db-settings -> 200 {"write_level":"editors","effective_write_level":"editors","storage_enabled":true}
+visitor, Saved data at default: page rendered (new-tab popups so far: 4) in the app view frame; Link stats toggle visible=true; clicked neon-static x3, tee x1; page errors=0
+store read clicks/* after visitor clicks at the default level -> {}
+PUT /v1/artifacts/{id}/db-settings {write_level: link} -> 200 {"write_level":"link","effective_write_level":"link","storage_enabled":true}
+visitor, Saved data = link: page rendered (new-tab popups so far: 8) in the app view frame; Link stats toggle visible=true; clicked neon-static x3, tee x1; page errors=0
+visitor presses "Link stats" -> badges {"neon-static":3,"tee":1}
+store read clicks/* (independent of the page) -> {"neon-static":3,"tee":1}
+list_site (before handle) -> site.url=null routes=[] index={"enabled":true,"path":"/"}
+claimed handle 'juno-mxr00clka8w2'; list_site -> site.url=http://juno-mxr00clka8w2.localhost:15811/ audience=public index={"enabled":true,"path":"/"}
+mount_artifact(path="/") -> {"id":"<uuid>","site_id":"<uuid>","path":"/","artifact_id":"<uuid>","artifact_code":"ndrjnj3721g5w322","artifact_title":"Juno Park — music, videos, merch","created_by":"<uuid>","created_at":"2026-12-17T03:27:10.338806Z","updated_at":"2026-12-17T03:27:10.338806Z","ok":true}
+list_site (after) -> routes=[{"path":"/","artifact_id":"<uuid>"}]
+GET http://juno-mxr00clka8w2.localhost:15811/ (no credential) -> 200, content-security-policy: default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://code.jquery.com https://unpkg.com http://127.0.0.1:15812; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://code.jquery.com https://unpkg.com https://fonts.googleapis.com http://127.0.0.1:15812; connect-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://code.jquery.com https://unpkg.com http://127.0.0.1:15812; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://cdn.tailwindcss.com https://code.jquery.com https://unpkg.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'
+  served page has the pl4m-links generator tag: true; shim tag present: true
+browser at http://juno-mxr00clka8w2.localhost:15811/: claude.use("db") -> null; Link stats toggle visible=false; page errors=0
+store read after 2 clicks on the SITE page -> {"neon-static":3,"tee":1} (unchanged = not counted on a site path)
