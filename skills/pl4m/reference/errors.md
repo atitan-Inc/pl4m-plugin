@@ -17,18 +17,39 @@ carries `code`, `message`, `file` / `line` / `column` where they apply, and a
 | `TOO_LARGE` / `TOO_MANY_FILES` | over a size or file-count limit | shrink: compress images, drop source maps, split |
 | `ARCHIVE_INVALID` / `UNSAFE_ARCHIVE_ENTRY` | a corrupt archive / an entry that escapes the root (`../`, absolute) | repack the directory; the CLI packs safely |
 | `QUOTA_EXCEEDED` | a plan limit (account storage, artifact count) or a feature the plan lacks: mounting on a site or claiming a handle on Free ("may not publish to a site on the free tier"), a custom domain below Pro | read the hint; the user frees space or upgrades. Not retryable. On a mount: stop at the one link |
-| `RATE_LIMITED` | the per-minute publish limit (30 per credential and per owner) or the hourly cap per owner; the message names which | per-minute: wait 60 s and retry once (the hint only says "wait a few seconds", and the `Retry-After` value doesn't reach MCP results). Hourly ("publishes an hour"): stop and tell the user; it resets within the hour |
+| `RATE_LIMITED` | the per-minute publish limit (30 per credential and per owner) or the hourly cap per owner; the message names which. From `check_site_links` / `pl4m check`: the owner's hourly link checks (`site.link_checks_per_hour`) are used up | per-minute: wait 60 s and retry once (the hint only says "wait a few seconds", and the `Retry-After` value doesn't reach MCP results). Hourly ("publishes an hour"): stop and tell the user; it resets within the hour. A link check: don't loop; `pl4m check` prints the wait, so tell the user when checks are back. A dry-run plan is never refused for it: it answers with `link_check_complete: false` instead |
 | `UNAUTHORIZED` | the connector isn't signed in, or its sign-in was revoked | ask the user to reconnect the `pl4m` server (`/mcp` in Claude Code) |
 | `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write` |
 | `NOT_FOUND` | no such thing **for this credential** (also the answer for someone else's) | check the id; for site paths, the hint lists the paths that exist |
 | `INVALID_STATE` | e.g. releasing a version that isn't `ready`, mounting with no live version, rolling back with nothing earlier | release first / publish a fix |
-| `CONFLICT` | the target is taken (a site path on mount or move) | pick another path, or unmount/move what is there, with the user's OK |
-| `ABSOLUTE_ASSET_PATH` | an asset linked as `/x.js`. **An error when mounting**, a warning when publishing | build with `base: './'`, republish, mount again |
+| `CONFLICT` | the target is taken (a site path on mount or move) | `plan_mount` / `move_route(dry_run=true)` reports this up front as an `occupied` conflict. Pick another path, or unmount/move what is there, with the user's OK |
+| `ABSOLUTE_ASSET_PATH` | a root-absolute `src` or `href` in the HTML: an asset (`/x.js`) **or a page link (`/about`)**. **An error when mounting**, a warning when publishing. Only `href="/"` and `//host/…` are exempt | make each one relative to its page (`about/`, `../about/`, `./x.js`), or build with `base: './'`. Republish, `pl4m check <dir> --path <mount>`, mount again |
 | `MOUNT_CHECK_INCOMPLETE` | the pre-mount scan couldn't finish within its bounds | a refusal, not a pass: make the artifact smaller |
 | `EMAIL_UNVERIFIED` | going live on a site, claiming a handle, or link sharing needs a confirmed email | the user confirms their address (free) |
 | `ACCOUNT_REQUIRED` | an anonymous session tried something that needs an account | the user signs up |
 | `METHOD_NOT_ALLOWED` | a retired endpoint (e.g. link tokens) | use the current way (general access in the Share dialog) |
 | `INTERNAL_ERROR` | the service failed | retry once later; report if it persists |
+
+## Link-check findings (not errors)
+
+`check_site_links` / `pl4m check` succeed with a `findings[]` list, and
+`plan_mount` / `move_route(dry_run=true)` return the same shape in
+`broken_links[]`. Each has `page`, `file`, `line`, `column`, `href`,
+`resolved`, `message` and `hint`. `complete: false` (or
+`link_check_complete: false` on a plan) means a bound was hit, which is
+**not** a clean result. `pl4m check` exits 1 on any finding and on an
+incomplete check.
+
+| Code | Means | Fix |
+|---|---|---|
+| `BROKEN_LINK` | an internal link to a path that 404s on the site | link to a mounted path, or mount the page |
+| `MISSING_ASSET` | a `src` or stylesheet missing from the archive it resolves into | add the file, or fix the relative path |
+| `MISSING_ANCHOR` | `#id` with no such element on the target page | fix the id or the anchor |
+| `CODE_HOST_LINK` | an absolute link to an artifact's own `<code>` host | link to the site path the `hint` names, relatively |
+| `PRIVATE_LINK` | the same, to an artifact anonymous visitors can't open (public sites only) | link to its site path, or drop the link |
+
+Dry-run conflict kinds (`occupied`, `reserved`, `handle_hold`, …) are
+explained in [site-workspace.md](site-workspace.md) §4.
 
 ## Warnings (publish still succeeded)
 
