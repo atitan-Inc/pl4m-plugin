@@ -6,7 +6,7 @@ server, plus two skills that teach an agent to use it well.
 | | |
 |---|---|
 | `.mcp.json` | the `pl4m` MCP server: `https://app.pl4m.com/mcp`. You sign in with OAuth when first used. **No token or key lives in this repo, or in your config** |
-| `skills/pl4m/` | the general skill: choosing what to publish, draft vs release, sharing (private by default), sites and the one step that makes something public, artifact storage, reading errors and limits, the CLI fallback |
+| `skills/pl4m/` | the general skill: choosing what to publish, draft vs release, sharing (private by default), sites and the one step that makes something public, the site workspace (pull, local preview, link and conflict checks before every mount), artifact storage, reading errors and limits, the CLI fallback |
 | `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
 
 ## Install in Claude Code
