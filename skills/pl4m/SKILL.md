@@ -117,16 +117,17 @@ An owner's **site** is `https://<handle>.pl4m.site/`, and `list_site` reports
 it as `site.url` (it's `null` until a handle is claimed). **Sites are a paid
 feature (Standard, Pro and Team).** Call `list_orgs` first. If
 `may_enable_site` is false, the owner can't mount anything, so **stop at the
-one link** and branch on `tier`:
+one link**. To find out why, run `plan_mount` (it writes nothing) and read
+`refusal.code`:
 
-- `tier == "unverified"`: the account's email isn't confirmed yet. Tell the
-  user to confirm it (free, one click in the app), then try again.
-- any other tier: the plan has no site. Tell the user that a public site
-  address needs Standard or higher.
+- `EMAIL_UNVERIFIED`: the account's email isn't confirmed. Tell the user to
+  confirm it (free, one click in the app), then try again.
+- `QUOTA_EXCEEDED`, or anything else: the plan has no site. Tell the user
+  that a public site address needs Standard or higher.
 
-Don't call `mount_artifact` to find out: it's refused (`QUOTA_EXCEEDED` /
-`EMAIL_UNVERIFIED`). Use `tier` only to choose which of those two messages
-to give, never to decide what the plan allows (`may_*` decides that).
+Don't use `tier` from `list_orgs` for this. It's the plan the account is on,
+and it never says `unverified`, so a user with an unconfirmed email would be
+told to pay. Don't call `mount_artifact` to find out either.
 
 **Who can read a site is `site.audience`.** Read it from `list_site` or
 `get_site_manifest` every time; don't infer it:
@@ -171,7 +172,8 @@ is for owners and admins.
 - `get_site_url(handle)`: on a public site `token` is null. A members-only
   site gets a 5-minute sign-in URL in `url`. Give people `site_url`, never
   `url`.
-- **Custom domains** exist (one per workspace, on Pro), and
+- **Custom domains** exist (up to 5 on Pro and 20 on Team; none on Free or
+  Standard), and
   `get_site_manifest` lists them under `hostnames`. **No tool or CLI command
   adds one.** It's a setting in the user's Platform account.
 
@@ -180,6 +182,11 @@ is for owners and admins.
 Link pages to each other with **relative** paths: from `/` write `about/`,
 from `/about/` write `../` or `../work/ledger/`, and the page's own assets
 are `./style.css`.
+
+**Always give and link page URLs with the trailing slash** (`/about/`, not
+`/about`). The site serves `/about` too, with a 200 and no redirect, but
+relative links on that page then resolve from `/`, so `./style.css` and
+`ledger/` miss.
 
 **A root-absolute `href="/about"` or `src="/x.js"` refuses the mount** with
 `ABSOLUTE_ASSET_PATH`. (It's only a warning when you publish.) The pre-mount
@@ -204,7 +211,7 @@ link code.
    mounted path; `/` is `_root`) and `pl4m.site.json` (the manifest, plus
    the live `version_id` and file hashes each folder came from). Re-run it
    to update. It **never overwrites a local edit**: when the site moved
-   under an edited folder, it refuses and names the files. **Don't pass
+   under an edited folder, it refuses and lists the changed files. **Don't pass
    `--force` without the user's yes.** For one artifact,
    `pl4m pull <id> [--out DIR]`. Over MCP alone, `get_site_manifest` plus
    `download_version` give the same data.
@@ -215,8 +222,10 @@ link code.
    redirects, headers, CSP) under the app's own top bar, and it's local
    only: nothing goes to production.
 4. **Check.** `pl4m check <folder> --path <mount-path>` checks the local
-   build as if it were mounted (`check_site_links(local_dir, path)` over a
-   local stdio server). `pl4m check` alone checks the live site. Show the
+   build as if it were mounted: the CLI sends the folder's pages to the
+   server as pending changes. (On a local stdio MCP server,
+   `check_site_links(local_dir, path)` does the same.) `pl4m check` alone
+   checks the live site. Show the
    user the result. Fix `BROKEN_LINK`, `MISSING_ASSET`, `MISSING_ANCHOR`,
    `CODE_HOST_LINK` and `PRIVATE_LINK` before going on. Exit 1 also means
    **incomplete**, which isn't a pass. Checks are metered per hour
@@ -297,7 +306,7 @@ users hit:
 
 | Code | Meaning | What to do |
 |---|---|---|
-| `QUOTA_EXCEEDED` | a plan limit: account storage, artifact count, or a feature the plan lacks (a site on Free, a custom domain below Pro) | read the `hint`. The user frees space or upgrades. Don't retry |
+| `QUOTA_EXCEEDED` | a plan limit: account storage, artifact count, or a feature the plan lacks (a site on Free, a custom domain on Free or Standard) | read the `hint`. The user frees space or upgrades. Don't retry |
 | `TOO_LARGE` / `TOO_MANY_FILES` | a size or file-count limit (below) | shrink: compress images, drop source maps, split |
 | `RATE_LIMITED` | the per-minute limit (30 publishes per credential and per owner) **or** the hourly cap per owner. The message says which | per-minute: wait 60 s, retry once. Hourly ("…publishes an hour…"): **stop** and tell the user. Don't loop on either |
 | `taken_down: true` on a successful publish | a link in the page matched Google's list of phishing/malware URLs. The version is stored but not released, and only the owner can read it | tell the user which link is the likely cause, remove it, republish. Don't try to route around it |

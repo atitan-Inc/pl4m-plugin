@@ -61,9 +61,11 @@ Claude Code).
 6. **Check the plan, then dry-run, then ask before mounting.** Read
    `list_orgs`. If `may_enable_site` is **false**, **stop here**: the one
    link is the page's address. Don't call `mount_artifact` (it's refused).
-   If `tier` is `"unverified"`, tell the user to confirm their email (free,
-   one click) and come back. Otherwise, tell them a public
-   `handle.pl4m.site` address needs Standard or higher.
+   Run `plan_mount` (it writes nothing) to see why. If `refusal.code` is
+   `EMAIL_UNVERIFIED`, tell the user to confirm their email (free, one
+   click) and come back. Otherwise, tell them a public `handle.pl4m.site`
+   address needs Standard or higher. Don't use `tier` for this: it never
+   says `unverified`.
    If it's true:
    - Read `list_site`: `site.url`, `site.audience`, and where the built-in
      index answers (`/` by default; mounting at `/` takes that path over,
@@ -111,8 +113,9 @@ use the site workspace from the `pl4m` skill (§4):
 4. Compare `get_site_manifest`'s `live_version_id` for that path with
    `pl4m.site.json`. If they differ, someone changed the page since you
    pulled: ask before you publish over it. Then republish to the same
-   artifact. On Free and Standard, publishing a mounted page makes it live
-   straight away, which is why step 3 comes first.
+   artifact. Where `list_orgs` reports `releases_on_publish: true`,
+   publishing a mounted page makes it live straight away, which is why
+   step 3 comes first.
 
 `links.json` is still the source. The published `index.html` carries it in
 `<script id="pl4m-links-config">`, so a pulled folder is enough to recover

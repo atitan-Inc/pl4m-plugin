@@ -37,7 +37,7 @@ stdout is the directory. stderr has one line per path:
 | unchanged | unchanged | nothing; `up to date` |
 | unchanged | edited | leaves it; `kept your local changes` |
 | moved | unchanged | updates it to the new live version |
-| moved | edited | **refuses the whole pull**, naming each changed, added and deleted file. Nothing is written |
+| moved | edited | **refuses the whole pull**, listing the changed, added and deleted files (up to 4 of each, then "and N more"). Nothing is written |
 | moved | edited, with `--force` | overwrites the folder. Files you added are kept |
 | no longer mounted | anything | keeps the folder; `no longer mounted on the site` |
 
@@ -131,7 +131,7 @@ owner_id?, dry_run=true)` plans a move. Neither writes anything. Both return:
 | `refusal` | the exact error envelope the real call would return |
 | `conflicts[]` | `{kind, path, blocking, message}`. `blocking: true` means the real call would be refused |
 | `route_changes[]` | `{change, path, to_path, artifact_id}`, with `change` one of `add`, `move`, `redirect_add`, `redirect_repoint`, `redirect_remove` |
-| `exposure` | `{audience, makes_public, message}` (mounts only) |
+| `exposure` | `{audience, makes_public, message}`. A move returns it too, always with `makes_public: false` (one site, one audience) |
 | `broken_links[]` | links that work **now** and would **not** after, in every mounted page. Links that are already broken aren't repeated (that's what the link check is for) |
 | `link_check_complete`, `link_check_note` | `false` means `broken_links` is missing or cut short. **"Nothing listed" doesn't mean nothing breaks** |
 
@@ -186,7 +186,9 @@ file, page links included. The exceptions are `href="/"` exactly, and
 protocol-relative `//host/…`.
 
 So link between pages with relative paths, resolved from the page's own
-URL. Mount paths always end in `/`:
+URL. Mount paths always end in `/`. **Give and link every page URL with its
+trailing slash.** The site answers `/about` with a 200, not a redirect, so
+from `/about` the link `./style.css` resolves to `/style.css` and misses:
 
 | from the page at | to the page at | write |
 |---|---|---|

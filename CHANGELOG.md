@@ -24,8 +24,12 @@ The site workspace, now that hosty ships it.
 - Sites follow `site.audience` (`public` / `org_members`), not the account
   type. Teams are created by a paid Team checkout in the app (the old "no
   plan can create an org" was stale).
-- When `may_enable_site` is false, the skills branch on
-  `tier == "unverified"` (confirm your email) vs. anything else (upgrade).
+- When `may_enable_site` is false, the skills run `plan_mount` and read
+  `refusal.code`: `EMAIL_UNVERIFIED` means confirm your email, and anything
+  else means upgrade. (`list_orgs`' `tier` is the stored plan and never
+  `unverified`, so it can't tell the two apart.)
+- Page URLs are given and linked with their trailing slash. Custom domains:
+  5 on Pro and 20 on Team.
 - Skill `pl4m-links`: dry-run before the mount, and the site workspace for a
   page that is already on the site. The `TODO(site-workspace)` markers are
   gone.
