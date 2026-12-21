@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.2.1 (unreleased)
+
+Audit fixes: shorter skills, same rules, three corrections verified against
+hosty source.
+
+- **Corrected**: version history is full on Standard too (hosty migration
+  `20270309000100`, 2026-12-19) — the old "Standard keeps the last 10" was
+  stale. Drafts (`releases_on_publish: false`) are Pro **and Team**.
+- **Added**: ask the audience question (just them / specific people /
+  public) once before publishing; write relative links from the first
+  draft, not just before a mount; the MCP-only edit path for a published
+  single-file page (`download_version` → edit → `publish_artifact`), which
+  needs no CLI; "my team" disambiguation (named emails vs `org_id`); the
+  `share` tool grants view only — roles change in the app's Share dialog;
+  a plan is for the first mount or a move — a republish of an
+  already-mounted page needs only the link check (plus the user's OK where
+  publishes release immediately).
+- **Cut without losing rules**: the "Don'ts" restatement, duplicated
+  size/plan numbers (quota hints carry them), the storage limit table, the
+  CLI section's repeat of the site workspace, `site-workspace.md`'s copies
+  of the relative-link and compare-then-publish rules (one home each), and
+  most of the pl4m-links platform/quality boilerplate.
+- **pl4m-links**: templates no longer carry a `$schema` key (its relative
+  path broke as soon as `links.json` was copied out of the skill; the build
+  script validates against the bundled schema itself). Link blocks vs
+  hand-written HTML linking rules are now stated as two separate rules —
+  blocks take absolute `https:` URLs (of **mounted** pages); relative paths
+  apply to hand-written markup. Step 6 now points at the `pl4m` skill §4
+  instead of re-stating the mount flow.
+
 ## 0.2.0 (unreleased)
 
 The site workspace, now that hosty ships it.
