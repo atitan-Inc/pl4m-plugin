@@ -1,0 +1,39 @@
+/* theme: studio — landing pages, product one-pagers, portfolios.
+   Warm neutral ground, one saturated ember accent used on at most one
+   element per screen, bigger radius, one real shadow (hero element only).
+   Contrast (checked): light text/bg 17.5, muted 6.9, accent-as-link 5.0;
+   dark text/bg 14.8, muted 6.8, accent 8.1. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Avenir Next", "Futura", system-ui, sans-serif;
+    --color-bg: #fbfaf7;
+    --color-surface: #f2f0ea;
+    --color-surface-2: #e9e6dd;
+    --color-text: #16150f;
+    --color-muted: #5a574c;
+    --color-border: #ddd9cd;
+    --color-accent: #c2410c;
+    --color-accent-contrast: #ffffff;
+    --radius-m: 10px;
+    --radius-l: 20px;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+    --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+    --color-accent: #fb923c; --color-accent-contrast: #221203;
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+      --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+      --color-accent: #fb923c; --color-accent-contrast: #221203;
+      --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+    }
+  }
+}

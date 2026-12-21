@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runbook: rotating the beehive frames</title>
+<meta name="description" content="Example pl4m-doc page: a runbook with sticky contents, anchored headings, copyable code, callouts and a revision line.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show the pl4m-doc shape: TOC + prose + code + callouts, printable.
+  2. Theme: paper (light), defaults.
+  3. Accent: links and the TOC marker only.
+  4. Type: step-3 title, step-2 h2, step-0 body.
+  5. Memorable: a runbook about bees, read like one about servers.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/paper.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .doc { --side: 14rem; --gap: var(--space-xl); }
+  .toc { position: sticky; top: var(--space-m); align-self: start; font-size: var(--step--1); }
+  .toc ol { list-style: none; padding: 0; margin: var(--space-2xs) 0 0; }
+  .toc a { color: var(--color-muted); text-decoration: none; display: block; padding: 0.2em 0; }
+  .toc a:hover { color: var(--color-accent); text-decoration: underline; }
+  h2 { margin-block-start: var(--space-l); }
+  h2 .anchor { opacity: 0; text-decoration: none; margin-inline-start: 0.3em; font-weight: 400; }
+  h2:hover .anchor { opacity: 1; }
+  .codeblock { position: relative; }
+  .codeblock .copy {
+    position: absolute; inset-block-start: var(--space-2xs); inset-inline-end: var(--space-2xs);
+    font-size: var(--step--1); padding: 0.2em 0.7em; min-block-size: 0;
+    background: var(--color-surface-2); color: var(--color-text); border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-s); cursor: pointer;
+  }
+  .meta { font-size: var(--step--1); color: var(--color-muted); }
+  @media print { .toc, .copy { display: none !important; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center" style="padding-block: var(--space-xl)">
+  <div class="sidebar doc">
+
+    <nav class="toc no-print" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#when">When to run this</a></li>
+        <li><a href="#before">Before you open the hive</a></li>
+        <li><a href="#steps">The rotation</a></li>
+        <li><a href="#verify">Verify</a></li>
+        <li><a href="#rollback">If it goes wrong</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose stack">
+      <header class="stack-s">
+        <h1>Runbook: rotating the beehive frames</h1>
+        <p class="meta">Last updated <time datetime="2026-12-21">21 December 2026</time> · maintained by the garden crew · ~20 minutes</p>
+      </header>
+
+      <div class="callout warn">
+        <p><strong>Weather gate.</strong> Only on a still day above 15 °C.
+        Opening the hive in cold or wind chills the brood — that's the one
+        way this procedure causes the problem it prevents.</p>
+      </div>
+
+      <h2 id="when">When to run this <a class="anchor" href="#when" aria-label="Link to this section">#</a></h2>
+      <p>Rotate when the outer frames are capped honey and the centre is
+      getting crowded — usually every 3–4 weeks in season. Crowding signs:
+      bees bearding at the entrance, burr comb on the inner cover, queen
+      cells started along the bottom bars.</p>
+
+      <h2 id="before">Before you open the hive <a class="anchor" href="#before" aria-label="Link to this section">#</a></h2>
+      <ul>
+        <li>Suit up fully; light the smoker and get cool white smoke.</li>
+        <li>Have one empty frame ready per box, and the frame grip.</li>
+        <li>Note the date and hive number first — notes after the fact drift:</li>
+      </ul>
+      <div class="codeblock">
+        <pre><code>hive: 2
+date: 2026-12-21
+frames before: [H][H][B][B][B][B][B][P][P][H]
+# H honey · B brood · P pollen</code></pre>
+        <button class="copy" type="button">Copy</button>
+      </div>
+
+      <h2 id="steps">The rotation <a class="anchor" href="#steps" aria-label="Link to this section">#</a></h2>
+      <ol>
+        <li>Smoke the entrance, wait a minute, crack the lid with the tool.</li>
+        <li>Pull an <strong>outer honey frame</strong> first — it's heavy and the queen is never on it. Set it in the stand.</li>
+        <li>Work inward, one frame at a time. <strong>Find the queen before you move anything with brood.</strong></li>
+        <li>Move one capped-honey frame to the gap at the wall; slide brood frames outward one slot; hang the empty frame at the centre.</li>
+        <li>Reassemble in reverse. Frames seated flush — a 3&nbsp;mm gap becomes burr comb by next week.</li>
+      </ol>
+      <div class="callout">
+        <p><strong>One change per visit.</strong> Rotate <em>or</em> add a
+        box <em>or</em> harvest — never two of them. Each extra change makes
+        the "what upset them" question unanswerable.</p>
+      </div>
+
+      <h2 id="verify">Verify <a class="anchor" href="#verify" aria-label="Link to this section">#</a></h2>
+      <table>
+        <caption>Ten minutes after closing up</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Good</th><th scope="col">Bad — see rollback</th></tr></thead>
+        <tbody>
+          <tr><td>Entrance traffic</td><td>steady in and out</td><td>clustering, fighting</td></tr>
+          <tr><td>Sound at the wall</td><td>low even hum</td><td>sharp rising roar</td></tr>
+          <tr><td>Your notes</td><td>updated frame map</td><td>"I'll remember it"</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="rollback">If it goes wrong <a class="anchor" href="#rollback" aria-label="Link to this section">#</a></h2>
+      <p>Roaring that doesn't settle within the hour, or a queen seen on the
+      ground: reopen once, restore the frame map from your notes (that's
+      what it's for), close, and leave the hive alone for a week. If the
+      queen is lost, order a replacement the same day — a hive can wait
+      seven days, not fourteen.</p>
+
+      <hr>
+      <p class="meta">Questions and corrections: <a href="mailto:garden@example.org">garden@example.org</a>. Print this page — it survives better than a phone near a smoker.</p>
+    </article>
+
+  </div>
+</main>
+
+<script>
+for (const btn of document.querySelectorAll(".copy")) {
+  btn.addEventListener("click", async () => {
+    const code = btn.parentElement.querySelector("code")?.innerText ?? "";
+    try { await navigator.clipboard.writeText(code); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select + copy"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1500);
+  });
+}
+</script>
+</body>
+</html>

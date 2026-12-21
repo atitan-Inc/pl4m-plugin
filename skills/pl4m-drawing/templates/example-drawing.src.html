@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watercolor &amp; sketch — a pl4m-drawing sampler</title>
+<meta name="description" content="Every pl4m-drawing recipe on one page: watercolor filter, layered wash, rough.js sketches, perfect-freehand strokes.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show each drawing recipe at tuned, copyable quality.
+  2. Theme: paper (light), warm paper tint override, hand fonts.
+  3. Accent: the pigment palette itself; UI accent stays quiet.
+  4. Type: step-0 body, step-2 section heads, step-4 title.
+  5. Memorable: real watercolor pooling, not flat vector blobs.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/paper.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  :root {
+    /* warm paper, pigment palette */
+    --color-bg: #f7f1e5;
+    --color-surface: #f1e9d8;
+    --color-surface-2: #eadfc9;
+    --color-border: #ddd2bb;
+    --color-text: #2b2a33;
+    --color-muted: #5c5a52;
+    --color-accent: #35599c;
+    --font-heading: "Caveat", cursive;
+    --font-body: "Patrick Hand", "Comic Sans MS", cursive;
+  }
+  :root[data-theme="dark"] { /* this sampler is a light artifact */ }
+  h1 { font-size: var(--step-5); font-weight: 600; }
+  h2 { font-weight: 600; }
+  .swatch { inline-size: 100%; block-size: 3.5rem; border-radius: var(--radius-s); }
+  .panel { background: #fffdf8; border: 1px solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-s); }
+  figure { margin: 0; }
+  figcaption { color: var(--color-muted); font-size: var(--step-0); margin-block-start: var(--space-2xs); }
+}</style>
+</head>
+<body>
+<main class="center stack" style="--stack: var(--space-xl); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <h1 id="title">The pigments notebook</h1>
+    <p class="muted" style="max-inline-size: 48ch">Every recipe in the <strong>pl4m-drawing</strong> skill, rendered live:
+      the watercolor filter, the layered wash, rough.js sketching and
+      perfect-freehand ink. All seeded — reload and nothing moves.</p>
+  </header>
+
+  <!-- 1. the watercolor filter -->
+  <section class="stack-s" aria-labelledby="h-filter">
+    <h2 id="h-filter">1 · Watercolor, the cheap way: one SVG filter</h2>
+    <p>Three overlapping ellipses, <code>filter="url(#wc)"</code>, blend mode
+      multiply. The filter wobbles edges with turbulence, speckles the body
+      with grain, and darkens a pooled rim.</p>
+    <figure class="panel">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Three watercolor blobs in ultramarine, sap green and ochre, overlapping with pigment-like pooling" style="inline-size:100%">
+        <defs>
+          <filter id="wc" x="-30%" y="-30%" width="160%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="3" seed="7" result="warp"/>
+            <feDisplacementMap in="SourceGraphic" in2="warp" scale="26" result="wobble"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="grain"/>
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="gmask"/>
+            <feComposite in="wobble" in2="gmask" operator="in" result="speckled"/>
+            <feMorphology in="wobble" operator="erode" radius="3" result="inner"/>
+            <feComposite in="wobble" in2="inner" operator="out" result="rim"/>
+            <feMerge>
+              <feMergeNode in="speckled"/>
+              <feMergeNode in="rim"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g style="mix-blend-mode:multiply">
+          <!-- two offset copies per pigment: the uneven density real washes have -->
+          <ellipse cx="230" cy="130" rx="150" ry="85" fill="#3b5ba9" fill-opacity="0.42" filter="url(#wc)"/>
+          <ellipse cx="218" cy="138" rx="118" ry="64" fill="#3b5ba9" fill-opacity="0.22" filter="url(#wc)" style="mix-blend-mode:multiply"/>
+          <ellipse cx="380" cy="115" rx="130" ry="80" fill="#6a994e" fill-opacity="0.38" filter="url(#wc)" style="mix-blend-mode:multiply"/>
+          <ellipse cx="396" cy="106" rx="96" ry="58" fill="#6a994e" fill-opacity="0.2" filter="url(#wc)" style="mix-blend-mode:multiply"/>
+          <ellipse cx="310" cy="165" rx="110" ry="65" fill="#d9a441" fill-opacity="0.36" filter="url(#wc)" style="mix-blend-mode:multiply"/>
+          <ellipse cx="322" cy="172" rx="80" ry="46" fill="#d9a441" fill-opacity="0.18" filter="url(#wc)" style="mix-blend-mode:multiply"/>
+        </g>
+      </svg>
+      <figcaption>One <code>&lt;filter&gt;</code>, reused by every shape. Seeds 7 and 11 — change them, get a different puddle.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. the layered wash -->
+  <section class="stack-s" aria-labelledby="h-wash">
+    <h2 id="h-wash">2 · The layered wash (Hobbs method)</h2>
+    <p>One base polygon, recursively deformed; forty near-transparent copies,
+      each re-deformed. The overlaps make the darker body and soft edge that
+      real pigment has. ~30 lines of JS, seeded.</p>
+    <figure class="panel">
+      <svg id="wash" viewBox="0 0 640 240" role="img" aria-label="A layered watercolor wash in alizarin red with organic, soft edges" style="inline-size:100%"></svg>
+      <figcaption>Alizarin, 40 layers at 3% opacity. The grain comes from reusing the filter above at low strength.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. rough.js -->
+  <section class="stack-s" aria-labelledby="h-rough">
+    <h2 id="h-rough">3 · Sketched shapes and diagrams: rough.js</h2>
+    <p>27 KB, MIT, inlined — no CDN at view time. Always pass a
+      <code>seed</code>; keep text as real <code>&lt;text&gt;</code>.</p>
+    <figure class="panel">
+      <svg id="sketch" viewBox="0 0 640 230" role="img" aria-label="Hand-drawn diagram: a hachure-filled box labeled idea, an arrow, and a cross-hatched circle labeled page" style="inline-size:100%"></svg>
+      <figcaption>Hachure and cross-hatch fills, roughness 1.3, one arrow drawn as three rough lines.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. perfect-freehand -->
+  <section class="stack-s" aria-labelledby="h-ink">
+    <h2 id="h-ink">4 · Ink strokes: perfect-freehand</h2>
+    <p>Points in, a pressure-shaped outline polygon out (4 KB, MIT, inlined).
+      For swashes, underlines, arrows and anything that should look drawn in
+      one confident motion.</p>
+    <figure class="panel">
+      <svg id="ink" viewBox="0 0 640 170" role="img" aria-label="Three ink strokes with natural width variation: a tapered swash, a hand-drawn circling annotation, and an underline" style="inline-size:100%"></svg>
+      <figcaption>The same point list every load — the wobble is seeded, not random.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5. palette -->
+  <section class="stack-s" aria-labelledby="h-palette">
+    <h2 id="h-palette">5 · The pigment palette</h2>
+    <div class="grid" style="--min: 7rem; --gap: var(--space-s)">
+      <figure><div class="swatch" style="background:#3b5ba9"></div><figcaption>ultramarine</figcaption></figure>
+      <figure><div class="swatch" style="background:#6a994e"></div><figcaption>sap green</figcaption></figure>
+      <figure><div class="swatch" style="background:#c1403d"></div><figcaption>alizarin</figcaption></figure>
+      <figure><div class="swatch" style="background:#d9a441"></div><figcaption>ochre</figcaption></figure>
+      <figure><div class="swatch" style="background:#2b2a33"></div><figcaption>payne's grey</figcaption></figure>
+    </div>
+    <p class="muted">Muted pigments on warm paper. Three per drawing, not five.</p>
+  </section>
+
+</main>
+
+<script>//inline:skills/pl4m-drawing/assets/vendor/rough-4.6.6.min.js</script>
+<script>//inline:skills/pl4m-drawing/assets/vendor/perfect-freehand-1.2.2.min.js</script>
+<script>
+"use strict";
+// Seeded RNG (mulberry32) + a gaussian from it. Everything on this page
+// draws from these, so the artifact renders identically on every load.
+const rng = (seed) => () => {
+  seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const gaussian = (R) => { let u = 0; for (let i = 0; i < 6; i++) u += R(); return u - 3; };
+
+// --- 2. the layered wash (Hobbs) ---------------------------------------
+{
+  const R = rng(42);
+  const deform = (pts, depth, sd) => {
+    if (!depth) return pts;
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      out.push(a, [(a[0] + b[0]) / 2 + gaussian(R) * sd, (a[1] + b[1]) / 2 + gaussian(R) * sd]);
+    }
+    return deform(out, depth - 1, sd * 0.55);
+  };
+  // base: a rough oval
+  const base = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * 2 * Math.PI;
+    base.push([320 + Math.cos(a) * 200, 120 + Math.sin(a) * 65]);
+  }
+  const anchor = deform(base, 4, 18);
+  let html = "";
+  for (let l = 0; l < 40; l++) {
+    const q = deform(anchor, 2, 7);
+    html += `<polygon points="${q.map((v) => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" ")}" fill="#c1403d" fill-opacity="0.03"/>`;
+  }
+  document.getElementById("wash").innerHTML =
+    `<g filter="url(#wc)" opacity="0.9" style="mix-blend-mode:multiply">${html}</g>`;
+}
+
+// --- 3. rough.js sketch --------------------------------------------------
+{
+  const svg = document.getElementById("sketch");
+  const rc = rough.svg(svg);
+  const add = (n) => svg.appendChild(n);
+  const S = { stroke: "#2b2a33", strokeWidth: 1.6, roughness: 1.3 };
+  add(rc.rectangle(50, 60, 180, 90, { ...S, seed: 3, fill: "#d9a441", fillStyle: "hachure", fillWeight: 1.2, hachureGap: 7 }));
+  add(rc.line(240, 105, 370, 105, { ...S, seed: 5 }));
+  add(rc.line(370, 105, 352, 94, { ...S, seed: 6 }));
+  add(rc.line(370, 105, 352, 116, { ...S, seed: 7 }));
+  add(rc.circle(470, 105, 110, { ...S, seed: 9, fill: "#3b5ba9", fillStyle: "cross-hatch", fillWeight: 1, hachureGap: 8 }));
+  const label = (x, y, text) => {
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("style", "font-family:var(--font-body);font-size:24px;fill:#2b2a33");
+    t.textContent = text;
+    svg.appendChild(t);
+  };
+  label(140, 190, "idea");
+  label(470, 190, "page");
+}
+
+// --- 4. perfect-freehand strokes ----------------------------------------
+{
+  const { getStroke } = window.PerfectFreehand;
+  const R = rng(7);
+  const jitter = (pts) => pts.map(([x, y, p]) => [x + gaussian(R) * 1.2, y + gaussian(R) * 1.2, p]);
+  const draw = (pts, opts) => {
+    const outline = getStroke(jitter(pts), { size: 10, thinning: 0.65, smoothing: 0.6, streamline: 0.4, simulatePressure: false, ...opts });
+    return `<path d="M${outline.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L")}Z" fill="#2b2a33"/>`;
+  };
+  const t = (n) => Array.from({ length: n }, (_, i) => i / (n - 1));
+  // a long tapered swash, like a signature flourish
+  const swash = t(44).map((u) => [
+    35 + u * 290,
+    78 - Math.sin(u * Math.PI) * 42 + u * 14 + Math.sin(u * 9) * 1.5,
+    0.15 + Math.sin(u * Math.PI) * 0.85,
+  ]);
+  // a hand-drawn "circled!" annotation: one near-closed elliptical motion
+  const ring = t(52).map((u) => {
+    const a = -0.4 + u * 2.05 * Math.PI;
+    const wobble = 1 + gaussian(R) * 0.015;
+    return [455 + Math.cos(a) * 92 * wobble, 78 + Math.sin(a) * 42 * wobble, 0.3 + 0.7 * Math.sin(u * Math.PI)];
+  });
+  // an underline with a confident start and a tapered end
+  const under = t(30).map((u) => [70 + u * 480, 142 + Math.sin(u * 6) * 2.2, 0.9 - u * 0.55]);
+  document.getElementById("ink").innerHTML =
+    draw(swash, { size: 12, thinning: 0.75 }) + draw(ring, { size: 7, thinning: 0.55 }) + draw(under, { size: 8, thinning: 0.6 });
+}
+</script>
+</body>
+</html>

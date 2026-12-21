@@ -1,0 +1,37 @@
+/* theme: paper — calm, readable. Docs, blogs, reports, anything prose-first.
+   Serif body, system sans headings, one blue accent, hairline borders.
+   Contrast (checked): light text/bg 17.1, muted 7.7, accent-as-link 6.3;
+   dark text/bg 14.4, muted 7.1, accent 8.4. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --color-bg: #ffffff;
+    --color-surface: #f6f6f3;
+    --color-surface-2: #ecece7;
+    --color-text: #1c1c1a;
+    --color-muted: #55534c;
+    --color-border: #d9d7cf;
+    --color-accent: #2b59c3;
+    --color-accent-contrast: #ffffff;
+    --shadow-1: none;
+    --shadow-2: none;
+    --radius-m: 6px;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #161715; --color-surface: #1e1f1c; --color-surface-2: #262723;
+    --color-text: #e8e6e0; --color-muted: #a6a398; --color-border: #3a3b36;
+    --color-accent: #8fb0ff; --color-accent-contrast: #0f1b33;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #161715; --color-surface: #1e1f1c; --color-surface-2: #262723;
+      --color-text: #e8e6e0; --color-muted: #a6a398; --color-border: #3a3b36;
+      --color-accent: #8fb0ff; --color-accent-contrast: #0f1b33;
+    }
+  }
+}

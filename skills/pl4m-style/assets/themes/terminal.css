@@ -1,0 +1,32 @@
+/* theme: terminal — technical docs, changelogs, dev-facing pages.
+   Dark by default (set data-theme="light" to flip), mono headings, muted
+   blue-grey neutrals, one green accent, 1px borders, no shadows.
+   Contrast (checked): dark text/bg 13.8, muted 6.3, accent 10.4;
+   light text/bg 16.7, muted 6.5, accent 5.1. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    color-scheme: dark;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --color-bg: #0f1419;
+    --color-surface: #161d24;
+    --color-surface-2: #1d2630;
+    --color-text: #d7e0e7;
+    --color-muted: #8b98a3;
+    --color-border: #2b3540;
+    --color-accent: #3ddc84;
+    --color-accent-contrast: #06281a;
+    --color-code-bg: #161d24;
+    --shadow-1: none;
+    --shadow-2: none;
+    --radius-m: 6px;
+  }
+  :root h1, :root h2 { letter-spacing: -0.01em; }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-bg: #f7f9fa; --color-surface: #eef1f3; --color-surface-2: #e4e9ec;
+    --color-text: #15191d; --color-muted: #525c64; --color-border: #d3d9de;
+    --color-accent: #0a7a4b; --color-accent-contrast: #ffffff;
+    --color-code-bg: #eef1f3;
+  }
+}
