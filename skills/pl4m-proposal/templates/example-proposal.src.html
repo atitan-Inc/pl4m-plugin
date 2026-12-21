@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal: move the seed library to the north shed</title>
+<meta name="description" content="Example pl4m-proposal page: TL;DR first, options table, recommendation, costs, decision log - printable to one page.">
+<!--
+  pl4m-style plan:
+  1. Purpose: get one decision made; everything serves the ask.
+  2. Theme: paper (light), defaults.
+  3. Accent: links + the recommended row's chip.
+  4. Type: step-3 title, step-1 section heads, step-0 body.
+  5. Memorable: the decision log that outlives the meeting.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/paper.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .meta { font-size: var(--step--1); color: var(--color-muted); }
+  h2 { font-size: var(--step-1); margin-block-start: var(--space-l); }
+  .chip.go { background: var(--color-positive); color: #fff; }
+  .chip.risk { background: var(--color-warning); color: #fff; }
+  .tldr { border-inline-start-color: var(--color-positive); }
+  td:first-child { white-space: nowrap; }
+  @media print { .no-print { display: none !important; } h2 { break-after: avoid; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center" style="padding-block: var(--space-xl)">
+  <article class="prose stack" style="--stack: var(--space-m)">
+
+    <header class="stack-s">
+      <h1>Move the seed library to the north shed</h1>
+      <p class="meta">Proposal · <time datetime="2026-12-21">21 Dec 2026</time> · owner: the garden crew · decision needed by <time datetime="2027-01-10">10 Jan</time> · readers: the allotment committee</p>
+    </header>
+
+    <div class="callout tldr">
+      <p><strong>TL;DR.</strong> The seed library has outgrown the hall
+      cupboard. We propose the north shed: it's dry, it's empty since the
+      mower left, and the move costs one weekend and about $120 in
+      shelving. <strong>The ask: approve option B by 10 Jan</strong> so the
+      move lands before seed-starting season.</p>
+    </div>
+
+    <h2 id="problem">Problem</h2>
+    <p>Donations doubled this year; the cupboard is at 100% and envelopes
+    now live in three members' homes. Nobody can find anything, and damp in
+    the hall corridor has already cost us the 2024 bean collection.</p>
+
+    <h2 id="options">Options</h2>
+    <table>
+      <caption>Three options; B is recommended</caption>
+      <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Effort</th><th scope="col">Why / why not</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>A · bigger cupboard</td><td>$300</td><td>low</td>
+          <td>Same damp corridor; buys one season at most.</td>
+        </tr>
+        <tr>
+          <td>B · north shed <span class="chip go">recommended</span></td><td>$120</td><td>one weekend</td>
+          <td>Dry, lockable, room to triple. Needs the shelving and a cleanup day.</td>
+        </tr>
+        <tr>
+          <td>C · do nothing</td><td>$0</td><td>none</td>
+          <td>The three-homes problem gets worse and we lose more stock to damp.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="plan">Plan and cost (option B)</h2>
+    <ul>
+      <li><strong>10–11 Jan</strong>: clear and sweep the shed — crew day, cake provided.</li>
+      <li><strong>17 Jan</strong>: shelving up ($120, two units), boxes labelled by family.</li>
+      <li><strong>18 Jan</strong>: move, re-catalogue against the index, retire damp stock.</li>
+    </ul>
+    <div class="callout warn">
+      <p><strong>Risk <span class="chip risk">watch</span>:</strong> the shed
+      roof's north corner stains after heavy rain. Mitigation: nothing is
+      shelved under it until it's patched (materials already in the hall),
+      and the patch is step zero of the crew day.</p>
+    </div>
+
+    <h2 id="not-doing">Non-goals</h2>
+    <p>Not changing the lending rules, not digitising the index this
+    quarter, not touching the tool storage that shares the shed wall.</p>
+
+    <h2 id="log">Decision log</h2>
+    <table>
+      <caption>Updated as decisions land; this page is the record</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Decision</th><th scope="col">By</th></tr></thead>
+      <tbody>
+        <tr><td><time datetime="2026-12-07">7 Dec</time></td><td>Agreed the cupboard is end-of-life; options drafted</td><td>garden crew</td></tr>
+        <tr><td><time datetime="2026-12-21">21 Dec</time></td><td>This proposal shared with the committee</td><td>garden crew</td></tr>
+        <tr><td>—</td><td><em>Option approved?</em></td><td>committee, by 10 Jan</td></tr>
+      </tbody>
+    </table>
+
+    <hr>
+    <p class="meta">Comments: reply by email to <a href="mailto:garden@example.org">garden@example.org</a>, or ask for comment access on this page. Print = the one-pager.</p>
+
+  </article>
+</main>
+</body>
+</html>

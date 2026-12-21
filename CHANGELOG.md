@@ -2,7 +2,8 @@
 
 ## 0.3.0 (unreleased)
 
-Six new skills: a shared design foundation and five page types built on it.
+Eight new skills: a shared design foundation and seven page types built on
+it.
 
 - **`pl4m-style`** (the foundation): CSS custom-property tokens in three
   layers (`@layer pl4m-base, pl4m-theme, pl4m-user` — the user block wins
@@ -31,6 +32,14 @@ Six new skills: a shared design foundation and five page types built on it.
   everywhere, and a render-and-look rule.
 - **`pl4m-doc`**: runbook / ADR / spec / how-to / API-notes templates with
   sticky contents, anchored headings, copyable code, callouts, print path.
+- **`pl4m-proposal`**: decision docs for teams — proposal (TL;DR + the ask
+  first, options table with the do-nothing row, risks with mitigations,
+  decision log), one-pager, roadmap (Now/Next/Later), retro/postmortem,
+  status update. Owners and dates on everything; prints as the one-pager.
+- **`pl4m-report`**: data reports — takeaway headline, KPI tiles, inline
+  SVG line/bar charts drawn from JSON embedded in the page (zero-based
+  bars, direct labels, theme-token colours), the data table from the same
+  JSON, an as-of stamp. Snapshot by design: the CSP has no live data path.
 - Tooling: `tools/build-examples.mjs` assembles each skill's
   `templates/*.src.html` (inline markers) into committed example pages;
   `tools/render-examples.mjs` renders them all in headless Chromium under
@@ -43,9 +52,6 @@ Six new skills: a shared design foundation and five page types built on it.
   `img-src` any https; `frame-src 'self'`; `form-action 'none'`;
   `connect-src` self + CDNs only. The skills prefer inline/vendored code
   over CDNs anyway.
-- Deferred: `pl4m-proposal` and `pl4m-report` (the catalog's remaining
-  P0s) — `pl4m-page` + `pl4m-doc` cover their shapes until they land.
-
 ## 0.2.1 (unreleased)
 
 Audit fixes: shorter skills, same rules, three corrections verified against

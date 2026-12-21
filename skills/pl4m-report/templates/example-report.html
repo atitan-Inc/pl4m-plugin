@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed library — 2026 season report</title>
+<meta name="description" content="Example pl4m-report page: KPI tiles, an inline SVG line and bar chart rendered from embedded JSON, and the data table.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show the report shape: takeaway, KPIs, two charts, the table.
+  2. Theme: studio (light), defaults.
+  3. Accent: the current-year line/bars; everything else neutral.
+  4. Type: step-3 title, step-1 section heads, step-0 body.
+  5. Memorable: the takeaway is the H1, not "2026 report".
+-->
+<style id="pl4m-base">/* pl4m-style base.css — tokens, reset, layout primitives, components.
+   Inline this whole file into the page's <head>, then one theme file from
+   themes/, then the user's own <style id="pl4m-user"> block (may be empty).
+   The @layer order makes the user block win regardless of specificity.
+   Component rules use var(--…) only: a theme swap or a token override in
+   the user layer restyles everything. Written for pl4m's CSP: no imports,
+   no external requests (fonts are the page's own choice). */
+@layer pl4m-base, pl4m-theme, pl4m-user;
+
+@layer pl4m-base {
+  :root {
+    /* color — semantic names only; themes overwrite these */
+    --color-bg: #ffffff;
+    --color-surface: #f6f6f3;
+    --color-surface-2: #ecece7;
+    --color-text: #1c1c1a;
+    --color-muted: #55534c;
+    --color-border: #d9d7cf;
+    --color-accent: #2b59c3;
+    --color-accent-contrast: #ffffff;
+    --color-positive: #1f7a4d;
+    --color-warning: #8a5a00;
+    --color-danger: #b3261e;
+    --color-focus: var(--color-accent);
+    --color-code-bg: var(--color-surface);
+
+    /* type — fluid between 320px and 1240px viewports (ratio 1.2 → 1.25) */
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: var(--font-body);
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --step--1: clamp(0.83rem, 0.81rem + 0.12vw, 0.90rem);
+    --step-0: clamp(1.00rem, 0.96rem + 0.22vw, 1.13rem);
+    --step-1: clamp(1.20rem, 1.13rem + 0.36vw, 1.41rem);
+    --step-2: clamp(1.44rem, 1.33rem + 0.55vw, 1.76rem);
+    --step-3: clamp(1.73rem, 1.57rem + 0.82vw, 2.20rem);
+    --step-4: clamp(2.07rem, 1.84rem + 1.17vw, 2.75rem);
+    --step-5: clamp(2.49rem, 2.16rem + 1.64vw, 3.43rem);
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --measure: 66ch;
+
+    /* space — fluid, same viewport range */
+    --space-3xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.31rem);
+    --space-2xs: clamp(0.50rem, 0.46rem + 0.22vw, 0.63rem);
+    --space-xs: clamp(0.75rem, 0.68rem + 0.33vw, 0.94rem);
+    --space-s: clamp(1.00rem, 0.91rem + 0.43vw, 1.25rem);
+    --space-m: clamp(1.50rem, 1.37rem + 0.65vw, 1.88rem);
+    --space-l: clamp(2.00rem, 1.83rem + 0.87vw, 2.50rem);
+    --space-xl: clamp(3.00rem, 2.74rem + 1.30vw, 3.75rem);
+    --space-2xl: clamp(4.00rem, 3.65rem + 1.74vw, 5.00rem);
+
+    /* shape & depth */
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 16px;
+    --radius-pill: 999px;
+    --border-w: 1px;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.08);
+
+    /* layout */
+    --page-max: 72rem;
+    --gutter: var(--space-s);
+
+    /* motion */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-1: 120ms;
+    --dur-2: 240ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --dur-1: 0ms; --dur-2: 0ms; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { color-scheme: light; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video, svg, canvas { display: block; max-inline-size: 100%; height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+
+  /* base elements */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 { font-size: var(--step-4); }
+  h2 { font-size: var(--step-2); }
+  h3 { font-size: var(--step-1); }
+  h4 { font-size: var(--step-0); }
+  p, li { text-wrap: pretty; }
+  p, ul, ol, blockquote { max-inline-size: var(--measure); }
+  small { font-size: var(--step--1); }
+  a { color: var(--color-accent); text-underline-offset: 0.15em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-s); }
+  :target { scroll-margin-block-start: var(--space-xl); }
+  hr { border: 0; border-block-start: var(--border-w) solid var(--color-border); margin-block: var(--space-l); }
+  blockquote {
+    border-inline-start: 3px solid var(--color-border);
+    padding-inline-start: var(--space-s);
+    color: var(--color-muted);
+  }
+  code, kbd, samp { font-family: var(--font-mono); font-size: 0.925em; }
+  :not(pre) > code { background: var(--color-code-bg); padding: 0.1em 0.35em; border-radius: var(--radius-s); }
+  pre {
+    background: var(--color-code-bg);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-s);
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: start; color: var(--color-muted); font-size: var(--step--1); margin-block-end: var(--space-2xs); }
+  th, td { text-align: start; padding: var(--space-2xs) var(--space-s); border-block-end: var(--border-w) solid var(--color-border); }
+  th { font-weight: 600; }
+
+  /* layout primitives (Every Layout concepts, reimplemented) */
+  .center { max-inline-size: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+  .prose { max-inline-size: var(--measure); }
+  .stack > * + * { margin-block-start: var(--stack, var(--space-m)); }
+  .stack-s > * + * { margin-block-start: var(--space-s); }
+  .cluster { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-s)); align-items: center; }
+  .sidebar { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+  .sidebar > :first-child { flex-basis: var(--side, 18rem); flex-grow: 1; }
+  .sidebar > :last-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
+  .switcher { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+  .switcher > * { flex-grow: 1; flex-basis: calc((var(--threshold, 40rem) - 100%) * 999); }
+  .grid { display: grid; gap: var(--gap, var(--space-m)); grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 16rem), 100%), 1fr)); }
+  .cover { display: flex; flex-direction: column; min-block-size: 100dvh; padding: var(--space-l) var(--gutter); }
+  .cover > .cover-main { margin-block: auto; }
+  .frame { aspect-ratio: var(--ratio, 16/9); overflow: hidden; border-radius: var(--radius-m); }
+  .frame > img, .frame > video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .section { padding-block: var(--space-xl); }
+
+  /* components */
+  .button {
+    display: inline-flex; align-items: center; gap: var(--space-2xs);
+    background: var(--color-accent); color: var(--color-accent-contrast);
+    font-weight: 600; text-decoration: none; cursor: pointer;
+    border: var(--border-w) solid transparent; border-radius: var(--radius-m);
+    padding: 0.65em 1.2em; min-block-size: 44px;
+    transition: filter var(--dur-1) var(--ease);
+  }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+  .card {
+    background: var(--color-surface);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-m);
+  }
+  .callout {
+    border: var(--border-w) solid var(--color-border);
+    border-inline-start: 4px solid var(--callout-color, var(--color-accent));
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    padding: var(--space-s) var(--space-m);
+  }
+  .callout.warn { --callout-color: var(--color-warning); }
+  .callout.danger { --callout-color: var(--color-danger); }
+  .callout.positive { --callout-color: var(--color-positive); }
+  .chip {
+    display: inline-block; font-size: var(--step--1); font-weight: 600;
+    background: var(--color-surface-2); color: var(--color-text);
+    border-radius: var(--radius-pill); padding: 0.15em 0.75em;
+  }
+  .stat { display: grid; gap: var(--space-3xs); }
+  .stat > .stat-value { font-size: var(--step-3); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat > .stat-label { color: var(--color-muted); font-size: var(--step--1); }
+  .muted { color: var(--color-muted); }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+  .skip-link {
+    position: absolute; inset-block-start: var(--space-2xs); inset-inline-start: var(--space-2xs);
+    background: var(--color-bg); padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-s); z-index: 10;
+  }
+  .skip-link:not(:focus) {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+
+  /* print: readable on paper, light, no chrome */
+  @media print {
+    :root { --color-bg: #fff; --color-text: #000; }
+    nav, .skip-link, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    a { color: inherit; }
+    .card, .callout, pre { break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+  }
+}
+</style>
+<style id="pl4m-theme">/* theme: studio — landing pages, product one-pagers, portfolios.
+   Warm neutral ground, one saturated ember accent used on at most one
+   element per screen, bigger radius, one real shadow (hero element only).
+   Contrast (checked): light text/bg 17.5, muted 6.9, accent-as-link 5.0;
+   dark text/bg 14.8, muted 6.8, accent 8.1. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Avenir Next", "Futura", system-ui, sans-serif;
+    --color-bg: #fbfaf7;
+    --color-surface: #f2f0ea;
+    --color-surface-2: #e9e6dd;
+    --color-text: #16150f;
+    --color-muted: #5a574c;
+    --color-border: #ddd9cd;
+    --color-accent: #c2410c;
+    --color-accent-contrast: #ffffff;
+    --radius-m: 10px;
+    --radius-l: 20px;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+    --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+    --color-accent: #fb923c; --color-accent-contrast: #221203;
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+      --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+      --color-accent: #fb923c; --color-accent-contrast: #221203;
+      --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+    }
+  }
+}
+</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .meta { font-size: var(--step--1); color: var(--color-muted); }
+  .kpis { --min: 11rem; }
+  .panel { background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-m); }
+  figure { margin: 0; }
+  figcaption { font-size: var(--step--1); color: var(--color-muted); margin-block-start: var(--space-2xs); }
+  .chart text { font-family: var(--font-body); }
+  @media print { .panel { break-inside: avoid; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center stack" style="--stack: var(--space-l); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <p class="meta">Seed library · 2026 season · data as of <time datetime="2026-12-15">15 December 2026</time></p>
+    <h1 style="max-inline-size: 24ch">Lending doubled, and the bean shelf did most of it</h1>
+    <p class="muted" style="max-inline-size: 52ch">Nine hundred and forty packets went out this season — 2.1× last
+      year — and returns of saved seed kept pace. The numbers below are the
+      whole story; the table at the end is the raw data.</p>
+  </header>
+
+  <section aria-label="Key numbers" class="grid kpis">
+    <div class="stat panel"><span class="stat-value">940</span><span class="stat-label">packets lent (449 in 2025)</span></div>
+    <div class="stat panel"><span class="stat-value">38%</span><span class="stat-label">returned with saved seed (31% in 2025)</span></div>
+    <div class="stat panel"><span class="stat-value">214</span><span class="stat-label">members who borrowed (up 86)</span></div>
+    <div class="stat panel"><span class="stat-value">12</span><span class="stat-label">varieties lost to damp — see the shed proposal</span></div>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-trend">
+    <h2 id="h-trend">Lending by month, against last year</h2>
+    <figure class="panel">
+      <svg id="trend" class="chart" viewBox="0 0 720 260" role="img" aria-labelledby="t-t t-d" style="inline-size:100%">
+        <title id="t-t">Packets lent per month, 2026 vs 2025</title>
+        <desc id="t-d">2026 rises from 30 in March to a May peak of 210, eases over summer, and has a small September bump; 2025 followed the same shape at roughly half the height.</desc>
+      </svg>
+      <figcaption>The May peak is seed-starting week; the September bump is the autumn-sowing workshop. 2025 in grey, 2026 in the accent colour, labelled directly — no legend to hunt for.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-cats">
+    <h2 id="h-cats">What went out, by family</h2>
+    <figure class="panel">
+      <svg id="cats" class="chart" viewBox="0 0 720 240" role="img" aria-labelledby="c-t c-d" style="inline-size:100%">
+        <title id="c-t">Packets lent by seed family, 2026</title>
+        <desc id="c-d">Beans 312, tomatoes 198, greens 165, flowers 141, squash 78, herbs 46.</desc>
+      </svg>
+      <figcaption>Bars start at zero. Beans alone beat 2025's whole season.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-data">
+    <h2 id="h-data">The data</h2>
+    <div class="panel" style="overflow-x:auto">
+      <table id="data-table">
+        <caption>Packets lent by family — the same numbers the charts draw</caption>
+        <thead><tr><th scope="col">Family</th><th scope="col">2026</th><th scope="col">2025</th><th scope="col">Change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="meta">Snapshot embedded in this page (view source: <code>#report-data</code>). Refreshing the report = regenerate and republish to the same artifact; the URL doesn't change.</p>
+  </section>
+
+</main>
+
+<script id="report-data" type="application/json">
+{
+  "asOf": "2026-12-15",
+  "monthly": {
+    "labels": ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+    "y2026": [30, 150, 210, 160, 90, 70, 130, 100],
+    "y2025": [18, 70, 101, 78, 45, 36, 61, 40]
+  },
+  "families": [
+    { "name": "beans", "y2026": 312, "y2025": 141 },
+    { "name": "tomatoes", "y2026": 198, "y2025": 96 },
+    { "name": "greens", "y2026": 165, "y2025": 84 },
+    { "name": "flowers", "y2026": 141, "y2025": 60 },
+    { "name": "squash", "y2026": 78, "y2025": 42 },
+    { "name": "herbs", "y2026": 46, "y2025": 26 }
+  ]
+}
+</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("report-data").textContent);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = { accent: css("--color-accent"), muted: css("--color-muted"), border: css("--color-border"), text: css("--color-text") };
+
+// line chart: two series, direct labels at the line ends, y gridlines only
+{
+  const { labels, y2026, y2025 } = DATA.monthly;
+  const W = 720, H = 260, L = 46, R = 70, T = 16, B = 34;
+  const max = 250; // headroom above the data's 210
+  const x = (i) => L + (i / (labels.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - v / max) * (H - T - B);
+  const path = (s) => "M" + s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L");
+  let g = "";
+  for (const gv of [0, 100, 200]) {
+    g += `<line x1="${L}" y1="${y(gv)}" x2="${W - R}" y2="${y(gv)}" stroke="${C.border}" stroke-width="1"/>`;
+    g += `<text x="${L - 8}" y="${y(gv) + 4}" text-anchor="end" font-size="12" fill="${C.muted}">${gv}</text>`;
+  }
+  g += labels.map((m, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="${C.muted}">${m}</text>`).join("");
+  g += `<path d="${path(y2025)}" fill="none" stroke="${C.muted}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<path d="${path(y2026)}" fill="none" stroke="${C.accent}" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<text x="${x(labels.length - 1) + 8}" y="${y(y2026.at(-1)) + 4}" font-size="13" font-weight="600" fill="${C.accent}">2026</text>`;
+  g += `<text x="${x(labels.length - 1) + 8}" y="${y(y2025.at(-1)) + 4}" font-size="13" fill="${C.muted}">2025</text>`;
+  document.getElementById("trend").innerHTML = g;
+}
+
+// bar chart: horizontal, zero baseline, value labels on the bars
+{
+  const rows = DATA.families;
+  const W = 720, L = 96, R = 20, T = 10, rowH = 36, barH = 22;
+  const max = 350;
+  const w = (v) => (v / max) * (W - L - R);
+  let g = "";
+  rows.forEach((r, i) => {
+    const yy = T + i * rowH;
+    const inside = w(r.y2026) > 64;
+    g += `<text x="${L - 10}" y="${yy + barH / 2 + 4}" text-anchor="end" font-size="13" fill="${C.text}">${r.name}</text>`;
+    g += `<rect x="${L}" y="${yy}" width="${w(r.y2026).toFixed(1)}" height="${barH}" rx="3" fill="${i === 0 ? C.accent : C.muted}"/>`;
+    g += `<text x="${L + w(r.y2026) + (inside ? -8 : 8)}" y="${yy + barH / 2 + 4}" font-size="13" font-weight="600" text-anchor="${inside ? "end" : "start"}" fill="${inside ? "#fff" : C.text}">${r.y2026}</text>`;
+  });
+  document.getElementById("cats").innerHTML = g;
+}
+
+// the table, from the same data
+{
+  const tb = document.querySelector("#data-table tbody");
+  tb.innerHTML = DATA.families.map((r) => {
+    const change = Math.round(((r.y2026 - r.y2025) / r.y2025) * 100);
+    return `<tr><td>${r.name}</td><td>${r.y2026}</td><td>${r.y2025}</td><td>+${change}%</td></tr>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
