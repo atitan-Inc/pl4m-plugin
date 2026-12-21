@@ -14,6 +14,8 @@ server, plus skills that teach an agent to use it well.
 | `skills/pl4m-diagram/` | diagrams as hand-laid inline SVG, with a rough.js hand-drawn variant |
 | `skills/pl4m-drawing/` | watercolor and sketch: an SVG watercolor filter, the Hobbs layered wash, rough.js + perfect-freehand (vendored, MIT), all seeded |
 | `skills/pl4m-doc/` | long-form docs: runbooks, ADRs, specs, how-tos, with contents, copyable code and a print path |
+| `skills/pl4m-proposal/` | team decision docs: proposals, one-pagers, roadmaps, retros, status updates — the ask first, owners and dates on everything, a decision log |
+| `skills/pl4m-report/` | data reports: KPI tiles and inline SVG charts drawn from JSON embedded in the page, with the data table from the same JSON |
 
 Every skill's `templates/*.html` is a working example, built from the
 `.src.html` next to it by `node tools/build-examples.mjs` and rendered

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed library — 2026 season report</title>
+<meta name="description" content="Example pl4m-report page: KPI tiles, an inline SVG line and bar chart rendered from embedded JSON, and the data table.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show the report shape: takeaway, KPIs, two charts, the table.
+  2. Theme: studio (light), defaults.
+  3. Accent: the current-year line/bars; everything else neutral.
+  4. Type: step-3 title, step-1 section heads, step-0 body.
+  5. Memorable: the takeaway is the H1, not "2026 report".
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/studio.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .meta { font-size: var(--step--1); color: var(--color-muted); }
+  .kpis { --min: 11rem; }
+  .panel { background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-m); }
+  figure { margin: 0; }
+  figcaption { font-size: var(--step--1); color: var(--color-muted); margin-block-start: var(--space-2xs); }
+  .chart text { font-family: var(--font-body); }
+  @media print { .panel { break-inside: avoid; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center stack" style="--stack: var(--space-l); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <p class="meta">Seed library · 2026 season · data as of <time datetime="2026-12-15">15 December 2026</time></p>
+    <h1 style="max-inline-size: 24ch">Lending doubled, and the bean shelf did most of it</h1>
+    <p class="muted" style="max-inline-size: 52ch">Nine hundred and forty packets went out this season — 2.1× last
+      year — and returns of saved seed kept pace. The numbers below are the
+      whole story; the table at the end is the raw data.</p>
+  </header>
+
+  <section aria-label="Key numbers" class="grid kpis">
+    <div class="stat panel"><span class="stat-value">940</span><span class="stat-label">packets lent (449 in 2025)</span></div>
+    <div class="stat panel"><span class="stat-value">38%</span><span class="stat-label">returned with saved seed (31% in 2025)</span></div>
+    <div class="stat panel"><span class="stat-value">214</span><span class="stat-label">members who borrowed (up 86)</span></div>
+    <div class="stat panel"><span class="stat-value">12</span><span class="stat-label">varieties lost to damp — see the shed proposal</span></div>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-trend">
+    <h2 id="h-trend">Lending by month, against last year</h2>
+    <figure class="panel">
+      <svg id="trend" class="chart" viewBox="0 0 720 260" role="img" aria-labelledby="t-t t-d" style="inline-size:100%">
+        <title id="t-t">Packets lent per month, 2026 vs 2025</title>
+        <desc id="t-d">2026 rises from 30 in March to a May peak of 210, eases over summer, and has a small September bump; 2025 followed the same shape at roughly half the height.</desc>
+      </svg>
+      <figcaption>The May peak is seed-starting week; the September bump is the autumn-sowing workshop. 2025 in grey, 2026 in the accent colour, labelled directly — no legend to hunt for.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-cats">
+    <h2 id="h-cats">What went out, by family</h2>
+    <figure class="panel">
+      <svg id="cats" class="chart" viewBox="0 0 720 240" role="img" aria-labelledby="c-t c-d" style="inline-size:100%">
+        <title id="c-t">Packets lent by seed family, 2026</title>
+        <desc id="c-d">Beans 312, tomatoes 198, greens 165, flowers 141, squash 78, herbs 46.</desc>
+      </svg>
+      <figcaption>Bars start at zero. Beans alone beat 2025's whole season.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-data">
+    <h2 id="h-data">The data</h2>
+    <div class="panel" style="overflow-x:auto">
+      <table id="data-table">
+        <caption>Packets lent by family — the same numbers the charts draw</caption>
+        <thead><tr><th scope="col">Family</th><th scope="col">2026</th><th scope="col">2025</th><th scope="col">Change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="meta">Snapshot embedded in this page (view source: <code>#report-data</code>). Refreshing the report = regenerate and republish to the same artifact; the URL doesn't change.</p>
+  </section>
+
+</main>
+
+<script id="report-data" type="application/json">
+{
+  "asOf": "2026-12-15",
+  "monthly": {
+    "labels": ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+    "y2026": [30, 150, 210, 160, 90, 70, 130, 100],
+    "y2025": [18, 70, 101, 78, 45, 36, 61, 40]
+  },
+  "families": [
+    { "name": "beans", "y2026": 312, "y2025": 141 },
+    { "name": "tomatoes", "y2026": 198, "y2025": 96 },
+    { "name": "greens", "y2026": 165, "y2025": 84 },
+    { "name": "flowers", "y2026": 141, "y2025": 60 },
+    { "name": "squash", "y2026": 78, "y2025": 42 },
+    { "name": "herbs", "y2026": 46, "y2025": 26 }
+  ]
+}
+</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("report-data").textContent);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const C = { accent: css("--color-accent"), muted: css("--color-muted"), border: css("--color-border"), text: css("--color-text") };
+
+// line chart: two series, direct labels at the line ends, y gridlines only
+{
+  const { labels, y2026, y2025 } = DATA.monthly;
+  const W = 720, H = 260, L = 46, R = 70, T = 16, B = 34;
+  const max = 250; // headroom above the data's 210
+  const x = (i) => L + (i / (labels.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - v / max) * (H - T - B);
+  const path = (s) => "M" + s.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L");
+  let g = "";
+  for (const gv of [0, 100, 200]) {
+    g += `<line x1="${L}" y1="${y(gv)}" x2="${W - R}" y2="${y(gv)}" stroke="${C.border}" stroke-width="1"/>`;
+    g += `<text x="${L - 8}" y="${y(gv) + 4}" text-anchor="end" font-size="12" fill="${C.muted}">${gv}</text>`;
+  }
+  g += labels.map((m, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="${C.muted}">${m}</text>`).join("");
+  g += `<path d="${path(y2025)}" fill="none" stroke="${C.muted}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g += `<path d="${path(y2026)}" fill="none" stroke="${C.accent}" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<text x="${x(labels.length - 1) + 8}" y="${y(y2026.at(-1)) + 4}" font-size="13" font-weight="600" fill="${C.accent}">2026</text>`;
+  g += `<text x="${x(labels.length - 1) + 8}" y="${y(y2025.at(-1)) + 4}" font-size="13" fill="${C.muted}">2025</text>`;
+  document.getElementById("trend").innerHTML = g;
+}
+
+// bar chart: horizontal, zero baseline, value labels on the bars
+{
+  const rows = DATA.families;
+  const W = 720, L = 96, R = 20, T = 10, rowH = 36, barH = 22;
+  const max = 350;
+  const w = (v) => (v / max) * (W - L - R);
+  let g = "";
+  rows.forEach((r, i) => {
+    const yy = T + i * rowH;
+    const inside = w(r.y2026) > 64;
+    g += `<text x="${L - 10}" y="${yy + barH / 2 + 4}" text-anchor="end" font-size="13" fill="${C.text}">${r.name}</text>`;
+    g += `<rect x="${L}" y="${yy}" width="${w(r.y2026).toFixed(1)}" height="${barH}" rx="3" fill="${i === 0 ? C.accent : C.muted}"/>`;
+    g += `<text x="${L + w(r.y2026) + (inside ? -8 : 8)}" y="${yy + barH / 2 + 4}" font-size="13" font-weight="600" text-anchor="${inside ? "end" : "start"}" fill="${inside ? "#fff" : C.text}">${r.y2026}</text>`;
+  });
+  document.getElementById("cats").innerHTML = g;
+}
+
+// the table, from the same data
+{
+  const tb = document.querySelector("#data-table tbody");
+  tb.innerHTML = DATA.families.map((r) => {
+    const change = Math.round(((r.y2026 - r.y2025) / r.y2025) * 100);
+    return `<tr><td>${r.name}</td><td>${r.y2026}</td><td>${r.y2025}</td><td>+${change}%</td></tr>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
