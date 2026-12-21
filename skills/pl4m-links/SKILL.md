@@ -15,19 +15,20 @@ default, ask before anything goes public, no secrets in the page.**
 
 ## Files
 
-| | |
-|---|---|
-| `templates/{minimal,creator,business,portfolio}/links.json` | starting configs. Copy one, don't edit in place |
-| `templates/*/index.html` | what each builds to (for reference and screenshots) |
-| `scripts/build.mjs` | `node build.mjs links.json [-o index.html] [--check]`: validates, warns, renders. Node 18+, no dependencies |
-| `scripts/latest-post.mjs` | `node latest-post.mjs <feed-url>`: prints a `post` block from an RSS/Atom feed |
-| `reference/links.schema.json` | the JSON Schema (draft-07). The contract |
-| [reference/blocks.md](reference/blocks.md) | every block type, with an example each |
-| [reference/theming.md](reference/theming.md) | colours, backgrounds, fonts, button styles, layouts, custom CSS/JS |
-| [reference/storage.md](reference/storage.md) | click counting, and why email capture is not built on storage |
+Templates are in `templates/{minimal,creator,business,portfolio}/`
+(`links.json` plus the `index.html` it builds to). Copy a `links.json`, don't
+edit it in place. The contract is `reference/links.schema.json` (draft-07);
+[reference/blocks.md](reference/blocks.md) shows every block type,
+[reference/theming.md](reference/theming.md) colours, backgrounds, fonts,
+button styles, layouts and custom CSS/JS, and
+[reference/storage.md](reference/storage.md) click counting. The scripts
+(Node 18+, no dependencies; paths relative to this skill's directory,
+`${CLAUDE_SKILL_DIR}` in Claude Code):
 
-Script paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` in
-Claude Code).
+- `node scripts/build.mjs links.json [-o index.html] [--check]` — validates,
+  warns, renders.
+- `node scripts/latest-post.mjs <feed-url>` — prints a `post` block from an
+  RSS/Atom feed.
 
 ## The flow
 
@@ -40,7 +41,9 @@ Claude Code).
    from it. Don't invent their links, handles, prices or opening hours. Leave a
    block out rather than fake it.
 2. **Draft `links.json`** in a working folder (e.g. `./pl4m-links/links.json`)
-   from the closest template. Keep `$schema` pointing at the schema. Give every
+   from the closest template. Don't add a `$schema` key: `build.mjs`
+   validates against the bundled schema itself, and a relative `$schema`
+   path breaks when the file is copied out of the skill. Give every
    clickable block a short stable `id` (click counts and edits key on it).
 3. **Build and check**:
    `node ${CLAUDE_SKILL_DIR}/scripts/build.mjs pl4m-links/links.json`.
@@ -55,33 +58,21 @@ Claude Code).
    `publish_artifact(content=<index.html>, title=<page.title>)`. Keep the
    returned `artifact_id` (write it into the working folder, e.g.
    `pl4m-links/.pl4m-artifact`, so a later edit republishes to the same
-   artifact). On a Pro owner it's a draft: preview with `get_preview_url`, then
+   artifact). Where `list_orgs` reports `releases_on_publish: false`, it's a
+   draft: preview with `get_preview_url`, then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
-6. **Check the plan, then dry-run, then ask before mounting.** Read
-   `list_orgs`. If `may_enable_site` is **false**, **stop here**: the one
-   link is the page's address. Don't call `mount_artifact` (it's refused).
-   Run `plan_mount` (it writes nothing) to see why. If `refusal.code` is
-   `EMAIL_UNVERIFIED`, tell the user to confirm their email (free, one
-   click) and come back. Otherwise, tell them a public `handle.pl4m.site`
-   address needs Standard or higher. Don't use `tier` for this: it never
-   says `unverified`.
-   If it's true:
-   - Read `list_site`: `site.url`, `site.audience`, and where the built-in
-     index answers (`/` by default; mounting at `/` takes that path over,
-     because a route always wins over the index). If they'd rather keep the
-     index there, mount at `/links`, or move the index with
+6. **Mounting on the site** follows the `pl4m` skill §4: read `list_orgs`
+   (if `may_enable_site` is false, **stop at the one link** — run
+   `plan_mount` only to read `refusal.code` for why), then `plan_mount`,
+   show the user the plan, and mount only after an explicit yes. The
+   L-specific choices:
+   - Mount at `/links/` unless the user wants the page at `/`. The built-in
+     index answers at `/` by default; a route mounted there wins over it, so
+     to keep the index, use `/links` or move the index with
      `configure_index` (send every field).
-   - Run `plan_mount(artifact_id, path)` and show the user its answer in one
-     block: the full URL, who can read it (`exposure.makes_public: true`
-     means **anyone on the internet**), any `conflicts` with your fix, and
-     any `broken_links` (or "not fully checked" when
-     `link_check_complete` is false). The `pl4m` skill's
-     `reference/site-workspace.md` explains every field.
-   - Ask: "This puts the page at **https://&lt;handle&gt;.pl4m.site/links/**,
-     readable by anyone on the internet. OK?" Only after a yes:
-     `mount_artifact(artifact_id, path)`. Then set `page.url` to the public
-     URL, rebuild, and republish, so the canonical/og:url tags are right.
+   - After mounting, set `page.url` to the public URL, rebuild, and
+     republish, so the canonical/og:url tags are right.
 7. **Hand over**: print the public URL (or the one link if not mounted, which is
    always the case on Free), the
    artifact id, where `links.json` lives, and how to update ("tell me what to
@@ -123,24 +114,27 @@ it.
 
 ## Linking from the page
 
-- Between pages on the **same site**, link **relatively** from where this
-  page is mounted: at `/` write `about/` or `work/`; at `/links/` write
-  `../about/`. **Not `/about`**: a root-absolute `href` refuses the mount
-  with `ABSOLUTE_ASSET_PATH` (only `href="/"` itself is allowed). Never use
-  an artifact host (`<code>.pl4m.site`) or an `app.pl4m.com/a/<code>` link
-  for a page that's mounted: those are private addresses that ask visitors
-  to sign in, and the link check flags them (`CODE_HOST_LINK`,
-  `PRIVATE_LINK`).
-- Link blocks are `https:` links to other sites, so for a sibling page on
-  the same site, prefer the page's full public URL
-  (`https://<handle>.pl4m.site/about/`). The schema allows only `https:`
-  and the other schemes below, not relative paths.
+Two different rules apply, and they don't conflict:
+
+- **Link blocks in `links.json` take absolute URLs only.** The schema allows
+  `https:`, `http:`, `mailto:`, `tel:` and `sms:`, and refuses anything else
+  — `javascript:` and relative paths included. So a link block that points
+  at a sibling page on the same site uses the page's full public URL
+  (`https://<handle>.pl4m.site/about/`, with the trailing slash) — which
+  exists only once that page is **mounted**. Before the mount, leave the
+  block out and add it after, rather than guessing the URL. Never use an
+  artifact host (`<code>.pl4m.site`) or an `app.pl4m.com/a/<code>` link for
+  a mounted page: those are private addresses that ask visitors to sign in,
+  and the link check flags them (`CODE_HOST_LINK`, `PRIVATE_LINK`).
+- **Hand-written HTML** (`custom.js`, a custom block, any markup outside
+  `links.json`) follows the `pl4m` skill's relative-link rule: at `/` write
+  `about/`, at `/links/` write `../about/`, **never `/about`** — a
+  root-absolute `href` refuses the mount with `ABSOLUTE_ASSET_PATH` (only
+  `href="/"` itself is exempt).
 - External links open in a new tab: `build.mjs` adds `target="_blank"
   rel="noopener noreferrer"` to every http(s) link. It does that because the
   app view frames the page without letting it navigate the top window, so a
   same-tab link to another site would try to load inside the frame.
-- Allowed link schemes: `https:`, `http:`, `mailto:`, `tel:`, `sms:`.
-  The schema refuses anything else, `javascript:` included.
 
 ## What the platform allows (and what it means for the page)
 
@@ -160,17 +154,12 @@ pl4m serves every page with a strict CSP. The templates are built around it:
 - **Images from any https host**, `data:` URIs, and **Google Fonts** are fine.
   Prefer an https image URL the user owns. A data URI works but counts toward
   the 16 MiB single-file limit and makes every edit re-upload the image.
-- **Click counting** (`analytics.clicks: true`) uses pl4m artifact storage. It
-  counts only when the page is opened through its **one link**, not on a site
-  path (storage doesn't reach site hosts yet), and only after the owner sets
-  "Saved data" to allow visitors to write. The counts are visible to anyone
-  who can open the page. Read [reference/storage.md](reference/storage.md)
-  and explain the trade-off **before** turning it on.
+- **Click counts** (`analytics.clicks: true`) are off by default. Read
+  [reference/storage.md](reference/storage.md) and explain the trade-offs
+  (one-link only, owner must widen "Saved data", counts are public and
+  approximate) **before** turning them on.
 
 ## Quality bar
 
-Mobile-first (most visitors are on a phone), fast (no frameworks, ~20–30 KB
-before images), accessible: every image has `alt` (empty only if decorative),
-text contrast at AA, visible focus rings, 44 px+ tap targets, reduced-motion
-respected. The build warns on contrast. Don't silence it, fix the colours. Keep
-it to what the user asked for: five great links beat twenty-five.
+Mobile-first, fast, accessible: the build warns on contrast — fix the
+colours, don't silence it — and five great links beat twenty-five.

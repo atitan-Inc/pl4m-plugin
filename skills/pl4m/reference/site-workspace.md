@@ -1,9 +1,5 @@
 # The site workspace, in detail
 
-The short version is in [../SKILL.md](../SKILL.md) §4. This file covers the
-details: what `pl4m pull --site` writes, what the preview does and doesn't
-emulate, and how to read a dry-run plan and a link-check report.
-
 The order, every time:
 
 ```
@@ -179,16 +175,9 @@ links there.
 
 ## 5. Linking between pages: relative only
 
-**A root-absolute `href` or `src` (`/about`, `/assets/x.js`) refuses the
-mount** with `ABSOLUTE_ASSET_PATH`. It's only a warning when you publish.
-The pre-mount scan matches every `src="/…"` and `href="/…"` in every HTML
-file, page links included. The exceptions are `href="/"` exactly, and
-protocol-relative `//host/…`.
-
-So link between pages with relative paths, resolved from the page's own
-URL. Mount paths always end in `/`. **Give and link every page URL with its
-trailing slash.** The site answers `/about` with a 200, not a redirect, so
-from `/about` the link `./style.css` resolves to `/style.css` and misses:
+The rules are in [../SKILL.md](../SKILL.md) §4 ("Linking between pages") and
+the fix recipe in [errors.md](errors.md) under `ABSOLUTE_ASSET_PATH`. Worked
+examples, resolved from the page's own URL (mount paths always end in `/`):
 
 | from the page at | to the page at | write |
 |---|---|---|
@@ -198,15 +187,8 @@ from `/about` the link `./style.css` resolves to `/style.css` and misses:
 | `/work/ledger/` | `/about/#team` | `../../about/#team` |
 | any page | its own assets | `./style.css`, `./assets/app.js` |
 
-- **Never** link to `<code>.pl4m.site` or `app.pl4m.com/a/<code>` from a site
-  page. Those are the artifact's private addresses: they ask visitors to sign
-  in, and the link check flags them as `CODE_HOST_LINK` / `PRIVATE_LINK`.
-- **To fix an `ABSOLUTE_ASSET_PATH` refusal:** the error names the `file`,
-  `line` and `column` of the first one. Rewrite each `/x` as a relative path
-  from that page, or rebuild with `base: './'` (Vite). Then republish, run
-  `pl4m check <dir> --path <mount>`, and mount again.
-- After moving a page, its relative links to other pages change too. Re-run
-  the check.
+After moving a page, its relative links to other pages change too. Re-run
+the check.
 
 ## 6. Index pages: `configure_index`
 
@@ -227,22 +209,12 @@ description, date). It's **on at `/` by default**.
 - A **hand-made** index page is an ordinary artifact with relative links
   (`work/ledger/`, `about/`). Mount it like any other page, and check it.
 
-## 7. The compare before you publish
+## 7. Re-baselining after your own publish
 
-The workspace exists so you never overwrite a newer remote version by
-accident. Before publishing a folder that maps to an artifact:
-
-1. Read `get_site_manifest` (or run `pl4m pull --site`, which only refuses
-   and never overwrites). Compare `routes[].live_version_id` for that path
-   with `routes[path].version_id` in `pl4m.site.json`.
-2. **The same:** safe to publish:
-   `pl4m publish pl4m-site/<folder> <artifact_id>`.
-3. **Different:** someone published since you pulled. **Stop and ask.**
-   Show the user what moved (`pl4m pull --site` lists the files). Don't
-   publish over it, and don't `--force` the pull, until they choose.
-4. After your own publish goes live, the next `pull --site` sees "site moved
-   + folder edited" and refuses, because the baseline is still the old
-   version. Confirm the live files match your folder (`download_version`:
-   compare each `sha256` with your local files). When every file matches,
-   `pl4m pull --site --force` re-baselines and loses nothing. When they don't
-   match, ask first.
+The compare itself is [../SKILL.md](../SKILL.md) §4 step 5. One case it
+leaves open: after your own publish goes live, the next `pull --site` sees
+"site moved + folder edited" and refuses, because the baseline is still the
+old version. Confirm the live files match your folder (`download_version`:
+compare each `sha256` with your local files). When every file matches,
+`pl4m pull --site --force` re-baselines and loses nothing. When they don't
+match, ask first.
