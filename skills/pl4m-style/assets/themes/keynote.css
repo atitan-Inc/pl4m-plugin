@@ -1,0 +1,30 @@
+/* theme: keynote — decks and big-type pages. Dark by default (set
+   data-theme="light" to flip), heavy display headings, high contrast,
+   one amber accent. Pairs with pl4m-deck's deck.css.
+   Contrast (checked): dark text/bg 16.2, muted 7.5, accent 10.2;
+   light text/bg 17.0, muted 6.9, accent 4.7. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    color-scheme: dark;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
+    --color-bg: #141321;
+    --color-surface: #1d1b2e;
+    --color-surface-2: #262339;
+    --color-text: #f3f1ea;
+    --color-muted: #a7a3b3;
+    --color-border: #35324a;
+    --color-accent: #ffb224;
+    --color-accent-contrast: #231703;
+    --leading-tight: 1.08;
+    --shadow-1: none;
+    --shadow-2: none;
+  }
+  :root h1, :root h2 { font-weight: 800; }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --color-bg: #faf8f3; --color-surface: #f0ede4; --color-surface-2: #e6e2d5;
+    --color-text: #171520; --color-muted: #565370; --color-border: #ded9cc;
+    --color-accent: #b45309; --color-accent-contrast: #ffffff;
+  }
+}

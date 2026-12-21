@@ -1,8 +1,8 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.2.1",
-  "description": "Publish, share and host artifacts on Platform (pl4m): the pl4m MCP server, a skill for publishing well, and a skill that builds link-in-bio pages.",
+  "version": "0.3.0",
+  "description": "Publish, share and host artifacts on Platform (pl4m): the pl4m MCP server, a skill for publishing well, and skills that build link-in-bio pages, sites, decks, docs, diagrams and hand-drawn art on a shared design foundation.",
   "author": {
     "name": "Platform",
     "url": "https://pl4m.com"

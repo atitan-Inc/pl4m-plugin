@@ -1,0 +1,111 @@
+/* pl4m-deck deck.css — a dependency-free slide engine on scroll-snap.
+   Inline AFTER base.css + a theme (keynote is the default pairing). Works
+   with JS disabled (scroll/swipe through slides); deck.js adds keyboard
+   nav, the progress bar, overview and speaker notes. Prints one slide per
+   page for "save as PDF". All colours and sizes come from pl4m-style
+   tokens, so a theme swap restyles the deck. */
+@layer pl4m-base {
+  /* deck-scale type: big on a projector, readable on a phone */
+  :root {
+    --slide-step-0: clamp(1.13rem, 0.9rem + 1.2vw, 1.75rem);   /* body ≥28px at 1920 */
+    --slide-step-1: clamp(1.35rem, 1rem + 1.8vw, 2.4rem);
+    --slide-step-2: clamp(1.7rem, 1.2rem + 2.6vw, 3.3rem);
+    --slide-step-3: clamp(2.1rem, 1.4rem + 3.8vw, 4.6rem);     /* slide titles */
+    --slide-step-4: clamp(2.6rem, 1.5rem + 5.6vw, 6.4rem);     /* the title slide */
+  }
+
+  html, body { height: 100%; }
+  body { overflow: hidden; }
+
+  .deck {
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) { .deck { scroll-behavior: auto; } }
+
+  .slide {
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid;
+    align-content: center;
+    padding: var(--space-2xl) clamp(1.25rem, 6vw, 6rem);
+    font-size: var(--slide-step-0);
+    position: relative;
+  }
+  .slide h1 { font-size: var(--slide-step-4); }
+  .slide h2 { font-size: var(--slide-step-3); }
+  .slide h3 { font-size: var(--slide-step-1); }
+  .slide p, .slide li { max-inline-size: 28em; }
+  .slide li + li { margin-block-start: 0.5em; }
+  .slide .kicker { color: var(--color-muted); font-size: var(--slide-step-0); margin-block-end: var(--space-s); }
+
+  /* named layouts */
+  .slide[data-layout="title"], .slide[data-layout="section"],
+  .slide[data-layout="statement"], .slide[data-layout="closing"] {
+    justify-items: start; text-align: start;
+  }
+  .slide[data-layout="statement"] p { font-size: var(--slide-step-2); font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; max-inline-size: 18em; }
+  .slide[data-layout="big-number"] .stat-value { font-size: var(--slide-step-4); color: var(--color-accent); }
+  .slide[data-layout="big-number"] .stat-label { font-size: var(--slide-step-0); }
+  .slide[data-layout="quote"] blockquote { font-size: var(--slide-step-1); border: 0; padding: 0; color: var(--color-text); max-inline-size: 22em; }
+  .slide[data-layout="quote"] figcaption { color: var(--color-muted); margin-block-start: var(--space-s); }
+  .slide[data-layout="two-col"] .cols,
+  .slide[data-layout="compare"] .cols { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); align-items: start; }
+  .slide[data-layout="chart"] figure { margin: 0; }
+  .slide[data-layout="chart"] figcaption { color: var(--color-muted); font-size: var(--step-0); margin-block-start: var(--space-s); }
+
+  /* slide furniture */
+  .slide-num {
+    position: absolute; inset-block-end: var(--space-s); inset-inline-end: var(--space-m);
+    color: var(--color-muted); font-size: var(--step--1); font-variant-numeric: tabular-nums;
+  }
+  .deck-progress {
+    position: fixed; inset-block-start: 0; inset-inline-start: 0; z-index: 5;
+    block-size: 3px; inline-size: 0; background: var(--color-accent);
+    transition: inline-size var(--dur-2) var(--ease);
+  }
+  .notes { display: none; }
+  body.show-notes .notes {
+    display: block; position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 6;
+    background: var(--color-surface); color: var(--color-text);
+    border-block-start: var(--border-w) solid var(--color-border);
+    padding: var(--space-s) var(--space-m); font-size: var(--step-0);
+    max-block-size: 30dvh; overflow-y: auto;
+  }
+  body.show-notes .slide:not(.current) .notes { display: none; }
+
+  .deck-help {
+    position: fixed; inset-block-end: var(--space-s); inset-inline-start: var(--space-m);
+    z-index: 5; color: var(--color-muted); font-size: var(--step--1);
+  }
+
+  /* overview: the whole deck as a clickable grid */
+  body.overview .deck { scroll-snap-type: none; display: grid; gap: var(--space-s); padding: var(--space-s); grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); }
+  body.overview .slide {
+    min-height: 0; aspect-ratio: 16/9; overflow: hidden; cursor: pointer;
+    border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m);
+    font-size: 0.5rem; padding: var(--space-s);
+  }
+  body.overview .slide { align-content: start; }
+  body.overview .slide h1 { font-size: 1.4rem; }
+  body.overview .slide h2 { font-size: 1.1rem; }
+  body.overview .slide h3 { font-size: 0.8rem; }
+  body.overview .slide p, body.overview .slide li,
+  body.overview .slide blockquote, body.overview .slide .kicker { font-size: 0.6rem; }
+  body.overview .slide .stat-value { font-size: 1.6rem; }
+  body.overview .slide .stat-label { font-size: 0.6rem; }
+  body.overview .slide-num, body.overview .notes { display: none; }
+
+  /* print: one slide per page, light theme, no furniture */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { height: auto; }
+    body { overflow: visible; }
+    .deck { height: auto; overflow: visible; scroll-snap-type: none; }
+    .slide { min-height: 0; height: 720px; break-after: page; break-inside: avoid; }
+    .deck-progress, .deck-help, .notes, .slide-num { display: none !important; }
+  }
+}
