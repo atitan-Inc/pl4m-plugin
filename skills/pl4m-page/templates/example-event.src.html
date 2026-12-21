@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Seed Swap — 17 Jan 2027, Toronto</title>
+<meta name="description" content="A neighbourhood seed swap: bring saved seeds, take home new ones. Saturday 17 January 2027, 10:00–13:00, Riverdale Hall.">
+<!--
+  pl4m-style plan:
+  1. Purpose: get neighbours to show up to a seed swap; one action: RSVP.
+  2. Theme: studio (light), default tokens.
+  3. Accent: the RSVP button, and nothing else.
+  4. Type: step-4 hero, step-2 section heads, step-0 body.
+  5. Memorable: the "bring / take" two-card trade framing.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/studio.css*/</style>
+<style id="pl4m-user">@layer pl4m-user { :root { /* token overrides go here */ } }</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="center" style="padding-block: var(--space-m)">
+  <p class="cluster" style="justify-content: space-between">
+    <strong>Riverdale Seed Library</strong>
+    <span class="chip">free · all welcome</span>
+  </p>
+</header>
+
+<main id="main">
+
+  <section class="section center stack" aria-labelledby="hero-title">
+    <p class="muted"><time datetime="2027-01-17T10:00-05:00">Saturday 17 January 2027 · 10:00–13:00 EST</time></p>
+    <h1 id="hero-title" style="max-inline-size: 18ch">Winter seed swap at Riverdale Hall</h1>
+    <p style="font-size: var(--step-1); max-inline-size: 44ch">Bring the seeds you saved. Leave with varieties
+      your neighbours grew. No seeds yet? Come anyway — the library table
+      starts everyone off.</p>
+    <p class="cluster">
+      <a class="button" href="mailto:swap@example.org?subject=RSVP%20seed%20swap%2017%20Jan">RSVP by email</a>
+      <a class="button ghost" download="seed-swap.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2Fseed-swap%2F%2FEN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Aseed-swap-2027%40example.org%0D%0ADTSTART%3A20270117T150000Z%0D%0ADTEND%3A20270117T180000Z%0D%0ASUMMARY%3AWinter%20Seed%20Swap%0D%0ALOCATION%3ARiverdale%20Hall%2C%20Toronto%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR">Add to calendar</a>
+    </p>
+  </section>
+
+  <section class="section center stack" aria-labelledby="h-trade" style="background: var(--color-surface); border-block: var(--border-w) solid var(--color-border)">
+    <h2 id="h-trade">How the trade works</h2>
+    <div class="switcher" style="--threshold: 38rem">
+      <div class="card stack-s">
+        <h3>Bring</h3>
+        <ul>
+          <li>Saved seeds in any container — envelopes on the table</li>
+          <li>What you know: variety, year, how it grew for you</li>
+          <li>Spares of tools, pots or books, for the free shelf</li>
+        </ul>
+      </div>
+      <div class="card stack-s">
+        <h3>Take</h3>
+        <ul>
+          <li>Up to ten packets to start; more once everyone's been round</li>
+          <li>Growing notes from the person who saved them</li>
+          <li>A map of who grows what on your street, if you add yours</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section center stack" aria-labelledby="h-details">
+    <h2 id="h-details">Details</h2>
+    <div class="sidebar" style="--side: 16rem">
+      <div class="stack-s">
+        <h3>Where</h3>
+        <p>Riverdale Hall, 450 Broadview Ave, Toronto.<br>
+          <a href="https://www.openstreetmap.org/search?query=450%20Broadview%20Ave%20Toronto">Open the map</a> —
+          it opens on the map site; nothing is embedded here.</p>
+        <h3>When</h3>
+        <p><time datetime="2027-01-17T10:00-05:00">Sat 17 Jan, 10:00</time>–<time datetime="2027-01-17T13:00-05:00">13:00</time> (Toronto time). Table setup from 9:30.</p>
+      </div>
+      <div class="stack-s">
+        <h3>Good to know</h3>
+        <ul>
+          <li>Step-free entrance on the north side; washrooms on the main floor.</li>
+          <li>Kids welcome — there's a sprouting table for them.</li>
+          <li>Nothing is sold and nothing is weighed. It's a swap.</li>
+          <li>Questions: <a href="mailto:swap@example.org">swap@example.org</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="center muted" style="padding-block: var(--space-l); border-block-start: var(--border-w) solid var(--color-border)">
+  <p>Riverdale Seed Library · <a href="mailto:swap@example.org">swap@example.org</a></p>
+</footer>
+
+</body>
+</html>

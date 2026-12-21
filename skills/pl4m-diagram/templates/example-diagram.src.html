@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish pipeline — a pl4m-diagram example</title>
+<meta name="description" content="The same small architecture diagram twice: clean inline SVG, and the rough.js hand-drawn variant.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show the pl4m-diagram method: roles, layout grid, edges, text alternative.
+  2. Theme: terminal (dark).
+  3. Accent: the happy-path edge only.
+  4. Type: step-0 body, step-2 section heads; 16px labels inside the SVG.
+  5. Memorable: the identical diagram in both voices, clean and sketched.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/terminal.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-s); }
+  figure { margin: 0; }
+  figcaption { color: var(--color-muted); font-size: var(--step--1); margin-block-start: var(--space-2xs); }
+  .legend { gap: var(--space-m); font-size: var(--step--1); color: var(--color-muted); }
+  .legend .dot { display: inline-block; inline-size: .8em; block-size: .8em; border-radius: 2px; margin-inline-end: .35em; vertical-align: -1px; }
+}</style>
+</head>
+<body>
+<main class="center stack" style="--stack: var(--space-xl); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <h1>How a publish becomes a page</h1>
+    <p class="muted" style="max-inline-size: 56ch">The same six-node diagram twice — the clean voice and the
+      hand-drawn one. Shapes mean roles, colour never carries meaning alone,
+      and the text alternative below each figure says everything the picture says.</p>
+  </header>
+
+  <section class="stack-s" aria-labelledby="h-clean">
+    <h2 id="h-clean">Clean: hand-laid inline SVG</h2>
+    <figure class="panel">
+      <svg viewBox="0 0 860 300" role="img" aria-labelledby="d1-t d1-d" style="inline-size:100%">
+        <title id="d1-t">The publish pipeline</title>
+        <desc id="d1-d">An agent calls the API over MCP. The API stores bytes in object storage and records the version in the database. The serve worker reads both and serves the page to the visitor.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--color-muted)"/>
+          </marker>
+          <marker id="arr-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--color-accent)"/>
+          </marker>
+        </defs>
+        <g font-size="16" font-family="var(--font-body)" text-anchor="middle">
+          <!-- actors: rounded = person/agent, rect = service, cylinder-ish = store -->
+          <g>
+            <rect x="20" y="110" width="130" height="56" rx="28" fill="none" stroke="var(--color-text)" stroke-width="1.5"/>
+            <text x="85" y="143" fill="var(--color-text)">agent</text>
+          </g>
+          <g>
+            <rect x="240" y="110" width="150" height="56" rx="6" fill="var(--color-surface-2)" stroke="var(--color-text)" stroke-width="1.5"/>
+            <text x="315" y="136" fill="var(--color-text)">write API</text>
+            <text x="315" y="156" fill="var(--color-muted)" font-size="12">publish, release</text>
+          </g>
+          <g>
+            <path d="M480 76 a55 12 0 0 1 110 0 v44 a55 12 0 0 1 -110 0 z" fill="var(--color-surface-2)" stroke="var(--color-text)" stroke-width="1.5"/>
+            <ellipse cx="535" cy="76" rx="55" ry="12" fill="none" stroke="var(--color-text)" stroke-width="1.5"/>
+            <text x="535" y="110" fill="var(--color-text)">storage</text>
+          </g>
+          <g>
+            <path d="M480 190 a55 12 0 0 1 110 0 v44 a55 12 0 0 1 -110 0 z" fill="var(--color-surface-2)" stroke="var(--color-text)" stroke-width="1.5"/>
+            <ellipse cx="535" cy="190" rx="55" ry="12" fill="none" stroke="var(--color-text)" stroke-width="1.5"/>
+            <text x="535" y="224" fill="var(--color-text)">database</text>
+          </g>
+          <g>
+            <rect x="680" y="110" width="150" height="56" rx="6" fill="var(--color-surface-2)" stroke="var(--color-accent)" stroke-width="1.5"/>
+            <text x="755" y="136" fill="var(--color-text)">serve worker</text>
+            <text x="755" y="156" fill="var(--color-muted)" font-size="12">CSP, cache</text>
+          </g>
+          <!-- edges, labelled -->
+          <g stroke="var(--color-muted)" stroke-width="1.5" fill="none">
+            <path d="M150 138 H238" marker-end="url(#arr)"/>
+            <path d="M390 124 L476 96" marker-end="url(#arr)"/>
+            <path d="M390 152 L476 196" marker-end="url(#arr)"/>
+            <path d="M592 96 L676 124" marker-end="url(#arr)"/>
+            <path d="M592 196 L676 152" marker-end="url(#arr)"/>
+          </g>
+          <g fill="var(--color-muted)" font-size="12">
+            <text x="194" y="128">MCP</text>
+            <text x="430" y="94">bytes</text>
+            <text x="430" y="188">version</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Rounded = person or agent · rectangle = service · cylinder = store. The accented border marks where visitors arrive.</figcaption>
+    </figure>
+    <p class="muted" style="font-size: var(--step--1)">Text alternative: agent → (MCP) write API; write API → bytes → storage and → version → database; storage and database → serve worker → the visitor's page.</p>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-rough">
+    <h2 id="h-rough">Hand-drawn: the same layout through rough.js</h2>
+    <figure class="panel" style="background: #f7f1e5">
+      <svg id="sketchy" viewBox="0 0 860 300" role="img" aria-labelledby="d2-t d2-d" style="inline-size:100%">
+        <title id="d2-t">The publish pipeline, sketched</title>
+        <desc id="d2-d">The same six-node pipeline as the clean diagram above, drawn in a hand-sketched style on paper.</desc>
+      </svg>
+      <figcaption>Same coordinates, same roles — only the renderer changed. Use it for workshop boards and early-idea pages, not for reference docs.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-legend">
+    <h2 id="h-legend">The role palette</h2>
+    <p class="cluster legend">
+      <span><span class="dot" style="background: var(--color-text)"></span>neutral node</span>
+      <span><span class="dot" style="background: var(--color-accent)"></span>entry / happy path</span>
+      <span><span class="dot" style="background: var(--color-warning)"></span>async / queue</span>
+      <span><span class="dot" style="background: var(--color-danger)"></span>failure path</span>
+    </p>
+    <p class="muted" style="max-inline-size: 56ch; font-size: var(--step--1)">Colour marks at most two roles per diagram, and the shape or label always repeats what the colour says.</p>
+  </section>
+
+</main>
+
+<script>//inline:skills/pl4m-drawing/assets/vendor/rough-4.6.6.min.js</script>
+<script>
+"use strict";
+// The sketched variant: same layout grid, rough.js renderer, paper colours.
+{
+  const svg = document.getElementById("sketchy");
+  const rc = rough.svg(svg);
+  const add = (n) => svg.appendChild(n);
+  const INK = "#2b2a33";
+  const S = { stroke: INK, strokeWidth: 1.5, roughness: 1.2 };
+  const label = (x, y, text, size = 17, fill = INK) => {
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("style", `font-family:'Comic Sans MS',cursive;font-size:${size}px;fill:${fill};paint-order:stroke;stroke:#f7f1e5;stroke-width:4px;stroke-linejoin:round`);
+    t.textContent = text;
+    svg.appendChild(t);
+  };
+  const arrow = (x1, y1, x2, y2, seed) => {
+    add(rc.line(x1, y1, x2, y2, { ...S, seed }));
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    for (const off of [0.5, -0.5]) {
+      add(rc.line(x2, y2, x2 - 14 * Math.cos(a + off), y2 - 14 * Math.sin(a + off), { ...S, seed: seed + 10 + off * 2 }));
+    }
+  };
+  // nodes (same grid as the clean one)
+  add(rc.ellipse(85, 138, 140, 62, { ...S, seed: 2 }));                       // agent
+  add(rc.rectangle(240, 110, 150, 56, { ...S, seed: 3, fill: "#d9a441", fillStyle: "hachure", fillWeight: 0.9, hachureGap: 8 }));
+  add(rc.ellipse(535, 76, 110, 26, { ...S, seed: 4 }));                        // storage lid
+  add(rc.rectangle(480, 76, 110, 46, { ...S, seed: 5 }));
+  add(rc.ellipse(535, 190, 110, 26, { ...S, seed: 6 }));                       // db lid
+  add(rc.rectangle(480, 190, 110, 46, { ...S, seed: 7 }));
+  add(rc.rectangle(680, 110, 150, 56, { ...S, seed: 8, fill: "#3b5ba9", fillStyle: "cross-hatch", fillWeight: 0.6, hachureGap: 13 }));
+  // edges
+  arrow(155, 138, 238, 138, 21);
+  arrow(390, 124, 476, 96, 22);
+  arrow(390, 152, 476, 196, 23);
+  arrow(592, 96, 676, 124, 24);
+  arrow(592, 196, 676, 152, 25);
+  // labels
+  label(85, 144, "agent");
+  label(315, 144, "write API");
+  label(535, 112, "storage");
+  label(535, 226, "database");
+  label(755, 144, "serve worker");
+  label(194, 128, "MCP", 13, "#5c5a52");
+  label(430, 92, "bytes", 13, "#5c5a52");
+  label(430, 190, "version", 13, "#5c5a52");
+}
+</script>
+</body>
+</html>

@@ -1,13 +1,26 @@
 # pl4m-plugin
 
 The **Platform (pl4m)** plugin for Claude Code and other agents: the pl4m MCP
-server, plus two skills that teach an agent to use it well.
+server, plus skills that teach an agent to use it well.
 
 | | |
 |---|---|
 | `.mcp.json` | the `pl4m` MCP server: `https://app.pl4m.com/mcp`. You sign in with OAuth when first used. **No token or key lives in this repo, or in your config** |
 | `skills/pl4m/` | the general skill: choosing what to publish, draft vs release, sharing (private by default), sites and the one step that makes something public, the site workspace (pull, local preview, link and conflict checks before every mount), artifact storage, reading errors and limits, the CLI fallback |
 | `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
+| `skills/pl4m-style/` | the shared design foundation: CSS tokens in three `@layer`s (base → theme → user overrides), four contrast-checked themes (`paper`, `studio`, `terminal`, `keynote`), fluid type/space scales, layout primitives, the accessibility and anti-slop checklists |
+| `skills/pl4m-page/` | single pages: landing, personal, event/invite (with the `.ics` and no-forms RSVP patterns), announcement, blog post |
+| `skills/pl4m-deck/` | presentations: dependency-free scroll-snap slides, keyboard nav, overview, speaker notes, prints to PDF |
+| `skills/pl4m-diagram/` | diagrams as hand-laid inline SVG, with a rough.js hand-drawn variant |
+| `skills/pl4m-drawing/` | watercolor and sketch: an SVG watercolor filter, the Hobbs layered wash, rough.js + perfect-freehand (vendored, MIT), all seeded |
+| `skills/pl4m-doc/` | long-form docs: runbooks, ADRs, specs, how-tos, with contents, copyable code and a print path |
+| `skills/pl4m-proposal/` | team decision docs: proposals, one-pagers, roadmaps, retros, status updates — the ask first, owners and dates on everything, a decision log |
+| `skills/pl4m-report/` | data reports: KPI tiles and inline SVG charts drawn from JSON embedded in the page, with the data table from the same JSON |
+
+Every skill's `templates/*.html` is a working example, built from the
+`.src.html` next to it by `node tools/build-examples.mjs` and rendered
+under pl4m's real CSP by `node tools/render-examples.mjs` (screenshots in
+`docs/examples/`).
 
 ## Install in Claude Code
 

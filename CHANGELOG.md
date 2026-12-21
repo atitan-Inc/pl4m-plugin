@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+Eight new skills: a shared design foundation and seven page types built on
+it.
+
+- **`pl4m-style`** (the foundation): CSS custom-property tokens in three
+  layers (`@layer pl4m-base, pl4m-theme, pl4m-user` — the user block wins
+  regardless of specificity), four themes with light **and** dark schemes,
+  every text pair contrast-checked ≥ 4.5:1 (`paper`, `studio`, `terminal`,
+  `keynote`), Utopia-style fluid type (`--step--1…5`) and space
+  (`--space-3xs…2xl`) scales, Every-Layout-style primitives reimplemented
+  from scratch (`.stack`, `.center`, `.cluster`, `.sidebar`, `.switcher`,
+  `.grid`, `.cover`, `.frame`), a small component set, print CSS, and the
+  plan step + accessibility + anti-slop checklists. User overrides via the
+  `pl4m-user` style block or an optional `pl4m.style.md`.
+- **`pl4m-page`**: landing / personal / event / announcement / blog-post
+  recipes; the event example shows the `data:text/calendar` + `download`
+  add-to-calendar trick and the no-forms RSVP pattern
+  (`form-action 'none'`).
+- **`pl4m-deck`**: dependency-free scroll-snap deck — works with JS off,
+  keyboard nav + overview grid + speaker notes + `#sN` deep links with it,
+  prints one slide per page to PDF. Nine named layouts.
+- **`pl4m-diagram`**: hand-laid inline SVG on a grid (shapes carry roles,
+  colour never alone, text alternative required), plus the rough.js
+  hand-drawn variant of the same coordinates.
+- **`pl4m-drawing`**: watercolor SVG filter (turbulence + grain + pooled
+  rim), the Tyler Hobbs layered-wash technique reimplemented, rough.js
+  4.6.6 and perfect-freehand 1.2.2 **vendored** (both MIT, license headers
+  kept) so pages inline them with no CDN at view time, seeded RNG
+  everywhere, and a render-and-look rule.
+- **`pl4m-doc`**: runbook / ADR / spec / how-to / API-notes templates with
+  sticky contents, anchored headings, copyable code, callouts, print path.
+- **`pl4m-proposal`**: decision docs for teams — proposal (TL;DR + the ask
+  first, options table with the do-nothing row, risks with mitigations,
+  decision log), one-pager, roadmap (Now/Next/Later), retro/postmortem,
+  status update. Owners and dates on everything; prints as the one-pager.
+- **`pl4m-report`**: data reports — takeaway headline, KPI tiles, inline
+  SVG line/bar charts drawn from JSON embedded in the page (zero-based
+  bars, direct labels, theme-token colours), the data table from the same
+  JSON, an as-of stamp. Snapshot by design: the CSP has no live data path.
+- Tooling: `tools/build-examples.mjs` assembles each skill's
+  `templates/*.src.html` (inline markers) into committed example pages;
+  `tools/render-examples.mjs` renders them all in headless Chromium under
+  pl4m's real CSP — screenshots to `docs/examples/`, fails on any CSP
+  violation, console error, missing alt/label or extra `h1`; the deck also
+  gets keyboard-nav, overview and PDF checks. All examples pass; every
+  screenshot was reviewed by eye.
+- CSP facts verified against hosty `workers/serve/src/headers.ts`: script
+  CDNs cdnjs/jsdelivr/tailwind/jquery/unpkg + Google Fonts allowed;
+  `img-src` any https; `frame-src 'self'`; `form-action 'none'`;
+  `connect-src` self + CDNs only. The skills prefer inline/vendored code
+  over CDNs anyway.
 ## 0.2.1 (unreleased)
 
 Audit fixes: shorter skills, same rules, three corrections verified against
