@@ -1,7 +1,7 @@
 // Render every template in headless Chromium (playwright-core, a throwaway
 // profile, nothing installed into a real browser) at desktop and phone sizes,
 // served over loopback WITH the content CSP pl4m's serve Worker sends
-// (hosty origin/main workers/serve/src/headers.ts, buildCsp), so a page that
+// (pl4m-app origin/main workers/serve/src/headers.ts, buildCsp), so a page that
 // would break on pl4m breaks here. Fails on any CSP violation or page error.
 //
 // Then exercises click counting twice: with a stand-in for the store

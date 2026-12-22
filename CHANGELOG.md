@@ -26,7 +26,7 @@ it.
   colour never alone, text alternative required), plus the rough.js
   hand-drawn variant of the same coordinates.
 - **`pl4m-drawing`**: watercolor SVG filter (turbulence + grain + pooled
-  rim), the Tyler Hobbs layered-wash technique reimplemented, rough.js
+  rim), Hobbs' layered-wash method reimplemented, rough.js
   4.6.6 and perfect-freehand 1.2.2 **vendored** (both MIT, license headers
   kept) so pages inline them with no CDN at view time, seeded RNG
   everywhere, and a render-and-look rule.
@@ -47,7 +47,7 @@ it.
   violation, console error, missing alt/label or extra `h1`; the deck also
   gets keyboard-nav, overview and PDF checks. All examples pass; every
   screenshot was reviewed by eye.
-- CSP facts verified against hosty `workers/serve/src/headers.ts`: script
+- CSP facts verified against pl4m-app `workers/serve/src/headers.ts`: script
   CDNs cdnjs/jsdelivr/tailwind/jquery/unpkg + Google Fonts allowed;
   `img-src` any https; `frame-src 'self'`; `form-action 'none'`;
   `connect-src` self + CDNs only. The skills prefer inline/vendored code
@@ -55,9 +55,9 @@ it.
 ## 0.2.1 (unreleased)
 
 Audit fixes: shorter skills, same rules, three corrections verified against
-hosty source.
+the pl4m-app source.
 
-- **Corrected**: version history is full on Standard too (hosty migration
+- **Corrected**: version history is full on Standard too (pl4m-app migration
   `20270309000100`, 2026-12-19) — the old "Standard keeps the last 10" was
   stale. Drafts (`releases_on_publish: false`) are Pro **and Team**.
 - **Added**: ask the audience question (just them / specific people /
@@ -84,7 +84,7 @@ hosty source.
 
 ## 0.2.0 (unreleased)
 
-The site workspace, now that hosty ships it.
+The site workspace, now that the platform ships it.
 
 - Skill `pl4m`: the workflow **pull → edit locally → preview → check →
   (compare) publish → confirm → mount/move/release**, using the real tools
@@ -98,7 +98,7 @@ The site workspace, now that hosty ships it.
   preview does and doesn't emulate, every dry-run conflict kind, the
   link-check codes, and index pages (`configure_index`).
 - Linking between pages is **relative** (`about/`, `../about/`), not
-  `/about`: on hosty a root-absolute `href` refuses the mount with
+  `/about`: on the platform a root-absolute `href` refuses the mount with
   `ABSOLUTE_ASSET_PATH`. Both skills say so and say how to fix it.
 - `reference/errors.md`: the link-check finding codes (`BROKEN_LINK`,
   `MISSING_ASSET`, `MISSING_ANCHOR`, `CODE_HOST_LINK`, `PRIVATE_LINK`),
@@ -121,7 +121,7 @@ The site workspace, now that hosty ships it.
 First version.
 
 - Claude Code plugin `pl4m` (display name Platform) and a one-plugin
-  marketplace `pl4m`: `/plugin marketplace add tylew/pl4m-plugin`, then
+  marketplace `pl4m`: `/plugin marketplace add atitan-Inc/pl4m-plugin`, then
   `/plugin install pl4m@pl4m`.
 - `.mcp.json`: the `pl4m` server at `https://app.pl4m.com/mcp` (OAuth, no
   token in any file).

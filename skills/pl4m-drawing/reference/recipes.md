@@ -51,7 +51,7 @@ Tuning: `scale` 18–30 (how torn the edge is), body speckle via the
 Different `seed` per pigment. The filter region margins are not optional —
 without them the displacement clips to a hard rectangle.
 
-## 2. The layered wash (Tyler Hobbs' method, reimplemented)
+## 2. The layered wash (Hobbs' method, reimplemented)
 
 Recursive midpoint displacement on a polygon; stack ~40 re-deformed copies
 at ~3% opacity. The overlap statistics make the soft edge and dense body.

@@ -2,7 +2,8 @@
   "name": "pl4m",
   "description": "The Platform (pl4m) plugin for Claude Code.",
   "owner": {
-    "name": "Platform",
+    "name": "aTitan Inc.",
+    "email": "info@atitan.tech",
     "url": "https://pl4m.com"
   },
   "plugins": [

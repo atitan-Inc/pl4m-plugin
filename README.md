@@ -25,19 +25,19 @@ under pl4m's real CSP by `node tools/render-examples.mjs` (screenshots in
 ## Install in Claude Code
 
 ```
-/plugin marketplace add tylew/pl4m-plugin
+/plugin marketplace add atitan-Inc/pl4m-plugin
 /plugin install pl4m@pl4m
 ```
 
 or from a shell:
 
 ```sh
-claude plugin marketplace add tylew/pl4m-plugin
+claude plugin marketplace add atitan-Inc/pl4m-plugin
 claude plugin install pl4m@pl4m
 ```
 
 On Claude Code 2.1.275 or later it's one step:
-`/plugin install pl4m --marketplace tylew/pl4m-plugin`.
+`/plugin install pl4m --marketplace atitan-Inc/pl4m-plugin`.
 
 Then run `/mcp`, pick **pl4m**, and sign in. Ask for something like "publish
 this page to pl4m" or "make me a link-in-bio page". The skills load on their own.
