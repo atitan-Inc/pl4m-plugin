@@ -573,7 +573,7 @@ document.querySelectorAll("form.contact").forEach(function(f){
 
 // Only present when analytics.clicks is on. Its text contains claude.use(,
 // which is what makes pl4m inject the storage shim at publish time and emit
-// the ARTIFACT_STORAGE warning (hosty services/api/src/hosty_api/publish/source_scan.py).
+// the ARTIFACT_STORAGE warning (pl4m-app services/api/src/pl4m_api/publish/source_scan.py).
 // It never says `window.claude` bare: that spelling trips the CLAUDE_API_CALL
 // warning ("window.claude.complete won't work outside Claude") for nothing.
 const CLICK_SCRIPT = `(function(){

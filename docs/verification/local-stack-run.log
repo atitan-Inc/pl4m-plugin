@@ -17,7 +17,7 @@ store read clicks/* (independent of the page) -> {"neon-static":3,"tee":1}
 list_site -> site.url=null
 mount_artifact(path="/") on Free -> ok=false {"code":"QUOTA_EXCEEDED","message":"this account may not publish to a site on the free tier","hint":"This is a Pro feature."}
 PUT /v1/owners/<uuid>/handle on Free -> 402 {"ok":false,"errors":[{"code":"QUOTA_EXCEEDED","message":"this account may not claim a username on the free tier","hint":"This is a Pro feature."}],"warnings":[]}
-=== 2. STANDARD owner -- PAID PATH (tier set with public.hosty_set_owner_tier, the audited plan change; no per-flag override) ===
+=== 2. STANDARD owner -- PAID PATH (tier set with public.pl4m_set_owner_tier, the audited plan change; no per-flag override) ===
 $ node build.mjs templates/creator/links.json -o index.html  (exit 0)
 <plugin>/skills/pl4m-links/templates/creator/links.json: valid -> <out>/index.html (30.9 KiB)
 list_orgs -> tier=standard releases_on_publish=true may_claim_handle=true may_enable_site=true

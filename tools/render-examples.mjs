@@ -31,7 +31,7 @@ for (const skill of readdirSync(join(root, "skills"))) {
   }
 }
 
-// The site-page policy: hosty workers/serve/src/headers.ts buildCsp() minus
+// The site-page policy: pl4m-app workers/serve/src/headers.ts buildCsp() minus
 // frame-ancestors (a site route carries none). Third-party script CDNs and
 // the runtime origin are omitted: these pages must load no third-party
 // script, so leaving them out only makes the check stricter.

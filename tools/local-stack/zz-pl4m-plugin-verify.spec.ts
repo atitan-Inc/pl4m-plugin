@@ -1,7 +1,7 @@
 /**
  * pl4m-plugin PR #1 verification: the pl4m-links skill end to end on a local
- * hosty stack. NOT part of hosty; tools/local-stack/drive-slot.sh copies it
- * into a throwaway hosty worktree and removes it again.
+ * pl4m-app stack. NOT part of pl4m-app; tools/local-stack/drive-slot.sh copies it
+ * into a throwaway pl4m-app worktree and removes it again.
  *
  * NO entitlement overrides (review r1: `allowSite()` hid that sites are paid).
  *
@@ -10,7 +10,7 @@
  *      click counts on the one link; the skill STOPS at the one link, and a
  *      mount attempt is refused with QUOTA_EXCEEDED (as is claiming a handle).
  *   2. STANDARD owner (PAID PATH, labelled): tier set through
- *      public.hosty_set_owner_tier, the audited function
+ *      public.pl4m_set_owner_tier, the audited function
  *      scripts/admin/set-tier.sh uses -- the real plan mechanism, not a
  *      per-flag override. Claim a handle, mount at "/", the site path serves
  *      with no credential, and claude.use("db") is null there.
@@ -52,7 +52,7 @@ function buildCreator(): string {
 
 function storeHeaders(code: string, pass: string): Record<string, string> {
   const host = artifactHost(code);
-  return { host, accept: "application/json", origin: `http://${host}`, "sec-fetch-site": "same-origin", "sec-fetch-dest": "empty", cookie: `__Host-hosty_vt=${pass}` };
+  return { host, accept: "application/json", origin: `http://${host}`, "sec-fetch-site": "same-origin", "sec-fetch-dest": "empty", cookie: `__Host-pl4m_vt=${pass}` };
 }
 async function readClicks(request: APIRequestContext, code: string): Promise<Record<string, number>> {
   const t = await post(request, `/v1/artifacts/by-code/${code}/frame-token`, null, {});
@@ -65,7 +65,7 @@ async function readClicks(request: APIRequestContext, code: string): Promise<Rec
 
 async function ownerWithMcp(label: string, tier: string | null): Promise<{ account: TestAccount; token: string; mcp: HttpMcp }> {
   const account = await makeAccount(label);
-  if (tier !== null) await setPlan(account.ownerId, tier); // hosty_set_owner_tier: the real, audited plan change
+  if (tier !== null) await setPlan(account.ownerId, tier); // pl4m_set_owner_tier: the real, audited plan change
   const token = await mintPat(account);
   const mcp = new HttpMcp(token);
   await mcp.initialize();
@@ -155,9 +155,9 @@ test("FREE owner: publish, one link, click counts; the skill stops at the one li
   expect(JSON.parse(claimBody).errors[0].code).toBe("QUOTA_EXCEEDED");
 });
 
-test("STANDARD owner (PAID PATH, tier via hosty_set_owner_tier): mount, the site serves, and claude.use(\"db\") is null there", async ({ request, browser }) => {
+test("STANDARD owner (PAID PATH, tier via pl4m_set_owner_tier): mount, the site serves, and claude.use(\"db\") is null there", async ({ request, browser }) => {
   test.setTimeout(180_000);
-  log("=== 2. STANDARD owner -- PAID PATH (tier set with public.hosty_set_owner_tier, the audited plan change; no per-flag override) ===");
+  log("=== 2. STANDARD owner -- PAID PATH (tier set with public.pl4m_set_owner_tier, the audited plan change; no per-flag override) ===");
   const html = buildCreator();
   const { account, token, mcp } = await ownerWithMcp("pl4mstd", "standard");
   const me = ((await mcp.call("list_orgs", {})) as any).owners[0];
