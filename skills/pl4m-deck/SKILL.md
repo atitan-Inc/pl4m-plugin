@@ -55,10 +55,12 @@ mounting follow the `pl4m` skill.
 | `chart` | evidence | `h3` + `figure` with inline SVG + `figcaption` |
 | `closing` | the ask / landing | `.kicker` + `h2` + `.muted` |
 
-Charts are **inline SVG** sized with `viewBox`, colours from
-`var(--color-accent)` / `var(--color-muted)` / `var(--color-border)`, with
-`role="img"` + `<title>`/`<desc>` and the real numbers in the labels (see
-slide 7 of the example). For a hand-drawn look, use the `pl4m-diagram` /
+Charts come from the `pl4m-chart` module: inline
+`skills/pl4m-chart/assets/chart.js` verbatim after `deck.js`, put an empty
+`<div id="…">` in the `figure`, and call `PL4MChart.render("#…", "bar",
+{ …, scale: 1.5 })` (`scale` makes slide-sized text). It gives theme
+colours, `role="img"` + `<title>`/`<desc>` with the real numbers, and
+direct labels (see slide 7 of the example). For a hand-drawn look, use the `pl4m-diagram` /
 `pl4m-drawing` skills' recipes inside a `chart` slide.
 
 ## Rules

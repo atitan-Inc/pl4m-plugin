@@ -11,7 +11,7 @@
   2. Theme: keynote (dark, amber accent).
   3. Accent: slide titles' kicker rule + the one big number.
   4. Type: slide-step-0 body, slide-step-3 titles, slide-step-4 on the title slide.
-  5. Memorable: the hand-counted tally chart on slide 7.
+  5. Memorable: the hand-counted tally chart on slide 7 (drawn by pl4m-chart).
 -->
 <style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
 <style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/keynote.css*/</style>
@@ -81,21 +81,7 @@
   <section class="slide" data-layout="chart" id="s7" aria-label="Survival chart">
     <h3>Seedlings alive, day ten</h3>
     <figure>
-      <svg viewBox="0 0 560 220" role="img" aria-labelledby="chart-title chart-desc" style="max-inline-size:34rem">
-        <title id="chart-title">Survival by treatment</title>
-        <desc id="chart-desc">Bare soil 3 of 12, cover only 7 of 12, cover plus warm soil 11 of 12.</desc>
-        <g font-size="15" fill="var(--color-text)">
-          <rect x="150" y="30"  width="117" height="34" fill="var(--color-border)" rx="4"/>
-          <rect x="150" y="90"  width="273" height="34" fill="var(--color-muted)" rx="4"/>
-          <rect x="150" y="150" width="390" height="34" fill="var(--color-accent)" rx="4"/>
-          <text x="140" y="52"  text-anchor="end">bare soil</text>
-          <text x="140" y="112" text-anchor="end">cover only</text>
-          <text x="140" y="172" text-anchor="end">cover + warm soil</text>
-          <text x="275" y="52">3 / 12</text>
-          <text x="431" y="112">7 / 12</text>
-          <text x="470" y="172" fill="var(--color-accent-contrast)">11 / 12</text>
-        </g>
-      </svg>
+      <div id="chart-s7" style="max-inline-size:40rem"></div>
       <figcaption>Ten days after the −6&nbsp;°C night. Full tallies in the notes.</figcaption>
     </figure>
     <aside class="notes">Bare: 3/12. Cover: 7/12. Cover+warm: 11/12. The one loss had a slug, not frost damage.</aside>
@@ -122,5 +108,13 @@
 <p class="deck-help no-print" aria-hidden="true">← → navigate · o overview · f fullscreen</p>
 
 <script>//inline:skills/pl4m-deck/assets/deck.js</script>
+<script>//inline:skills/pl4m-chart/assets/chart.js</script>
+<script>
+PL4MChart.render("#chart-s7", "bar", {
+  title: "Survival by treatment",
+  rows: [{ label: "bare soil", value: 3 }, { label: "cover only", value: 7 }, { label: "cover + warm soil", value: 11 }],
+  highlight: 2, max: 12, format: (v) => `${v} / 12`, scale: 1.5,
+});
+</script>
 </body>
 </html>

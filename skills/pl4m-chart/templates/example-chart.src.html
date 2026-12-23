@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five charts, one module: a pl4m-chart sampler</title>
+<meta name="description" content="Example pl4m-chart page: line, area, bar, donut and sparkline charts drawn from embedded JSON by one zero-dependency SVG module, each with a data table.">
+<!--
+  pl4m-style plan:
+  1. Purpose: show every pl4m-chart type with real-looking data and its text alternative.
+  2. Theme: paper (light; dark via prefers-color-scheme), defaults.
+  3. Accent: the one emphasised series or bar per chart; everything else muted.
+  4. Type: step-3 title, step-1 section heads, step-0 body, step--1 captions.
+  5. Memorable: sparklines sitting inside the KPI numbers they explain.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/paper.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  h1 { font-size: var(--step-3); max-inline-size: 26ch; }
+  .meta, figcaption { font-size: var(--step--1); color: var(--color-muted); }
+  .panel { background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-s) var(--space-m); }
+  figure { margin: 0; }
+  figcaption { margin-block-start: var(--space-2xs); max-inline-size: var(--measure); }
+  .kpis { --min: 13rem; }
+  .kpi .spark { margin-block-start: var(--space-2xs); }
+  .pc-data { margin-block-start: var(--space-xs); font-size: var(--step--1); }
+  .pc-data summary { cursor: pointer; color: var(--color-accent); min-block-size: 44px; display: flex; align-items: center; }
+  .pc-data table { margin-block-start: var(--space-2xs); }
+  .two { --threshold: 46rem; }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center stack" style="--stack: var(--space-l); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <p class="meta">Neighbourhood tool library · data as of <time datetime="2026-12-15">15 December 2026</time></p>
+    <h1>Loans are up a third, and the drill does most of the work</h1>
+    <p class="muted prose">Every chart on this page comes from the same small module and the JSON block at the
+      bottom of the source. Each one has a title and a description with the real numbers, and a
+      data table one click away.</p>
+  </header>
+
+  <section aria-label="Key numbers" class="grid kpis">
+    <div class="stat panel kpi"><span class="stat-value">1,284</span><span class="stat-label">loans this year (962 last year)</span><div class="spark" id="spark-loans"></div></div>
+    <div class="stat panel kpi"><span class="stat-value">96%</span><span class="stat-label">returned on time (91% last year)</span><div class="spark" id="spark-ontime"></div></div>
+    <div class="stat panel kpi"><span class="stat-value">311</span><span class="stat-label">members who borrowed (up 74)</span><div class="spark" id="spark-members"></div></div>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-line">
+    <h2 id="h-line">Loans by month, against last year</h2>
+    <figure class="panel">
+      <div id="c-line"></div>
+      <figcaption>Line: two series labelled at their ends. This year in the accent colour and solid; last year muted and dashed, so the pair still reads in greyscale.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack-s" aria-labelledby="h-area">
+    <h2 id="h-area">Members who borrowed, running total</h2>
+    <figure class="panel">
+      <div id="c-area"></div>
+      <figcaption>Area: one cumulative series filled to a zero baseline.</figcaption>
+    </figure>
+  </section>
+
+  <div class="switcher two">
+    <section class="stack-s" aria-labelledby="h-bar">
+      <h2 id="h-bar">Most-borrowed tools</h2>
+      <figure class="panel">
+        <div id="c-bar"></div>
+        <figcaption>Bar: horizontal, zero baseline, values on the bars, the leader in the accent.</figcaption>
+      </figure>
+    </section>
+    <section class="stack-s" aria-labelledby="h-donut">
+      <h2 id="h-donut">Where borrowers live</h2>
+      <figure class="panel">
+        <div id="c-donut"></div>
+        <figcaption>Donut: four parts of one whole, each named with its count and share.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="stack-s" aria-labelledby="h-cols">
+    <h2 id="h-cols">Repairs per quarter</h2>
+    <figure class="panel">
+      <div id="c-cols"></div>
+      <figcaption>Vertical bars for a short time series; the current quarter highlighted.</figcaption>
+    </figure>
+  </section>
+
+  <p class="meta">Data embedded in this page (view source: <code>#chart-data</code>). Charts drawn by <code>pl4m-chart</code> 0.5.0, inlined from <code>skills/pl4m-chart/assets/chart.js</code>.</p>
+</main>
+
+<script id="chart-data" type="application/json">
+{
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+  "loans2026": [64, 71, 98, 131, 152, 140, 118, 109, 126, 141, 134],
+  "loans2025": [51, 55, 74, 96, 112, 101, 88, 80, 92, 109, 104],
+  "members": [41, 70, 112, 151, 190, 214, 231, 248, 270, 293, 311],
+  "ontime": [91, 92, 93, 92, 94, 95, 95, 96, 96, 97, 96],
+  "tools": [
+    { "label": "cordless drill", "value": 212 },
+    { "label": "ladder", "value": 164 },
+    { "label": "hedge trimmer", "value": 131 },
+    { "label": "pressure washer", "value": 97 },
+    { "label": "tile cutter", "value": 58 }
+  ],
+  "areas": [
+    { "label": "Riverside", "value": 128 },
+    { "label": "Old Town", "value": 92 },
+    { "label": "Hillcrest", "value": 61 },
+    { "label": "elsewhere", "value": 30 }
+  ],
+  "repairs": [
+    { "label": "Q1 2026", "value": 14 },
+    { "label": "Q2", "value": 22 },
+    { "label": "Q3", "value": 19 },
+    { "label": "Q4", "value": 11 }
+  ]
+}
+</script>
+<script>//inline:skills/pl4m-chart/assets/chart.js</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("chart-data").textContent);
+const pct = (v) => `${v}%`;
+PL4MChart.render("#spark-loans", "sparkline", { title: "Loans per month, 2026", values: D.loans2026 });
+PL4MChart.render("#spark-ontime", "sparkline", { title: "Returned on time, per month", values: D.ontime, format: pct });
+PL4MChart.render("#spark-members", "sparkline", { title: "Members who borrowed, running total", values: D.members });
+PL4MChart.render("#c-line", "line", {
+  title: "Loans per month, 2026 against 2025", labels: D.months, categoryName: "Month",
+  series: [{ name: "2026", values: D.loans2026, emphasis: true }, { name: "2025", values: D.loans2025 }],
+  table: true,
+});
+PL4MChart.render("#c-area", "area", {
+  title: "Members who borrowed, running total, 2026", labels: D.months, categoryName: "Month",
+  series: [{ name: "members", values: D.members, emphasis: true }], table: true,
+});
+PL4MChart.render("#c-bar", "bar", { title: "Loans by tool, 2026", rows: D.tools, highlight: 0, categoryName: "Tool", valueName: "Loans", table: true });
+PL4MChart.render("#c-donut", "donut", { title: "Borrowers by neighbourhood, 2026", parts: D.areas, center: "311", centerLabel: "members", categoryName: "Neighbourhood", valueName: "Members", table: true });
+PL4MChart.render("#c-cols", "bar", { title: "Repairs per quarter, 2026", rows: D.repairs, orientation: "vertical", highlight: 3, height: 220, categoryName: "Quarter", valueName: "Repairs", table: true });
+</script>
+</body>
+</html>
