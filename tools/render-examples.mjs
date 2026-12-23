@@ -156,6 +156,43 @@ for (const [name] of Object.entries(pages)) {
     for (const i of issues.filter((x) => !/fonts\./.test(x))) problems.push(`${name}/nav: ${i}`);
     await context.close();
   }
+
+  // explainer: readable with JS off; no hiding under reduced motion; with
+  // motion, steps start hidden and every one is revealed by scrolling alone.
+  if (name.includes("explainer")) {
+    const state = (page) => page.evaluate(() => ({
+      revealOn: document.documentElement.classList.contains("reveal-on"),
+      steps: [...document.querySelectorAll(".reveal")].map((el) => +getComputedStyle(el).opacity),
+      rough: document.querySelectorAll("svg[data-rough]").length,
+    }));
+    // 1. JavaScript off
+    let context = await browser.newContext({ ...VIEWPORTS.phone, javaScriptEnabled: false });
+    let { page } = await open(context, name);
+    let st = await state(page);
+    await page.screenshot({ path: join(out, `${name}-nojs-phone.png`), fullPage: true });
+    const text = await page.evaluate(() => [...document.querySelectorAll(".step h2")].filter((h) => h.getBoundingClientRect().height > 0).length);
+    console.log(`${name.padEnd(22)} js-off  -> revealOn=${st.revealOn} opacities=${st.steps.join(",")} headingsVisible=${text} rough=${st.rough}`);
+    if (st.revealOn || st.steps.some((o) => o !== 1) || text !== st.steps.length) problems.push(`${name}: not fully readable with JS off ${JSON.stringify(st)}`);
+    await context.close();
+    // 2. reduced motion: nothing hidden, nothing animated, before any scroll
+    context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce" });
+    ({ page } = await open(context, name));
+    st = await state(page);
+    console.log(`${name.padEnd(22)} reduce  -> revealOn=${st.revealOn} opacities=${st.steps.join(",")} rough=${st.rough}`);
+    if (st.revealOn || st.steps.some((o) => o !== 1) || st.rough !== 4 /* steps 1, 2, 3 and 5 carry rough.js arrows */) problems.push(`${name}: reduced motion still hides or lacks ink ${JSON.stringify(st)}`);
+    await context.close();
+    // 3. motion allowed: below-the-fold steps hidden at load, all shown after scrolling
+    context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "no-preference" });
+    ({ page } = await open(context, name));
+    const before = await state(page);
+    const H = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= H; y += 300) { await page.mouse.wheel(0, 300); await page.waitForTimeout(80); }
+    await page.waitForTimeout(1200);
+    const after = await state(page);
+    console.log(`${name.padEnd(22)} motion  -> revealOn=${before.revealOn} before=${before.steps.join(",")} after=${after.steps.join(",")}`);
+    if (!before.revealOn || !before.steps.some((o) => o < 1) || after.steps.some((o) => o !== 1)) problems.push(`${name}: scroll reveal did not hide-then-show ${JSON.stringify({ before, after })}`);
+    await context.close();
+  }
 }
 
 // multi-page sites: screenshot the home page and one deep page, then visit
