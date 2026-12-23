@@ -8,6 +8,10 @@
 //      on a line that also says "when available".
 //   4. Every relative link inside skills/pl4m resolves, and so does its
 //      #anchor when it names a heading in a Markdown file.
+//   5. Every `pl4m <command> --flag` cited is in `pl4m --help`
+//      (tools/pl4m-cli-help.txt, captured from the installed CLI).
+//
+// Checks 2 (snake_case names only), 4 and 5 also run on every other skill.
 //
 // Then the same checks run on tools/fixtures/skills-drift/, which is broken
 // on purpose: each check must report at least one problem there, or this
@@ -55,7 +59,7 @@ function anchorsOf(file) {
   return out;
 }
 
-export function checkTools(files, base) {
+export function checkTools(files, base, { strict = true } = {}) {
   const current = tools.current;
   const planned = new Set(tools.planned);
   const notTools = new Set(tools.not_tools);
@@ -77,6 +81,9 @@ export function checkTools(files, base) {
         continue;
       }
       if (!(name in current)) {
+        // Outside the core skill, `getStroke(` or `rough.svg(` are library
+        // calls, not MCP tools: only snake_case names are taken as tool claims.
+        if (!strict && !name.includes("_")) continue;
         problems.push(`${where(m.index)}: \`${name}(\` is not a tool in tools/mcp-tools.json`);
         continue;
       }
@@ -124,6 +131,32 @@ export function checkLinks(files, base) {
   return problems;
 }
 
+// Every `pl4m <command> … --flag` cited in a code span or fenced block must
+// be a command and flags that `pl4m --help` lists (snapshot in
+// tools/pl4m-cli-help.txt, from the installed CLI).
+const help = readFileSync(join(root, "tools/pl4m-cli-help.txt"), "utf8");
+const helpCommands = new Set([...help.matchAll(/^\s+pl4m ([a-z]+)(?: ([a-z|]+))?/gm)].flatMap(([, a, b]) => [a, ...(b ? b.split("|").map((x) => `${a} ${x}`) : [])]));
+const helpFlags = new Set([...help.matchAll(/--[a-z][a-z-]*/g)].map((m) => m[0]));
+export function checkCli(files, base) {
+  const problems = [];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    const fenced = [...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]).join("\n");
+    const spans = [...text.replace(/```[\s\S]*?```/g, "").matchAll(/`(pl4m [^`]+)`/g), ...fenced.matchAll(/^\s*\$?\s*(pl4m [^\n]+)$/gm)];
+    for (const m of spans) {
+      const cmd = m[1].replace(/\s#.*$/, "").replace(/\s+/g, " "); // a code span may wrap
+      const words = cmd.split(/\s+/);
+      const sub = words[1];
+      if (!sub || sub.startsWith("-") || /[^a-z]/.test(sub)) continue; // `pl4m --help`, `pl4m-style`
+      const two = `${sub} ${words[2]}`;
+      if (!helpCommands.has(sub) && !helpCommands.has(two)) problems.push(`${relative(base, file)}: \`pl4m ${sub}\` is not a command in pl4m --help`);
+      if (sub === "site" && !helpCommands.has(two)) problems.push(`${relative(base, file)}: \`pl4m ${two}\` is not a command in pl4m --help`);
+      for (const f of cmd.matchAll(/--[a-z][a-z-]*/g)) if (!helpFlags.has(f[0])) problems.push(`${relative(base, file)}: flag \`${f[0]}\` (in \`${cmd.trim()}\`) is not in pl4m --help`);
+    }
+  }
+  return problems;
+}
+
 export function checkWords(skillFile, base, max = MAX_WORDS) {
   const n = wordCount(readFileSync(skillFile, "utf8"));
   return { n, problems: n > max ? [`${relative(base, skillFile)}: ${n} words, over the ${max}-word limit`] : [] };
@@ -132,24 +165,37 @@ export function checkWords(skillFile, base, max = MAX_WORDS) {
 function run(dir, maxWords) {
   const files = mdFiles(dir);
   const words = checkWords(join(dir, "SKILL.md"), root, maxWords);
-  return { files, words, tools: checkTools(files, root), links: checkLinks(files, root) };
+  return { files, words, tools: checkTools(files, root), links: checkLinks(files, root), cli: checkCli(files, root) };
 }
 
 let failed = false;
 
 // The real skill: every check must be clean.
 const real = run(join(root, "skills/pl4m"), MAX_WORDS);
-for (const [label, problems] of [["words", real.words.problems], ["tools", real.tools], ["links", real.links]]) {
+for (const [label, problems] of [["words", real.words.problems], ["tools", real.tools], ["links", real.links], ["cli", real.cli]]) {
   console.log(`${problems.length ? "FAIL" : "PASS"}  skills/pl4m ${label}${label === "words" ? ` (${real.words.n} / ${MAX_WORDS})` : ""}`);
   for (const p of problems) console.log(`        ${p}`);
   if (problems.length) failed = true;
 }
 console.log(`      ${real.files.length} files, ${Object.keys(tools.current).length} current tools from ${tools.source.repo}@${tools.source.commit}`);
 
+// Every other skill: tool names it cites, its links and anchors, its CLI.
+const others = readdirSync(join(root, "skills")).filter((d) => d !== "pl4m" && existsSync(join(root, "skills", d, "SKILL.md")));
+const otherFiles = others.flatMap((d) => mdFiles(join(root, "skills", d)));
+for (const [label, problems] of [
+  ["tools", checkTools(otherFiles, root, { strict: false })],
+  ["links", checkLinks(otherFiles, root)],
+  ["cli", checkCli(otherFiles, root)],
+]) {
+  console.log(`${problems.length ? "FAIL" : "PASS"}  other skills ${label} (${others.length} skills, ${otherFiles.length} files)`);
+  for (const p of problems) console.log(`        ${p}`);
+  if (problems.length) failed = true;
+}
+
 // The broken fixture: every check must catch something. Its SKILL.md is
 // short, so the word check runs with a limit it is known to exceed.
 const fixture = run(join(root, "tools/fixtures/skills-drift"), 20);
-for (const [label, problems] of [["words", fixture.words.problems], ["tools", fixture.tools], ["links", fixture.links]]) {
+for (const [label, problems] of [["words", fixture.words.problems], ["tools", fixture.tools], ["links", fixture.links], ["cli", fixture.cli]]) {
   const ok = problems.length > 0;
   console.log(`${ok ? "PASS" : "FAIL"}  fixture rejected by ${label} (${problems.length} problem${problems.length === 1 ? "" : "s"}, expected ≥ 1)`);
   if (!ok) failed = true;
@@ -163,8 +209,10 @@ const expected = [
   /planned argument `publish_artifact\(folder=\)` on a line without/,
   /missing\.md does not exist/,
   /no heading #no-such-heading/,
+  /flag `--description`/,
+  /`pl4m deploy` is not a command/,
 ];
-const all = [...fixture.tools, ...fixture.links];
+const all = [...fixture.tools, ...fixture.links, ...fixture.cli];
 for (const re of expected) {
   const hit = all.some((p) => re.test(p));
   if (!hit) {

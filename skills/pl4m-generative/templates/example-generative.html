@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeded studies: generative art from one number</title>
+<meta name="description" content="Example pl4m-generative page: a flow field, a noise field, a soft gradient mesh, a Truchet pattern and a data rose, all drawn from one seed in the URL, with PNG and SVG export.">
+<!--
+  pl4m-style plan:
+  1. Purpose: five generative pieces that are reproducible from one seed.
+  2. Theme: studio (light); the art uses its own fixed pigment palette so exports look the same anywhere.
+  3. Accent: the seed controls; the art carries the colour.
+  4. Type: step-4 title, step-1 piece titles, step-0 body, step--1 captions.
+  5. Memorable: the seed is the whole recipe: change it in the address bar and every piece changes with it.
+-->
+<style id="pl4m-base">/* pl4m-style base.css — tokens, reset, layout primitives, components.
+   Inline this whole file into the page's <head>, then one theme file from
+   themes/, then the user's own <style id="pl4m-user"> block (may be empty).
+   The @layer order makes the user block win regardless of specificity.
+   Component rules use var(--…) only: a theme swap or a token override in
+   the user layer restyles everything. Written for pl4m's CSP: no imports,
+   no external requests (fonts are the page's own choice). */
+@layer pl4m-base, pl4m-theme, pl4m-user;
+
+@layer pl4m-base {
+  :root {
+    /* color — semantic names only; themes overwrite these */
+    --color-bg: #ffffff;
+    --color-surface: #f6f6f3;
+    --color-surface-2: #ecece7;
+    --color-text: #1c1c1a;
+    --color-muted: #55534c;
+    --color-border: #d9d7cf;
+    --color-accent: #2b59c3;
+    --color-accent-contrast: #ffffff;
+    --color-positive: #1f7a4d;
+    --color-warning: #8a5a00;
+    --color-danger: #b3261e;
+    --color-focus: var(--color-accent);
+    --color-code-bg: var(--color-surface);
+
+    /* type — fluid between 320px and 1240px viewports (ratio 1.2 → 1.25) */
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: var(--font-body);
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --step--1: clamp(0.83rem, 0.81rem + 0.12vw, 0.90rem);
+    --step-0: clamp(1.00rem, 0.96rem + 0.22vw, 1.13rem);
+    --step-1: clamp(1.20rem, 1.13rem + 0.36vw, 1.41rem);
+    --step-2: clamp(1.44rem, 1.33rem + 0.55vw, 1.76rem);
+    --step-3: clamp(1.73rem, 1.57rem + 0.82vw, 2.20rem);
+    --step-4: clamp(2.07rem, 1.84rem + 1.17vw, 2.75rem);
+    --step-5: clamp(2.49rem, 2.16rem + 1.64vw, 3.43rem);
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --measure: 66ch;
+
+    /* space — fluid, same viewport range */
+    --space-3xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.31rem);
+    --space-2xs: clamp(0.50rem, 0.46rem + 0.22vw, 0.63rem);
+    --space-xs: clamp(0.75rem, 0.68rem + 0.33vw, 0.94rem);
+    --space-s: clamp(1.00rem, 0.91rem + 0.43vw, 1.25rem);
+    --space-m: clamp(1.50rem, 1.37rem + 0.65vw, 1.88rem);
+    --space-l: clamp(2.00rem, 1.83rem + 0.87vw, 2.50rem);
+    --space-xl: clamp(3.00rem, 2.74rem + 1.30vw, 3.75rem);
+    --space-2xl: clamp(4.00rem, 3.65rem + 1.74vw, 5.00rem);
+
+    /* shape & depth */
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 16px;
+    --radius-pill: 999px;
+    --border-w: 1px;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.06);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.08);
+
+    /* layout */
+    --page-max: 72rem;
+    --gutter: var(--space-s);
+
+    /* motion */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-1: 120ms;
+    --dur-2: 240ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --dur-1: 0ms; --dur-2: 0ms; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { color-scheme: light; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video, svg, canvas { display: block; max-inline-size: 100%; height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+
+  /* base elements */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 { font-size: var(--step-4); }
+  h2 { font-size: var(--step-2); }
+  h3 { font-size: var(--step-1); }
+  h4 { font-size: var(--step-0); }
+  p, li { text-wrap: pretty; }
+  p, ul, ol, blockquote { max-inline-size: var(--measure); }
+  small { font-size: var(--step--1); }
+  a { color: var(--color-accent); text-underline-offset: 0.15em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-s); }
+  :target { scroll-margin-block-start: var(--space-xl); }
+  hr { border: 0; border-block-start: var(--border-w) solid var(--color-border); margin-block: var(--space-l); }
+  blockquote {
+    border-inline-start: 3px solid var(--color-border);
+    padding-inline-start: var(--space-s);
+    color: var(--color-muted);
+  }
+  code, kbd, samp { font-family: var(--font-mono); font-size: 0.925em; }
+  :not(pre) > code { background: var(--color-code-bg); padding: 0.1em 0.35em; border-radius: var(--radius-s); }
+  pre {
+    background: var(--color-code-bg);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-s);
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: start; color: var(--color-muted); font-size: var(--step--1); margin-block-end: var(--space-2xs); }
+  th, td { text-align: start; padding: var(--space-2xs) var(--space-s); border-block-end: var(--border-w) solid var(--color-border); }
+  th { font-weight: 600; }
+
+  /* layout primitives (Every Layout concepts, reimplemented) */
+  .center { max-inline-size: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+  .prose { max-inline-size: var(--measure); }
+  .stack > * + * { margin-block-start: var(--stack, var(--space-m)); }
+  .stack-s > * + * { margin-block-start: var(--space-s); }
+  .cluster { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-s)); align-items: center; }
+  .sidebar { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+  .sidebar > :first-child { flex-basis: var(--side, 18rem); flex-grow: 1; }
+  .sidebar > :last-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
+  .switcher { display: flex; flex-wrap: wrap; gap: var(--gap, var(--space-m)); }
+  .switcher > * { flex-grow: 1; flex-basis: calc((var(--threshold, 40rem) - 100%) * 999); }
+  .grid { display: grid; gap: var(--gap, var(--space-m)); grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 16rem), 100%), 1fr)); }
+  .cover { display: flex; flex-direction: column; min-block-size: 100dvh; padding: var(--space-l) var(--gutter); }
+  .cover > .cover-main { margin-block: auto; }
+  .frame { aspect-ratio: var(--ratio, 16/9); overflow: hidden; border-radius: var(--radius-m); }
+  .frame > img, .frame > video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .section { padding-block: var(--space-xl); }
+
+  /* components */
+  .button {
+    display: inline-flex; align-items: center; gap: var(--space-2xs);
+    background: var(--color-accent); color: var(--color-accent-contrast);
+    font-weight: 600; text-decoration: none; cursor: pointer;
+    border: var(--border-w) solid transparent; border-radius: var(--radius-m);
+    padding: 0.65em 1.2em; min-block-size: 44px;
+    transition: filter var(--dur-1) var(--ease);
+  }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+  .card {
+    background: var(--color-surface);
+    border: var(--border-w) solid var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-m);
+  }
+  .callout {
+    border: var(--border-w) solid var(--color-border);
+    border-inline-start: 4px solid var(--callout-color, var(--color-accent));
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    padding: var(--space-s) var(--space-m);
+  }
+  .callout.warn { --callout-color: var(--color-warning); }
+  .callout.danger { --callout-color: var(--color-danger); }
+  .callout.positive { --callout-color: var(--color-positive); }
+  .chip {
+    display: inline-block; font-size: var(--step--1); font-weight: 600;
+    background: var(--color-surface-2); color: var(--color-text);
+    border-radius: var(--radius-pill); padding: 0.15em 0.75em;
+  }
+  .stat { display: grid; gap: var(--space-3xs); }
+  .stat > .stat-value { font-size: var(--step-3); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat > .stat-label { color: var(--color-muted); font-size: var(--step--1); }
+  .muted { color: var(--color-muted); }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+  .skip-link {
+    position: absolute; inset-block-start: var(--space-2xs); inset-inline-start: var(--space-2xs);
+    background: var(--color-bg); padding: var(--space-2xs) var(--space-s);
+    border-radius: var(--radius-s); z-index: 10;
+  }
+  .skip-link:not(:focus) {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  }
+
+  /* print: readable on paper, light, no chrome */
+  @media print {
+    :root { --color-bg: #fff; --color-text: #000; }
+    nav, .skip-link, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    a { color: inherit; }
+    .card, .callout, pre { break-inside: avoid; }
+    h1, h2, h3 { break-after: avoid; }
+  }
+}
+</style>
+<style id="pl4m-theme">/* theme: studio — landing pages, product one-pagers, portfolios.
+   Warm neutral ground, one saturated ember accent used on at most one
+   element per screen, bigger radius, one real shadow (hero element only).
+   Contrast (checked): light text/bg 17.5, muted 6.9, accent-as-link 5.0;
+   dark text/bg 14.8, muted 6.8, accent 8.1. All ≥ 4.5:1. */
+@layer pl4m-theme {
+  :root {
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Avenir Next", "Futura", system-ui, sans-serif;
+    --color-bg: #fbfaf7;
+    --color-surface: #f2f0ea;
+    --color-surface-2: #e9e6dd;
+    --color-text: #16150f;
+    --color-muted: #5a574c;
+    --color-border: #ddd9cd;
+    --color-accent: #c2410c;
+    --color-accent-contrast: #ffffff;
+    --radius-m: 10px;
+    --radius-l: 20px;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+    --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+    --color-accent: #fb923c; --color-accent-contrast: #221203;
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #171511; --color-surface: #201d17; --color-surface-2: #29251d;
+      --color-text: #ece7dc; --color-muted: #a49e8e; --color-border: #3b372c;
+      --color-accent: #fb923c; --color-accent-contrast: #221203;
+      --shadow-2: 0 4px 16px rgb(0 0 0 / 0.4);
+    }
+  }
+}
+</style>
+<style id="pl4m-user">@layer pl4m-user {
+  h1 { max-inline-size: 20ch; }
+  .controls { --gap: var(--space-xs); background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-s); }
+  .controls label { font-weight: 600; }
+  .controls input { inline-size: 9ch; min-block-size: 44px; padding: 0 0.6em; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-s); background: var(--color-bg); font-variant-numeric: tabular-nums; }
+  .controls output { font-family: var(--font-mono); }
+  .pieces { --min: 22rem; }
+  .piece { margin: 0; display: grid; gap: var(--space-2xs); align-content: start; }
+  .piece .art { border-radius: var(--radius-m); overflow: hidden; border: var(--border-w) solid var(--color-border); background: #f7f1e5; aspect-ratio: 8 / 5; }
+  .piece .art > * { inline-size: 100%; block-size: 100%; }
+  .piece h2 { font-size: var(--step-1); }
+  .piece figcaption { font-size: var(--step--1); color: var(--color-muted); }
+  .exports { --gap: var(--space-2xs); }
+  .exports .button { font-size: var(--step--1); padding: 0.4em 0.9em; }
+  .wide { grid-column: 1 / -1; }
+  .wide .art { aspect-ratio: 16 / 9; }
+  @media print { .controls, .exports { display: none; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="center stack" style="--stack: var(--space-l); padding-block: var(--space-xl)">
+
+  <header class="stack-s">
+    <h1>Seeded studies: five pictures from one number</h1>
+    <p class="muted prose">Every mark below comes from the seed. The same seed always draws the same pictures, so a link with <code>#seed=…</code> is the whole recipe. Change it, or roll a new one.</p>
+    <noscript><p class="callout warn">These pictures are drawn by JavaScript in your browser. With it switched off you'll see the descriptions only.</p></noscript>
+  </header>
+
+  <div class="controls cluster" role="group" aria-label="Seed">
+    <label for="seed-input">Seed</label>
+    <input id="seed-input" type="number" inputmode="numeric" min="0" max="4294967295" step="1">
+    <button class="button" type="button" id="apply">Draw</button>
+    <button class="button ghost" type="button" id="roll">New seed</button>
+    <p aria-live="polite">Showing seed <output id="seed-out" for="seed-input"></output></p>
+  </div>
+
+  <div class="grid pieces">
+    <figure class="piece wide">
+      <h2 id="h-flow">Flow field</h2>
+      <div class="art"><canvas id="flow" width="1600" height="900" role="img" aria-labelledby="h-flow flow-cap"></canvas></div>
+      <figcaption id="flow-cap">1,400 seeded strokes follow the angle of a simplex-noise field, Canvas 2D.</figcaption>
+      <div class="exports cluster"><button class="button ghost" type="button" data-export="flow" data-as="png" aria-label="Download flow field PNG">PNG</button></div>
+    </figure>
+
+    <figure class="piece">
+      <h2 id="h-field">Noise field</h2>
+      <div class="art"><svg id="field" viewBox="0 0 800 500" role="img" aria-labelledby="h-field field-cap"></svg></div>
+      <figcaption id="field-cap">A grid of strokes, each turned and sized by the noise underneath. SVG.</figcaption>
+      <div class="exports cluster">
+        <button class="button ghost" type="button" data-export="field" data-as="svg" aria-label="Download noise field SVG">SVG</button>
+        <button class="button ghost" type="button" data-export="field" data-as="png" aria-label="Download noise field PNG">PNG</button>
+      </div>
+    </figure>
+
+    <figure class="piece">
+      <h2 id="h-mesh">Soft mesh</h2>
+      <div class="art"><svg id="mesh" viewBox="0 0 800 500" role="img" aria-labelledby="h-mesh mesh-cap"></svg></div>
+      <figcaption id="mesh-cap">Seven seeded pigment blobs, blurred together into a gradient mesh. SVG.</figcaption>
+      <div class="exports cluster">
+        <button class="button ghost" type="button" data-export="mesh" data-as="svg" aria-label="Download soft mesh SVG">SVG</button>
+        <button class="button ghost" type="button" data-export="mesh" data-as="png" aria-label="Download soft mesh PNG">PNG</button>
+      </div>
+    </figure>
+
+    <figure class="piece">
+      <h2 id="h-truchet">Truchet tiles</h2>
+      <div class="art"><svg id="truchet" viewBox="0 0 800 500" role="img" aria-labelledby="h-truchet truchet-cap"></svg></div>
+      <figcaption id="truchet-cap">Quarter-circle tiles in one of two turns each, chosen by the seed: the arcs join into long paths. SVG.</figcaption>
+      <div class="exports cluster">
+        <button class="button ghost" type="button" data-export="truchet" data-as="svg" aria-label="Download Truchet tiles SVG">SVG</button>
+        <button class="button ghost" type="button" data-export="truchet" data-as="png" aria-label="Download Truchet tiles PNG">PNG</button>
+      </div>
+    </figure>
+
+    <figure class="piece">
+      <h2 id="h-rose">Data rose</h2>
+      <div class="art"><svg id="rose" viewBox="0 0 800 500" role="img" aria-labelledby="h-rose rose-cap"></svg></div>
+      <figcaption id="rose-cap">Tool-library loans per month, January to November 2026, as petals: 64, 71, 98, 131, 152, 140, 118, 109, 126, 141, 134. Petal length is the data; the seed only wobbles the edges.</figcaption>
+      <div class="exports cluster">
+        <button class="button ghost" type="button" data-export="rose" data-as="svg" aria-label="Download data rose SVG">SVG</button>
+        <button class="button ghost" type="button" data-export="rose" data-as="png" aria-label="Download data rose PNG">PNG</button>
+      </div>
+    </figure>
+  </div>
+</main>
+
+<script id="rose-data" type="application/json">
+{ "labels": ["J","F","M","A","M","J","J","A","S","O","N"], "values": [64, 71, 98, 131, 152, 140, 118, 109, 126, 141, 134] }
+</script>
+<script>/*! pl4m-generative gen.js 0.5.0 | seeded randomness, 2D simplex noise and export helpers, zero dependencies.
+   Inline verbatim in a <script>. Exposes globalThis.PL4MGen = { rng, hashSeed, simplex2, exportSvg, exportCanvas, svgToPng, readSeed, writeSeed }.
+   Sources: mulberry32 (Tommy Ettinger, public domain; see bryc/code PRNGs.md);
+   2D simplex noise after Stefan Gustavson, "Simplex noise demystified" (2005), reimplemented. */
+(() => {
+  "use strict";
+
+  // mulberry32: 32-bit state, fast, good enough for art. Same seed, same sequence.
+  const rng = (seed) => () => {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  // A per-piece seed from the page seed and a name, so pieces differ but all follow the one seed.
+  const hashSeed = (seed, name) => {
+    let h = (seed | 0) ^ 0x9e3779b9;
+    for (let i = 0; i < name.length; i++) h = Math.imul(h ^ name.charCodeAt(i), 0x01000193);
+    return h >>> 0;
+  };
+
+  // 2D simplex noise (Gustavson 2005): skew to a triangular grid, sum three
+  // corner contributions. Permutation shuffled by the seeded rng. Output ~[-1, 1].
+  function simplex2(random) {
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    for (let i = 255; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    const perm = new Uint8Array(512);
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const G = [[1, 1], [-1, 1], [1, -1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]];
+    const F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+    const corner = (h, x, y) => {
+      let t = 0.5 - x * x - y * y;
+      if (t < 0) return 0;
+      t *= t;
+      const g = G[h & 7];
+      return t * t * (g[0] * x + g[1] * y);
+    };
+    return (xin, yin) => {
+      const s = (xin + yin) * F2;
+      const i = Math.floor(xin + s), j = Math.floor(yin + s);
+      const t = (i + j) * G2;
+      const x0 = xin - (i - t), y0 = yin - (j - t);
+      const i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1;
+      const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2;
+      const x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+      const ii = i & 255, jj = j & 255;
+      return 70 * (corner(perm[ii + perm[jj]], x0, y0) +
+        corner(perm[ii + i1 + perm[jj + j1]], x1, y1) +
+        corner(perm[ii + 1 + perm[jj + 1]], x2, y2));
+    };
+  }
+
+  // Seed lives in the URL hash (#seed=1234) so a link reproduces the art.
+  const readSeed = (fallback) => {
+    const m = /(?:^|[#&])seed=(\d{1,10})/.exec(location.hash);
+    return m ? Number(m[1]) >>> 0 : fallback;
+  };
+  const writeSeed = (seed) => { location.hash = `seed=${seed >>> 0}`; };
+
+  // Downloads: a Blob URL on an <a download>, revoked afterwards. No network.
+  const save = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const svgText = (svg) => {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+  };
+  const exportSvg = (svg, filename) => save(new Blob([svgText(svg)], { type: "image/svg+xml" }), filename);
+  const exportCanvas = (canvas, filename) => canvas.toBlob((b) => save(b, filename), "image/png");
+  // SVG -> PNG: draw the serialised SVG into a canvas at `scale`, then save.
+  const svgToPng = (svg, filename, scale = 2) => {
+    const vb = svg.viewBox.baseVal;
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([svgText(svg)], { type: "image/svg+xml" }));
+    img.onload = () => {
+      const c = Object.assign(document.createElement("canvas"), { width: vb.width * scale, height: vb.height * scale });
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      exportCanvas(c, filename);
+    };
+    img.src = url;
+  };
+
+  globalThis.PL4MGen = { rng, hashSeed, simplex2, readSeed, writeSeed, exportSvg, exportCanvas, svgToPng, svgText };
+})();
+/* end pl4m-generative gen.js */
+</script>
+<script>
+"use strict";
+const { rng, hashSeed, simplex2, readSeed, writeSeed, exportSvg, exportCanvas, svgToPng } = PL4MGen;
+// Fixed pigments (not theme tokens), so an exported file looks the same anywhere.
+const PAPER = "#f7f1e5", INK = "#2b2a33";
+const PIG = ["#3b5ba9", "#6a994e", "#c1403d", "#d9a441", "#2b2a33"];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const f1 = (n) => n.toFixed(1);
+let drawToken = 0;
+
+function flow(seed) {
+  const c = document.getElementById("flow"), g = c.getContext("2d");
+  const R = rng(hashSeed(seed, "flow")), noise = simplex2(R);
+  const W = c.width, H = c.height, scale = 0.0016 + R() * 0.0014;
+  g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+  g.lineCap = "round";
+  const strokes = Array.from({ length: 1400 }, () => ({
+    x: R() * W, y: R() * H, len: 30 + Math.floor(R() * 90), col: PIG[Math.floor(R() * 4)], w: 1 + R() * 3.5, a: 0.25 + R() * 0.5,
+  }));
+  const one = (s) => {
+    g.strokeStyle = s.col; g.globalAlpha = s.a; g.lineWidth = s.w;
+    g.beginPath(); g.moveTo(s.x, s.y);
+    let { x, y } = s;
+    for (let k = 0; k < s.len; k++) {
+      const ang = noise(x * scale, y * scale) * Math.PI * 2;
+      x += Math.cos(ang) * 4; y += Math.sin(ang) * 4;
+      if (x < 0 || y < 0 || x > W || y > H) break;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  };
+  const token = ++drawToken;
+  c.dataset.done = "false";
+  const finish = () => { g.globalAlpha = 1; c.dataset.done = "true"; };
+  if (reduce) { strokes.forEach(one); finish(); return; }
+  // Paint progressively (same strokes, same order, so the final frame is identical).
+  let i = 0;
+  const step = () => {
+    if (token !== drawToken) return;
+    const end = Math.min(strokes.length, i + 120);
+    for (; i < end; i++) one(strokes[i]);
+    if (i < strokes.length) requestAnimationFrame(step); else finish();
+  };
+  requestAnimationFrame(step);
+}
+
+function field(seed) {
+  const R = rng(hashSeed(seed, "field")), noise = simplex2(R), sc = 0.004 + R() * 0.004;
+  let out = `<rect width="800" height="500" fill="${PAPER}"/>`;
+  for (let y = 20; y < 500; y += 20) for (let x = 20; x < 800; x += 20) {
+    const n = noise(x * sc, y * sc), a = n * Math.PI, len = 5 + Math.abs(n) * 12;
+    const dx = Math.cos(a) * len, dy = Math.sin(a) * len;
+    out += `<line x1="${f1(x - dx)}" y1="${f1(y - dy)}" x2="${f1(x + dx)}" y2="${f1(y + dy)}" stroke="${n > 0.35 ? PIG[2] : INK}" stroke-width="${f1(1 + Math.abs(n) * 2)}" stroke-linecap="round"/>`;
+  }
+  document.getElementById("field").innerHTML = `<title>Noise field, seed ${seed}</title>` + out;
+}
+
+function mesh(seed) {
+  const R = rng(hashSeed(seed, "mesh"));
+  let blobs = "";
+  for (let i = 0; i < 7; i++) {
+    blobs += `<circle cx="${f1(R() * 800)}" cy="${f1(R() * 500)}" r="${f1(140 + R() * 160)}" fill="${PIG[i % 4]}" fill-opacity="${(0.5 + R() * 0.4).toFixed(2)}"/>`;
+  }
+  document.getElementById("mesh").innerHTML = `<title>Soft mesh, seed ${seed}</title>` +
+    `<defs><filter id="mesh-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><clipPath id="mesh-clip"><rect width="800" height="500"/></clipPath></defs>` +
+    `<rect width="800" height="500" fill="${PAPER}"/><g clip-path="url(#mesh-clip)"><g filter="url(#mesh-blur)">${blobs}</g></g>`;
+}
+
+function truchet(seed) {
+  const R = rng(hashSeed(seed, "truchet")), S = 50;
+  const col = PIG[Math.floor(R() * 3)];
+  let d = "";
+  for (let y = 0; y < 500; y += S) for (let x = 0; x < 800; x += S) {
+    const h = S / 2;
+    d += R() < 0.5
+      ? `M${x + h},${y}A${h},${h} 0 0 1 ${x},${y + h}M${x + S},${y + h}A${h},${h} 0 0 0 ${x + h},${y + S}`
+      : `M${x + h},${y}A${h},${h} 0 0 0 ${x + S},${y + h}M${x},${y + h}A${h},${h} 0 0 1 ${x + h},${y + S}`;
+  }
+  document.getElementById("truchet").innerHTML = `<title>Truchet tiles, seed ${seed}</title>` +
+    `<rect width="800" height="500" fill="${PAPER}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round"/>` +
+    `<path d="${d}" fill="none" stroke="${PAPER}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+}
+
+function rose(seed) {
+  const { labels, values } = JSON.parse(document.getElementById("rose-data").textContent);
+  const R = rng(hashSeed(seed, "rose")), noise = simplex2(R);
+  const cx = 400, cy = 255, max = Math.max(...values), n = values.length;
+  let petals = "", text = "";
+  values.forEach((v, i) => {
+    const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
+    const len = 40 + (v / max) * 175, pts = [];
+    for (let k = 0; k <= 16; k++) {
+      const a = a0 + (a1 - a0) * (k / 16), wob = 1 + noise(Math.cos(a) * 2 + i, Math.sin(a) * 2) * 0.06;
+      pts.push(`${f1(cx + Math.cos(a) * len * wob)},${f1(cy + Math.sin(a) * len * wob)}`);
+    }
+    const season = PIG[[0, 0, 1, 1, 1, 3, 3, 3, 2, 2, 0][i]];
+    petals += `<path d="M${cx},${cy}L${pts.join("L")}Z" fill="${season}" fill-opacity=".55" stroke="${PAPER}" stroke-width="2"/>`;
+    const am = (a0 + a1) / 2;
+    text += `<text x="${f1(cx + Math.cos(am) * 232)}" y="${f1(cy + Math.sin(am) * 232 + 6)}" text-anchor="middle" font-size="18" font-family="system-ui, sans-serif" fill="${INK}">${labels[i]}</text>`;
+  });
+  document.getElementById("rose").innerHTML = `<title>Data rose: loans per month 2026, seed ${seed}</title><rect width="800" height="500" fill="${PAPER}"/>${petals}${text}`;
+}
+
+const ART = { flow, field, mesh, truchet, rose };
+let current = 0;
+function drawAll() {
+  current = readSeed(2026);
+  document.getElementById("seed-input").value = current;
+  document.getElementById("seed-out").value = current;
+  for (const f of Object.values(ART)) f(current);
+}
+
+document.getElementById("apply").addEventListener("click", () => {
+  const v = Number(document.getElementById("seed-input").value);
+  if (Number.isInteger(v) && v >= 0 && v <= 4294967295) writeSeed(v);
+});
+document.getElementById("seed-input").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("apply").click(); });
+document.getElementById("roll").addEventListener("click", () => writeSeed(crypto.getRandomValues(new Uint32Array(1))[0]));
+addEventListener("hashchange", drawAll);
+for (const b of document.querySelectorAll("[data-export]")) {
+  b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.export), name = `${b.dataset.export}-seed-${current}.${b.dataset.as}`;
+    if (el instanceof HTMLCanvasElement) exportCanvas(el, name);
+    else if (b.dataset.as === "svg") exportSvg(el, name);
+    else svgToPng(el, name, 2);
+  });
+}
+drawAll();
+</script>
+</body>
+</html>

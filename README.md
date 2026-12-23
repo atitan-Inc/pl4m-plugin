@@ -10,12 +10,17 @@ server, plus skills that teach an agent to use it well.
 | `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
 | `skills/pl4m-style/` | the shared design foundation: CSS tokens in three `@layer`s (base → theme → user overrides), four contrast-checked themes (`paper`, `studio`, `terminal`, `keynote`), fluid type/space scales, layout primitives, the accessibility and anti-slop checklists |
 | `skills/pl4m-page/` | single pages: landing, personal, event/invite (with the `.ics` and no-forms RSVP patterns), announcement, blog post |
-| `skills/pl4m-deck/` | presentations: dependency-free scroll-snap slides, keyboard nav, overview, speaker notes, prints to PDF |
+| `skills/pl4m-deck/` | presentations: dependency-free scroll-snap slides, keyboard nav, overview, speaker notes, prints to PDF; pitch, technical-review and status-update presets |
 | `skills/pl4m-diagram/` | diagrams as hand-laid inline SVG, with a rough.js hand-drawn variant |
 | `skills/pl4m-drawing/` | watercolor and sketch: an SVG watercolor filter, the Hobbs layered wash, rough.js + perfect-freehand (vendored, MIT), all seeded |
 | `skills/pl4m-doc/` | long-form docs: runbooks, ADRs, specs, how-tos, with contents, copyable code and a print path |
 | `skills/pl4m-proposal/` | team decision docs: proposals, one-pagers, roadmaps, retros, status updates — the ask first, owners and dates on everything, a decision log |
-| `skills/pl4m-report/` | data reports: KPI tiles and inline SVG charts drawn from JSON embedded in the page, with the data table from the same JSON |
+| `skills/pl4m-report/` | data reports: KPI tiles and charts (via `pl4m-chart`) drawn from JSON embedded in the page, with the data table from the same JSON |
+| `skills/pl4m-chart/` | zero-dependency SVG charts (line, area, bar, donut, sparkline) in one module that pages inline verbatim; theme-token colours, a text alternative with the numbers, an optional data table |
+| `skills/pl4m-spec/` | technical and product specs: decision first, goals and non-goals, design with inline SVG diagrams, alternatives, gated rollout, open questions, under a contents list with anchors |
+| `skills/pl4m-site/` | multi-page static sites: a zero-dependency build script for shared nav and footer, relative links only, a 404 and a sitemap, published as one directory |
+| `skills/pl4m-explainer/` | scrolling watercolor explainers from the drawing primitives, readable with JS off, gentle reveals that respect reduced motion |
+| `skills/pl4m-generative/` | seeded generative art: flow fields, noise, meshes, patterns, data art in SVG and Canvas, reproducible from a seed in the URL, PNG/SVG export |
 
 Every skill's `templates/*.html` is a working example, built from the
 `.src.html` next to it by `node tools/build-examples.mjs` and rendered
@@ -88,7 +93,9 @@ your disk.
 claude plugin validate .                 # manifests, skills, MCP config
 npm install                              # dev-only: ajv, playwright-core
 npm run build-templates                  # links.json -> index.html for each template
-npm run validate                         # Ajv + build.mjs agree on every template and fixture
+npm run validate                         # templates + fixtures, skill drift (tools, links, CLI), inlined-copy drift
+npm run build-examples                   # .src.html -> .html, site templates -> dist/
+npm run render-examples                  # every example under pl4m's CSP -> docs/examples/
 npm run screenshots                      # headless Chromium under pl4m's CSP -> docs/screenshots/
 ```
 

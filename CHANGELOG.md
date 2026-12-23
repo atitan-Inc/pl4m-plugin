@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.5.0
+
+Five new skills, a shared chart module, deck presets, and checks that keep
+inlined copies from drifting.
+
+- **`pl4m-chart`** (new): `assets/chart.js`, a zero-dependency SVG chart
+  module (line, area, bar horizontal or vertical, donut, sparkline, plus
+  `table` and a `render` helper that draws at the element's real width and
+  redraws on resize). Colours are `pl4m-style` tokens (`--chart-1…5`
+  overridable), so dark mode and print need no redraw; zero baselines;
+  direct labels instead of legends; emphasised series solid, others dashed;
+  `<title>`/`<desc>` with every value; optional data table. Pure string
+  output, so it also prerenders in Node for JS-off pages.
+- **`pl4m-report`** and **`pl4m-deck`** now draw their charts with it
+  (the report's two hand-rolled charts were extracted; the deck's slide 7
+  too). A page "imports" the module by inlining the canonical file
+  verbatim.
+- **`tools/check-inline.mjs`** (new, in `npm run validate`): every built
+  example matches a fresh build of its `.src.html`; every copy of
+  `chart.js` or `gen.js` in any committed page is byte-identical to the
+  canonical file; every site template rebuilds to its committed `dist/`. A
+  drifted fixture (`tools/fixtures/inline-drift/`) must be rejected.
+  `tools/inline.mjs` is now the one inliner `build-examples.mjs` uses.
+- **`pl4m-spec`** (new): technical/product spec page: decision needed first,
+  summary, problem, goals and non-goals, design with inline SVG
+  architecture and sequence diagrams (readable on a phone in a labelled
+  sideways-scroll region), data model, alternatives, gated rollout, open
+  questions with owners, decision log; sticky contents and heading anchors.
+  `pl4m-doc` now routes specs and RFCs to it.
+- **`pl4m-site`** (new): multi-page static sites. `scripts/build-site.mjs`
+  (zero dependencies) fills one layout per page with relative
+  `{{root}}` links, inlines CSS per page, writes `sitemap.xml`, and fails on
+  root-absolute links, links that don't resolve and missing trailing
+  slashes. The example has home, about, a notes index, a post and a
+  standalone 404 (to mount at `/404`: inside a mount, pl4m serves the
+  mount's `index.html` for unknown paths, read from the serve Worker).
+- **`pl4m-explainer`** (new): scrolling watercolor explainer from
+  `pl4m-drawing`'s filter, rough.js and perfect-freehand (no new
+  dependencies, no web fonts). Readable with JS off, reveal-on-scroll via
+  IntersectionObserver only when motion is welcome, no scroll hijacking;
+  every pattern cited in `reference/research.md`.
+- **`pl4m-generative`** (new): `assets/gen.js` (mulberry32, 2D simplex
+  noise after Gustavson, seed in the URL hash, PNG/SVG export through Blob
+  URLs) and five pieces: flow field (Canvas), noise field, soft mesh,
+  Truchet tiles and a data rose (SVG). Deterministic per seed; sources in
+  `reference/sources.md`.
+- **`pl4m-deck`**: three presets (pitch, technical review, status update)
+  in `reference/presets.md`, a new `metrics` layout (numbers with
+  sparklines), and `example-deck-status.html`. Already covered before this
+  release: the nine layouts and a one-line pitch arc; there were no presets.
+- **`tools/render-examples.mjs`**: serves multi-page dists as directories
+  and follows every relative link; fails on failed requests and HTTP
+  errors; checks 390px pages for horizontal overflow; explainer JS-off,
+  reduced-motion and scroll-reveal checks; generative same-seed hashes
+  (motion on and off), different-seed change, and real export downloads.
+- **`tools/check-skills.mjs`**: tool-name, link and anchor checks now run on
+  every skill, and every `pl4m` command and flag cited is checked against
+  `pl4m --help` (`tools/pl4m-cli-help.txt`, CLI 0.2.0). The fixture gained
+  a bad flag and a bad command, both of which must be caught.
+- The core `pl4m` skill is unchanged: it has no list of the other skills to
+  add to.
+
 ## 0.4.0
 
 The core `pl4m` skill, rewritten around mechanics: what the agent must do

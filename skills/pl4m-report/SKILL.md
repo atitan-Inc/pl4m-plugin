@@ -1,13 +1,15 @@
 ---
 name: pl4m-report
-description: Data reports as one self-contained HTML page for Platform (pl4m) - KPI tiles, inline SVG charts (line, bar) rendered from JSON embedded in the page, and the data table, with an as-of stamp. Use when the user wants to chart or graph data, turn a CSV or metrics into a report, make a dashboard-style summary page, or publish an analytics/metrics/results write-up on pl4m. The page is a static snapshot - no live data (the CSP blocks external fetches); refreshing means regenerating and republishing to the same artifact.
+description: Data reports as one self-contained HTML page for Platform (pl4m) - KPI tiles, inline SVG charts (line, bar, via the pl4m-chart module) rendered from JSON embedded in the page, and the data table, with an as-of stamp. Use when the user wants to chart or graph data, turn a CSV or metrics into a report, make a dashboard-style summary page, or publish an analytics/metrics/results write-up on pl4m. The page is a static snapshot - no live data (the CSP blocks external fetches); refreshing means regenerating and republishing to the same artifact.
 ---
 
 # Reports with pl4m
 
 One HTML file: `pl4m-style` base + theme (`studio` or `paper`; `terminal`
 for ops dashboards) + the data as `<script type="application/json"
-id="report-data">` + ~60 lines of inline JS that draw the charts from it.
+id="report-data">` + the `pl4m-chart` module (`skills/pl4m-chart/assets/chart.js`,
+inlined verbatim) + a few lines that hand the JSON to it. Don't hand-roll
+chart SVG: the module already implements every rule below.
 `templates/example-report.html` (built from its `.src.html`) is the
 rendered reference: takeaway headline, KPI `.stat` tiles, a two-series
 line chart, a zero-based bar chart, and the table — all drawn from the
@@ -23,7 +25,9 @@ one embedded JSON block. Foundation and checklists: `pl4m-style`.
    soup; if a number needs a trend, it gets the line chart.
 3. **One chart per question**, inline SVG drawn from the JSON:
    trend → line; comparison → horizontal bars; part-of-whole → bars too
-   (sorted), not a pie. Charts follow the rules below.
+   (sorted), not a pie (`pl4m-chart`'s donut only for ≤ 5 parts on a
+   slide). Charts follow the rules below; the module's options are in the
+   `pl4m-chart` skill.
 4. **The data table last**, rendered from the same JSON the charts use —
    one source, so the table and the pictures can't disagree.
 
@@ -33,8 +37,8 @@ one embedded JSON block. Foundation and checklists: `pl4m-style`.
 - **Direct labels, no legend**: series named at the line's end; bar
   values on the bar (inside when it fits, outside when it doesn't).
 - One accent series (current period), everything else muted/dashed —
-  colours from the theme tokens via `getComputedStyle`, so a theme swap
-  recolours the charts.
+  colours are theme tokens (`var(--color-accent)`…), so a theme swap or
+  dark mode recolours the charts with no redraw.
 - Axis ticks: 2–4 gridlines, round numbers, 12px muted. Month/category
   labels under the axis.
 - **A11y**: each chart `role="img"` + `<title>`/`<desc>` with the actual

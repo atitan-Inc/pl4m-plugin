@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec: offline lending log for the tool library app</title>
+<meta name="description" content="Example pl4m-spec page: a technical spec with problem, goals and non-goals, design with inline SVG diagrams, alternatives, rollout and open questions.">
+<!--
+  pl4m-style plan:
+  1. Purpose: a reviewable technical spec: the decision it asks for, then the design.
+  2. Theme: paper (light; dark via prefers-color-scheme).
+  3. Accent: the status chip and the sync path in the diagrams; nothing else.
+  4. Type: step-4 title, step-2 section heads, step-0 body, step--1 meta.
+  5. Memorable: the "decision needed" box at the top names the reviewers and the date.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/paper.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .doc { --side: 14rem; --gap: var(--space-xl); }
+  .toc { position: sticky; top: var(--space-m); align-self: start; font-size: var(--step--1); }
+  .toc ol { list-style: none; padding: 0; margin: var(--space-2xs) 0 0; }
+  .toc ol ol { padding-inline-start: var(--space-s); }
+  .toc a { color: var(--color-muted); text-decoration: none; display: block; padding: 0.2em 0; }
+  .toc a:hover { color: var(--color-accent); text-decoration: underline; }
+  h2 { margin-block-start: var(--space-l); }
+  :is(h2, h3) .anchor { opacity: 0; text-decoration: none; margin-inline-start: 0.3em; font-weight: 400; }
+  :is(h2, h3):hover .anchor, .anchor:focus-visible { opacity: 1; }
+  .meta { font-size: var(--step--1); color: var(--color-muted); }
+  .status { background: var(--color-accent); color: var(--color-accent-contrast); }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-3xs) var(--space-s); font-size: var(--step--1); }
+  .facts dt { color: var(--color-muted); }
+  .facts dd { margin: 0; }
+  .goals { --threshold: 34rem; }
+  .goals ul { padding-inline-start: 1.1em; }
+  .table-wrap { overflow-x: auto; max-inline-size: 100%; }
+  .diagram { margin: 0; }
+  .diagram .scroll { overflow-x: auto; background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); padding: var(--space-s); }
+  .diagram svg { min-inline-size: 36rem; inline-size: 100%; }
+  .diagram figcaption { font-size: var(--step--1); color: var(--color-muted); margin-block-start: var(--space-2xs); }
+  .diagram text { font-family: var(--font-heading); }
+  .q { border-inline-start: 3px solid var(--color-border); padding-inline-start: var(--space-s); }
+  @media print { .toc { display: none !important; } .diagram svg { min-inline-size: 0; } }
+}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main id="main" class="center" style="padding-block: var(--space-xl)">
+  <div class="sidebar doc">
+
+    <nav class="toc no-print" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#goals">Goals and non-goals</a></li>
+        <li><a href="#design">Design</a>
+          <ol>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#sync">Sync</a></li>
+            <li><a href="#data">Data model</a></li>
+          </ol>
+        </li>
+        <li><a href="#alternatives">Alternatives considered</a></li>
+        <li><a href="#rollout">Rollout</a></li>
+        <li><a href="#questions">Open questions</a></li>
+        <li><a href="#log">Decision log</a></li>
+      </ol>
+    </nav>
+
+    <article class="prose stack">
+      <header class="stack-s">
+        <p class="meta"><span class="chip status">In review</span> · Spec · last updated <time datetime="2026-12-18">18 December 2026</time></p>
+        <h1>Offline lending log for the tool library app</h1>
+        <dl class="facts">
+          <dt>Author</dt><dd>Sam Okafor</dd>
+          <dt>Reviewers</dt><dd>Priya N. (app), Jo M. (volunteers' lead)</dd>
+          <dt>Decision by</dt><dd><time datetime="2027-01-08">8 January 2027</time></dd>
+        </dl>
+      </header>
+
+      <div class="callout">
+        <p><strong>Decision needed:</strong> approve recording loans on the counter tablet with no network, synced later, using an append-only event log (option A below), so volunteers can lend through the shed's dead spots.</p>
+      </div>
+
+      <h2 id="summary">Summary <a class="anchor" href="#summary" aria-label="Link to Summary">#</a></h2>
+      <p>The counter tablet loses Wi-Fi in the back of the shed, and a loan typed while offline is lost. We will write every loan and return to a local event log first and sync it to the server when the network comes back. Conflicts are rare (one tablet, one tool) and resolved by keeping both events and flagging them for a volunteer.</p>
+
+      <h2 id="problem">Problem <a class="anchor" href="#problem" aria-label="Link to Problem">#</a></h2>
+      <p>In November, 41 of 389 loans (11%) were written on paper because the app showed "no connection". 9 of those never reached the app, so two drills were marked available while they were out. Volunteers now keep a paper book "just in case", which doubles the work.</p>
+
+      <h2 id="goals">Goals and non-goals <a class="anchor" href="#goals" aria-label="Link to Goals and non-goals">#</a></h2>
+      <div class="switcher goals">
+        <div>
+          <h3 id="goals-in">Goals</h3>
+          <ul>
+            <li>A loan or return recorded offline is never lost.</li>
+            <li>It reaches the server within a minute of the network returning.</li>
+            <li>Volunteers see "saved, will sync" instead of an error.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="goals-out">Non-goals</h3>
+          <ul>
+            <li>Offline member sign-up (stays online-only).</li>
+            <li>More than one counter device (not needed this year).</li>
+            <li>Real-time availability on the public site while offline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 id="design">Design <a class="anchor" href="#design" aria-label="Link to Design">#</a></h2>
+      <h3 id="architecture">Architecture <a class="anchor" href="#architecture" aria-label="Link to Architecture">#</a></h3>
+      <figure class="diagram">
+        <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways">
+          <svg viewBox="0 0 760 230" role="img" aria-labelledby="arch-t arch-d">
+            <title id="arch-t">Architecture: tablet app, local event log, sync worker, server</title>
+            <desc id="arch-d">The counter app writes each loan to a local event log. A sync worker reads unsent events and posts them to the lending API, which writes them to the database and returns the last accepted event id.</desc>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--color-muted)"/></marker>
+              <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--color-accent)"/></marker>
+            </defs>
+            <g font-size="20" style="fill:var(--color-text)">
+              <rect x="20" y="40" width="150" height="60" rx="14" style="fill:var(--color-bg);stroke:var(--color-text)" stroke-width="1.5"/>
+              <text x="95" y="76" text-anchor="middle">Counter app</text>
+              <path d="M215,48 a55,10 0 0 0 110,0 a55,10 0 0 0 -110,0 v60 a55,10 0 0 0 110,0 v-60" style="fill:var(--color-bg);stroke:var(--color-text)" stroke-width="1.5"/>
+              <text x="270" y="88" text-anchor="middle">Event log</text>
+              <rect x="380" y="40" width="150" height="60" style="fill:var(--color-bg);stroke:var(--color-accent)" stroke-width="2"/>
+              <text x="455" y="76" text-anchor="middle">Sync worker</text>
+              <rect x="590" y="40" width="150" height="60" style="fill:var(--color-bg);stroke:var(--color-text)" stroke-width="1.5"/>
+              <text x="665" y="76" text-anchor="middle">Lending API</text>
+              <path d="M610,158 a55,10 0 0 0 110,0 a55,10 0 0 0 -110,0 v50 a55,10 0 0 0 110,0 v-50" style="fill:var(--color-bg);stroke:var(--color-text)" stroke-width="1.5"/>
+              <text x="665" y="194" text-anchor="middle">Database</text>
+            </g>
+            <g stroke-width="1.5" fill="none">
+              <path d="M170,70 H210" style="stroke:var(--color-muted)" marker-end="url(#arr)"/>
+              <path d="M325,70 H375" style="stroke:var(--color-accent)" stroke-width="2" marker-end="url(#arr-a)"/>
+              <path d="M530,70 H585" style="stroke:var(--color-accent)" stroke-width="2" marker-end="url(#arr-a)"/>
+              <path d="M665,100 V142" style="stroke:var(--color-muted)" marker-end="url(#arr)"/>
+            </g>
+            <g font-size="15" style="fill:var(--color-muted)">
+              <text x="190" y="28" text-anchor="middle">append</text>
+              <text x="350" y="28" text-anchor="middle">unsent</text>
+              <text x="557" y="28" text-anchor="middle">POST /events</text>
+              <text x="675" y="126">insert</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Text alternative: counter app → event log (append) → sync worker (reads unsent events) → lending API (<code>POST /events</code>) → database. The sync path, the only new part, is the accent outline and arrows.</figcaption>
+      </figure>
+
+      <h3 id="sync">Sync <a class="anchor" href="#sync" aria-label="Link to Sync">#</a></h3>
+      <figure class="diagram">
+        <div class="scroll" tabindex="0" role="region" aria-label="Sync sequence diagram, scrolls sideways">
+          <svg viewBox="0 0 760 250" role="img" aria-labelledby="seq-t seq-d">
+            <title id="seq-t">Sync sequence between the tablet, the sync worker and the API</title>
+            <desc id="seq-d">On reconnect the sync worker reads events after the last acknowledged id, posts them in one batch, the API stores them idempotently by event id and returns the highest id stored, and the worker records it as acknowledged.</desc>
+            <g font-size="20" text-anchor="middle" style="fill:var(--color-text)">
+              <text x="120" y="24">Event log</text><text x="380" y="24">Sync worker</text><text x="640" y="24">Lending API</text>
+            </g>
+            <g style="stroke:var(--color-border)" stroke-width="1.5" stroke-dasharray="4 4">
+              <path d="M120,36 V240"/><path d="M380,36 V240"/><path d="M640,36 V240"/>
+            </g>
+            <g stroke-width="1.5" fill="none">
+              <path d="M380,70 H128" style="stroke:var(--color-muted)" marker-end="url(#arr)"/>
+              <path d="M120,110 H372" style="stroke:var(--color-muted)" marker-end="url(#arr)"/>
+              <path d="M380,150 H632" style="stroke:var(--color-accent)" stroke-width="2" marker-end="url(#arr-a)"/>
+              <path d="M640,190 H388" style="stroke:var(--color-accent)" stroke-width="2" marker-end="url(#arr-a)"/>
+              <path d="M380,230 H128" style="stroke:var(--color-muted)" marker-end="url(#arr)"/>
+            </g>
+            <g font-size="15" text-anchor="middle" style="fill:var(--color-muted)">
+              <text x="250" y="62">read events after last ack</text>
+              <text x="250" y="102">events 1042–1049</text>
+              <text x="510" y="142">POST /events (batch)</text>
+              <text x="510" y="182">200 { stored_through: 1049 }</text>
+              <text x="250" y="222">ack = 1049</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Text alternative: on reconnect the worker reads events after the last acknowledged id, posts them as one batch, the API stores them by event id (a resend is a no-op) and answers with the highest id stored, and the worker saves that as the new acknowledgement.</figcaption>
+      </figure>
+
+      <h3 id="data">Data model <a class="anchor" href="#data" aria-label="Link to Data model">#</a></h3>
+      <div class="table-wrap">
+        <table>
+          <caption>One table on the tablet (IndexedDB) and one on the server, same columns</caption>
+          <thead><tr><th scope="col">column</th><th scope="col">type</th><th scope="col">note</th></tr></thead>
+          <tbody>
+            <tr><td><code>event_id</code></td><td>integer</td><td>per-device counter; with <code>device_id</code>, the idempotency key</td></tr>
+            <tr><td><code>kind</code></td><td>text</td><td><code>loan</code> or <code>return</code></td></tr>
+            <tr><td><code>tool_id</code>, <code>member_id</code></td><td>uuid</td><td>both must exist on the server; a miss is flagged, not dropped</td></tr>
+            <tr><td><code>at</code></td><td>timestamp</td><td>the tablet's clock; the server keeps its own receive time too</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="alternatives">Alternatives considered <a class="anchor" href="#alternatives" aria-label="Link to Alternatives considered">#</a></h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Three ways to survive the dead spots</caption>
+          <thead><tr><th scope="col">option</th><th scope="col">for</th><th scope="col">against</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A. Event log + sync</strong> (chosen)</td><td>never loses a loan; resend is safe</td><td>a sync worker to build and test</td></tr>
+            <tr><td>B. A second Wi-Fi access point</td><td>no code</td><td>the landlord said no to new wiring; still fails in outages</td></tr>
+            <tr><td>C. Keep the paper book</td><td>works today</td><td>double entry; the 9 lost loans came from it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rollout">Rollout <a class="anchor" href="#rollout" aria-label="Link to Rollout">#</a></h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Each phase has a gate; we stop and fix if it fails</caption>
+          <thead><tr><th scope="col">phase</th><th scope="col">when</th><th scope="col">gate to the next</th></tr></thead>
+          <tbody>
+            <tr><td>1. Shadow: log written, not synced</td><td>w/c 11 Jan</td><td>log matches the app for two Saturdays</td></tr>
+            <tr><td>2. Sync on, paper book kept</td><td>w/c 25 Jan</td><td>zero lost or duplicated loans across four Saturdays</td></tr>
+            <tr><td>3. Paper book retired</td><td>Mar</td><td>volunteers' lead signs off</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Rollback at any phase: switch the app back to online-only with the <code>offline_log</code> setting; events already logged stay on the tablet and sync later.</p>
+
+      <h2 id="questions">Open questions <a class="anchor" href="#questions" aria-label="Link to Open questions">#</a></h2>
+      <div class="stack-s">
+        <p class="q"><strong>How long can the tablet stay offline?</strong> Storage is not the limit (a season is under 1 MB). Owner: Priya, by 5 Jan.</p>
+        <p class="q"><strong>Who resolves a flagged conflict?</strong> Proposal: the Saturday lead, from a list in the admin page. Owner: Jo, by 8 Jan.</p>
+      </div>
+
+      <h2 id="log">Decision log <a class="anchor" href="#log" aria-label="Link to Decision log">#</a></h2>
+      <ul>
+        <li><time datetime="2026-12-18">18 Dec</time>: option B ruled out (no new wiring). Sam.</li>
+        <li><time datetime="2026-12-12">12 Dec</time>: scope cut to one device. Priya, Sam.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+</body>
+</html>

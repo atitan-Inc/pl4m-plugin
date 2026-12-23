@@ -1,0 +1,72 @@
+pl4m — publish artifacts to Platform
+
+  pl4m login --token                      read a personal API token from stdin
+  pl4m logout                             forget it
+
+  pl4m publish <file|dir|archive> [id]    publish; a directory is zipped client-side
+        --title T  --slug S  --owner ID  --release  --kind html|jsx|vite
+        --tag a,b                         attach tags by name (created if new)
+  pl4m ls [--owner ID] [--limit N]        list your artifacts
+        [--tag a,b]                       ...carrying ALL of these tags
+  pl4m open <id> [--version ID] [--path /about]
+                                          print a URL you can open now
+  pl4m pull <id> [--version ID] [--out DIR] [--force]
+                                          download a version's files (default: live,
+                                          into ./<code>); refuses a non-empty DIR
+  pl4m pull --site [--owner ID] [--out DIR] [--force]
+                                          the whole site into ./pl4m-site/: a folder per
+                                          path + pl4m.site.json; never overwrites a local
+                                          change unless --force, and says what moved
+  pl4m preview [--dir DIR] [--port 4321] [--runtime-origin URL]
+                                          serve ./pl4m-site/ on http://127.0.0.1:4321/
+                                          under the app's top bar (pages on port+1),
+                                          with the site's routing and headers; local only
+
+  pl4m tag <id> [--add a,b] [--remove c]  tag or untag an artifact by name
+  pl4m tags [--owner ID]                  the workspace's tags and their counts
+  pl4m tags create|rename|color|delete <name> [...]
+                                          manage them (--color gray|red|...|pink)
+
+  pl4m share <id> --to <email|user-id>    share with a person (--org for an org id)
+                   [--message TEXT]       a note for the notification email
+  pl4m release <id> [version-id]          make a version live
+  pl4m rollback <id> [--to version-id]    move the live pointer back
+
+  pl4m site ls [--owner ID]               what is on your site, and where
+  pl4m site mount <id> <path>             put an artifact on your site AT A PUBLIC URL
+  pl4m site open <handle>                 print a URL that opens a site (any handle)
+  pl4m check [--owner ID]                 check every link on your site (server side)
+  pl4m check <dir> --path /docs/          ...as if <dir> were mounted at /docs/
+                                          exit 1 if a link is broken or the check is incomplete
+
+  --json      print the raw response, envelope and all
+  --api URL   override the write service origin for one call
+
+Auth: `pl4m login --token`, or PL4M_TOKEN in the environment. The token is
+never accepted as an argument — it would be in your shell history and in `ps`.
+
+Everything is private by default. A free owner's publish goes live; a Pro
+owner's publish is a draft until `pl4m release`. In a team workspace a new
+artifact lands in your own reserved folder: the team can read it, only you can
+change it. If that folder is shared or mounted on a site, the new artifact
+inherits neither until you move it in again with inherit.
+
+`pl4m site mount` is the one command that makes something readable on a site:
+the site's audience decides by whom. A personal site is public: anyone, with
+no token. A team workspace's site is members-only unless its owners or admins
+made it public, so check `audience` in `pl4m site list` before mounting.
+Un-mounting makes it private again.
+
+`pl4m preview` is not the site. It answers only on 127.0.0.1, only to its own
+Host name, and serves each path from its folder with the serve Worker's own
+routing, so what you see is what the site would serve once published. A path
+you add to pl4m.site.json by hand ("/contact/": { "folder": "contact" }) is
+served too. JSX pages need --runtime-origin for their runtime to load.
+The bar's Share and Versions act on the real artifact through a local proxy
+that adds your `pl4m login` token; the token never reaches the browser.
+An unpublished folder gets a Publish button, which asks first.
+
+`pl4m site open` prints a URL. A public site (every personal site, and a
+workspace made public) needs no token, so there is none in it; a members-only
+workspace site's URL carries a five-minute sign-in token and stderr prints the
+plain address to share instead.

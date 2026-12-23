@@ -1,0 +1,50 @@
+{
+  "title": "Riverside Seed Library",
+  "lang": "en",
+  "url": "https://your-handle.pl4m.site/seeds/",
+  "updated": "2026-12-15",
+  "layout": "layout.html",
+  "styles": [
+    "../../../pl4m-style/assets/base.css",
+    "../../../pl4m-style/assets/themes/paper.css",
+    "site.css"
+  ],
+  "pages": [
+    {
+      "path": "",
+      "src": "pages/index.html",
+      "nav": "Home",
+      "title": "Riverside Seed Library",
+      "description": "Borrow seed in spring, bring some back in autumn. A free seed library on the Riverside allotments."
+    },
+    {
+      "path": "about/",
+      "src": "pages/about.html",
+      "nav": "About",
+      "title": "About the library",
+      "description": "Who runs the Riverside Seed Library, how lending works, and how to help."
+    },
+    {
+      "path": "notes/",
+      "src": "pages/notes.html",
+      "nav": "Notes",
+      "title": "Notes from the shed",
+      "description": "Season notes, trial results and growing tips from the Riverside Seed Library."
+    },
+    {
+      "path": "notes/first-frost/",
+      "src": "pages/first-frost.html",
+      "title": "What the first frost taught us",
+      "description": "Six beds, one cold snap: row covers helped, warm soil did more.",
+      "updated": "2026-12-10"
+    },
+    {
+      "path": "404.html",
+      "src": "pages/404.html",
+      "title": "Page not found",
+      "description": "This page isn't here.",
+      "standalone": true,
+      "layout": "layout-standalone.html"
+    }
+  ]
+}
