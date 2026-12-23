@@ -123,6 +123,12 @@ for (const [name] of Object.entries(pages)) {
     const real = issues.filter((i) => !/fonts\.(googleapis|gstatic)\.com.*net::/.test(i));
     await page.screenshot({ path: join(out, `${name}-${vp}.png`), fullPage: !name.includes("deck") });
     const a11y = await a11yCheck(page);
+    // a page that inlines pl4m-chart must have drawn real charts with it
+    if (readFileSync(pages[name], "utf8").includes("/*! pl4m-chart ")) {
+      const charts = await page.evaluate(() => [...document.querySelectorAll("svg.pc-svg")].map((s) => s.querySelectorAll("path, rect").length));
+      if (vp === "desktop") console.log(`${name.padEnd(22)} charts  -> ${charts.length} pl4m-chart SVGs, marks per chart: ${charts.join(",")}`);
+      if (!charts.length || charts.some((n) => n === 0)) problems.push(`${name}/${vp}: pl4m-chart drew nothing (${JSON.stringify(charts)})`);
+    }
     if (vp === "phone" && !name.includes("deck")) {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (over > 0) problems.push(`${name}/phone: ${over}px horizontal overflow at 390px`);
