@@ -1,7 +1,7 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Publish, share and host artifacts on Platform (pl4m): the pl4m MCP server, a skill for publishing well, and skills that build link-in-bio pages, sites, decks, docs, diagrams and hand-drawn art on a shared design foundation.",
   "author": {
     "name": "aTitan Inc.",

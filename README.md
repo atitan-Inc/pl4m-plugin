@@ -6,7 +6,7 @@ server, plus skills that teach an agent to use it well.
 | | |
 |---|---|
 | `.mcp.json` | the `pl4m` MCP server: `https://app.pl4m.com/mcp`. You sign in with OAuth when first used. **No token or key lives in this repo, or in your config** |
-| `skills/pl4m/` | the general skill: choosing what to publish, draft vs release, sharing (private by default), sites and the one step that makes something public, the site workspace (pull, local preview, link and conflict checks before every mount), artifact storage, reading errors and limits, the CLI fallback |
+| `skills/pl4m/` | the core skill, in mechanics: check what exists before publishing (a new version, never a duplicate), every publish titled and tagged, organising unasked, draft vs release and rollback, sharing (private by default; the one step that makes something public), renaming and moving, multi-page dists. Depth lives in `reference/` (publishing, versions, sharing, sites, organising, storage, CLI, errors, the site workspace). `tools/check-skills.mjs` keeps every tool it cites in step with the MCP server |
 | `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
 | `skills/pl4m-style/` | the shared design foundation: CSS tokens in three `@layer`s (base → theme → user overrides), four contrast-checked themes (`paper`, `studio`, `terminal`, `keynote`), fluid type/space scales, layout primitives, the accessibility and anti-slop checklists |
 | `skills/pl4m-page/` | single pages: landing, personal, event/invite (with the `.ics` and no-forms RSVP patterns), announcement, blog post |
