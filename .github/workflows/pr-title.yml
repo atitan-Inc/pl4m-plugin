@@ -1,0 +1,43 @@
+# PR titles must be Conventional Commits: squash merges use the PR title as the
+# commit message, and release-please reads those commit messages to decide the
+# next version (see RELEASING.md). This checks the title only, with no
+# third-party action. The title comes in through `env:` and is never
+# interpolated into the script, so a crafted title cannot inject shell.
+
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the PR title is a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|docs|chore|refactor|perf|test|build|ci|style|revert)(\([a-zA-Z0-9._/-]+\))?!?: .+'
+          if [[ "$TITLE" =~ $re ]]; then
+            echo "PR title OK: $TITLE"
+            exit 0
+          fi
+          echo "::error::PR title is not a Conventional Commit: $TITLE"
+          cat <<'MSG'
+          The PR title must look like `<type>(<optional scope>)<optional !>: <description>`.
+          Types: feat fix docs chore refactor perf test build ci style revert
+
+          Examples:
+            feat: add a pl4m-gallery skill        (minor bump)
+            fix(pl4m-links): escape link titles   (patch bump)
+            feat!: rename the pl4m skill          (breaking; minor while 0.x)
+            docs: clarify the install steps       (no release)
+            ci: add the PR-title check            (no release)
+
+          Edit the title on the PR page; this check re-runs on its own.
+          MSG
+          exit 1

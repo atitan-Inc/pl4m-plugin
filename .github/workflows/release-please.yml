@@ -1,0 +1,28 @@
+# release-please, manifest mode: on every push to main it opens or updates a
+# release PR (version bump in .claude-plugin/plugin.json + CHANGELOG.md).
+# Merging that PR creates the `vX.Y.Z` tag and GitHub Release. Nothing is
+# published anywhere else. Config: release-please-config.json and
+# .release-please-manifest.json. See RELEASING.md.
+#
+# Docs: https://github.com/googleapis/release-please-action (v4 inputs and permissions)
+#       https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md
+
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

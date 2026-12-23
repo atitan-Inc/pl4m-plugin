@@ -1,0 +1,59 @@
+# Releasing pl4m-plugin
+
+| Thing | Scheme | Source of truth | Tag |
+|---|---|---|---|
+| pl4m-plugin | SemVer | the plugin manifest version (`.claude-plugin/plugin.json`) | `v0.4.0` |
+
+## How a release happens
+
+1. **PR titles drive the version.** PRs are squash-merged, so the PR title
+   becomes the commit message on `main`, and `pr-title.yml` checks it is a
+   Conventional Commit. `fix:` bumps patch, `feat:` bumps minor, `!` (e.g.
+   `feat!:`) or a `BREAKING CHANGE:` footer is breaking. While the version is
+   0.x, `bump-minor-pre-major: true` makes a breaking change bump **minor**, and
+   `bump-patch-for-minor-pre-major: false` keeps `feat` a minor bump.
+   `docs:`, `ci:`, `chore:` and the rest do not cut a release.
+2. **release-please opens a release PR.** On every push to `main`,
+   `.github/workflows/release-please.yml` opens or updates one PR titled like
+   `chore(main): release 0.5.0`. It bumps `.release-please-manifest.json`,
+   `$.version` in `.claude-plugin/plugin.json`, and prepends to `CHANGELOG.md`.
+3. **Merging that PR is the release.** release-please then creates the tag
+   `vX.Y.Z` (no component prefix: `include-component-in-tag: false`) and the
+   GitHub Release. Nothing is published anywhere else: there is no npm
+   package (`package.json` is private, dev-only). Users get the new version
+   from the marketplace on `/plugin marketplace update`.
+
+## Reading the current version
+
+- Released: `gh release view --repo atitan-Inc/pl4m-plugin --json tagName -q .tagName`
+  or `git tag --list 'v*' --sort=-v:refname | head -1`.
+- On `main`: `jq -r .version .claude-plugin/plugin.json` (and
+  `.release-please-manifest.json`, which must match).
+
+## One-time manual steps (orchestrator, after this PR merges)
+
+1. **Allow Actions to open PRs.** Without this release-please cannot open its
+   release PR. Settings → Actions → General → "Allow GitHub Actions to create
+   and approve pull requests", or:
+   ```sh
+   gh api -X PUT repos/atitan-Inc/pl4m-plugin/actions/permissions/workflow \
+     -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+   ```
+2. **Cut the baseline release `v0.4.0`** on the merge commit of this PR, so
+   release-please computes the next version from it rather than from all of
+   history:
+   ```sh
+   sha=$(git rev-parse origin/main)   # the merge commit of this PR
+   awk '/^## 0\.4\.0/{f=1;next} /^## /{f=0} f' CHANGELOG.md > /tmp/v0.4.0-notes.md
+   gh release create v0.4.0 --repo atitan-Inc/pl4m-plugin --target "$sha" \
+     --title v0.4.0 --notes-file /tmp/v0.4.0-notes.md
+   ```
+3. Optionally, require the `ci-ok` and `pr-title` checks on `main` in branch
+   protection.
+
+Older CHANGELOG headings (0.3.0, 0.2.1, 0.2.0, 0.1.0) still read "(unreleased)":
+they were never tagged and are left as history.
+
+Docs: https://github.com/googleapis/release-please-action ·
+https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md ·
+https://github.com/googleapis/release-please/blob/main/docs/customizing.md

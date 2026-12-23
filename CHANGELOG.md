@@ -74,6 +74,9 @@ inlined copies from drifting.
 
 ## 0.4.0
 
+Shipped from main before tagging began; the baseline `v0.4.0` release is cut
+from this entry (see RELEASING.md). Later entries are written by release-please.
+
 The core `pl4m` skill, rewritten around mechanics: what the agent must do
 every time, with the tool and argument names the MCP server actually has.
 
@@ -110,7 +113,7 @@ every time, with the tool and argument names the MCP server actually has.
   resolves. A deliberately broken fixture (`tools/fixtures/skills-drift/`)
   must be rejected by every check, or the script fails.
 
-## 0.3.0
+## 0.3.0 (unreleased)
 
 Eight new skills: a shared design foundation and seven page types built on
 it.
