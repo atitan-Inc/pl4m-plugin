@@ -11,3 +11,6 @@ Every line below is wrong on purpose, except where it says "correct".
 - Correct: `list_artifacts(tag=["client"])` and `list_artifacts(folder=…)` (when available).
 - A link to [a missing file](missing.md) and to [a missing heading](SKILL.md#no-such-heading).
 - Correct: [this heading](#a-deliberately-broken-skill-toolscheck-skillsmjs-must-reject-it).
+- Publish with `pl4m publish dist --description "x"`, a flag the CLI does not have.
+- Ship with `pl4m deploy dist`, a command the CLI does not have.
+- Correct: `pl4m check dist --path /docs/`.
