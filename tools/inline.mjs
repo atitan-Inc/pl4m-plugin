@@ -24,9 +24,10 @@ export function inline(html, { base = root, missing = [] } = {}) {
 }
 
 // Every copy of a canonical module inside a page: from its banner to its end
-// line. Today that is pl4m-chart; add a row here for the next shared module.
+// line. Add a row here for each shared module.
 export const MODULES = [
   { name: "pl4m-chart", file: "skills/pl4m-chart/assets/chart.js", begin: "/*! pl4m-chart ", end: "/* end pl4m-chart */" },
+  { name: "pl4m-generative gen.js", file: "skills/pl4m-generative/assets/gen.js", begin: "/*! pl4m-generative gen.js ", end: "/* end pl4m-generative gen.js */" },
 ];
 
 export function copiesOf(html, mod) {

@@ -13,6 +13,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { join, basename, extname, relative } from "node:path";
 import { homedir } from "node:os";
+import { createHash } from "node:crypto";
 
 const root = new URL("..", import.meta.url).pathname;
 const out = join(root, "docs/examples");
@@ -154,6 +155,44 @@ for (const [name] of Object.entries(pages)) {
     console.log(`${name.padEnd(22)} deck    -> slide5 ${hash}, overview, ${name}.pdf (${pdfKiB} KiB)`);
     if (!/^#s/.test(hash)) problems.push(`${name}: keyboard nav did not update the hash (${hash})`);
     for (const i of issues.filter((x) => !/fonts\./.test(x))) problems.push(`${name}/nav: ${i}`);
+    await context.close();
+  }
+
+  // generative: same seed -> byte-identical SVG and canvas pixels (fresh
+  // contexts, motion on and off); another seed -> different; exports download.
+  if (name.includes("generative")) {
+    const sha = (t) => createHash("sha256").update(t).digest("hex").slice(0, 16);
+    const hashes = async (seed, motion) => {
+      const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: motion });
+      const { page, issues } = await open(context, name, `#seed=${seed}`);
+      await page.waitForFunction(() => document.getElementById("flow").dataset.done === "true");
+      const raw = await page.evaluate(() => ({
+        shown: document.getElementById("seed-out").value,
+        ...Object.fromEntries(["field", "mesh", "truchet", "rose"].map((id) => [id, document.getElementById(id).outerHTML])),
+        flow: document.getElementById("flow").toDataURL("image/png"),
+      }));
+      await context.close();
+      for (const i of issues) problems.push(`${name}/seed ${seed}: ${i}`);
+      return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, k === "shown" ? v : sha(v)]));
+    };
+    const a = await hashes(4242, "reduce"), b = await hashes(4242, "no-preference"), c = await hashes(4243, "reduce");
+    const pieces = ["flow", "field", "mesh", "truchet", "rose"];
+    for (const k of pieces) console.log(`${name.padEnd(22)} seed    -> ${k.padEnd(8)} 4242/reduce ${a[k]}  4242/motion ${b[k]}  4243 ${c[k]}`);
+    if (a.shown !== "4242") problems.push(`${name}: seed not shown in the UI (${a.shown})`);
+    for (const k of pieces) {
+      if (a[k] !== b[k]) problems.push(`${name}: ${k} differs between two loads of the same seed`);
+      if (k !== "rose" && a[k] === c[k]) problems.push(`${name}: ${k} did not change with the seed`);
+    }
+    // exports: one SVG and one PNG (from SVG) and the canvas PNG
+    const context = await browser.newContext({ ...VIEWPORTS.desktop, reducedMotion: "reduce", acceptDownloads: true });
+    const { page } = await open(context, name, "#seed=4242");
+    for (const sel of ['[data-export="truchet"][data-as="svg"]', '[data-export="truchet"][data-as="png"]', '[data-export="flow"][data-as="png"]']) {
+      const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }), page.click(sel)]);
+      const buf = readFileSync(await dl.path());
+      const ok = dl.suggestedFilename().includes("seed-4242") && (sel.includes("svg") ? buf.toString("utf8").includes("<svg") : buf.subarray(1, 4).toString() === "PNG");
+      console.log(`${name.padEnd(22)} export  -> ${dl.suggestedFilename()} ${buf.length} bytes ${ok ? "ok" : "BAD"}`);
+      if (!ok) problems.push(`${name}: export ${sel} produced ${dl.suggestedFilename()}`);
+    }
     await context.close();
   }
 
