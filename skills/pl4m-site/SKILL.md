@@ -15,7 +15,7 @@ mounting are the `pl4m` skill's (§7 and
 
 ## Why a build script (and not copy-paste or JS includes)
 
-`scripts/build-site.mjs` (zero dependencies, ~130 lines) fills one
+`scripts/build-site.mjs` (zero dependencies, ~110 lines) fills one
 `layout.html` per page. The alternatives fail on pl4m:
 
 - **Copy-pasted nav** drifts the first time a page is added.
