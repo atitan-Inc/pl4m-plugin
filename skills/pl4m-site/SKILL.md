@@ -34,12 +34,15 @@ node scripts/build-site.mjs <site-dir> [out-dir]   # default <site-dir>/dist
   be mounted at, for the sitemap), `updated`, `layout`, `styles` (CSS files
   inlined into every page, in order: `base.css`, a theme, the site's own),
   and `pages[]`, each with `path` (`""` home, `"about/"`, `"404.html"`),
-  `src`, `title`, `description`, and `nav` (its label, if it's in the nav).
-- `layout.html`: `{{title}} {{description}} {{site}} {{css}} {{nav}}
-  {{content}} {{root}}`. Page fragments use `{{root}}` too:
-  `<a href="{{root}}notes/">`. `{{root}}` is the page's relative way back
-  to the site root (`./`, `../`, `../../`), so links stay relative and the
-  dist works at any mount path.
+  `src`, `title`, `description`, `nav` (its label, if it's in the nav),
+  and for the 404 `"standalone": true` with `"layout":
+  "layout-standalone.html"`.
+- `layout.html`: placeholders `{{title}}` (the page's title, then
+  "· site name", except on the home page), `{{description}}`, `{{site}}`,
+  `{{css}}`, `{{nav}}`, `{{content}}` and `{{root}}`. Page fragments use
+  `{{root}}` too: `<a href="{{root}}notes/">`. `{{root}}` is the page's
+  relative way back to the site root (`./`, `../`, `../../`), so links
+  stay relative and the dist works at any mount path.
 - `pages/*.html`: each page's `<main>` content only.
 
 The nav marks the current page `aria-current="page"` and its section

@@ -43,7 +43,9 @@ export function buildSite(siteDir, outDir = join(siteDir, "dist")) {
       })
       .join("\n        ");
     const vars = {
-      lang: cfg.lang || "en", site: esc(cfg.title), title: esc(page.title), description: esc(page.description || ""),
+      // The home page's title is the site's name; others read "Page · Site".
+      lang: cfg.lang || "en", site: esc(cfg.title), description: esc(page.description || ""),
+      title: page.title === cfg.title ? esc(page.title) : `${esc(page.title)} · ${esc(cfg.title)}`,
       css, nav, root,
     };
     vars.content = fill(read(page.src), vars);
