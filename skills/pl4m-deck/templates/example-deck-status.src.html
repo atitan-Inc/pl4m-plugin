@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool library: December status, a pl4m deck</title>
+<meta name="description" content="Example pl4m-deck in the status-update preset: verdict, metrics with sparklines, progress against plan, done, risks and asks, closing. Charts by pl4m-chart.">
+<!--
+  pl4m-style plan:
+  1. Purpose: a five-minute monthly status for the library's committee (status-update preset).
+  2. Theme: studio, light room.
+  3. Accent: the verdict word and this year's series; nothing else.
+  4. Type: slide-step-0 body, slide-step-3 titles, slide-step-4 on the title slide.
+  5. Memorable: the verdict is the second slide, in one sentence.
+-->
+<style id="pl4m-base">/*inline:skills/pl4m-style/assets/base.css*/</style>
+<style id="pl4m-theme">/*inline:skills/pl4m-style/assets/themes/studio.css*/</style>
+<style id="pl4m-deck">/*inline:skills/pl4m-deck/assets/deck.css*/</style>
+<style id="pl4m-user">@layer pl4m-user {
+  .verdict { color: var(--color-accent); }
+  .chart-box { max-inline-size: 52rem; }
+}</style>
+</head>
+<body>
+<div class="deck-progress" aria-hidden="true"></div>
+
+<main class="deck" aria-label="Slides">
+
+  <section class="slide" data-layout="title" id="s1" aria-label="Title">
+    <p class="kicker">Riverside Tool Library · committee update · December 2026</p>
+    <h1>December status</h1>
+    <p class="muted">Five minutes: the verdict, three numbers, and two asks.</p>
+    <span class="slide-num">1</span>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s2" aria-label="The verdict">
+    <p><span class="verdict">On track</span> for the spring reopening, with one risk: the second drill is still at the repair shop.</p>
+    <aside class="notes">Lead with the verdict. If anyone asks about the drill, it's slide 6.</aside>
+    <span class="slide-num">2</span>
+  </section>
+
+  <section class="slide" data-layout="metrics" id="s3" aria-label="Three numbers">
+    <h3>Three numbers, all up on last year</h3>
+    <div class="kpis">
+      <div class="stat"><span class="stat-value">1,284</span><span class="stat-label">loans this year (962 last year)</span><div class="spark" id="k-loans"></div></div>
+      <div class="stat"><span class="stat-value">96%</span><span class="stat-label">returned on time (91%)</span><div class="spark" id="k-ontime"></div></div>
+      <div class="stat"><span class="stat-value">311</span><span class="stat-label">members who borrowed (237)</span><div class="spark" id="k-members"></div></div>
+    </div>
+    <span class="slide-num">3</span>
+  </section>
+
+  <section class="slide" data-layout="chart" id="s4" aria-label="Loans against last year">
+    <h3>Loans ran ahead of last year every month</h3>
+    <figure>
+      <div id="c-loans" class="chart-box"></div>
+      <figcaption>Loans per month, January to November. 2026 solid, 2025 dashed.</figcaption>
+    </figure>
+    <span class="slide-num">4</span>
+  </section>
+
+  <section class="slide" data-layout="bullets" id="s5" aria-label="Done since November">
+    <h3>Done since the November update</h3>
+    <ul>
+      <li>Offline lending log approved; shadow run starts 11 January.</li>
+      <li>Hedge trimmer and ladder serviced.</li>
+      <li>Eight new volunteers trained on the counter.</li>
+    </ul>
+    <span class="slide-num">5</span>
+  </section>
+
+  <section class="slide" data-layout="two-col" id="s6" aria-label="Risks and asks">
+    <h3>One risk, two asks</h3>
+    <div class="cols">
+      <div class="card"><p><strong>Risk:</strong> the second drill is still at the repair shop. If it isn't back by February, the waiting list doubles.</p></div>
+      <div class="card"><p><strong>Asks:</strong> approve £120 for a replacement battery, and one more Saturday lead for January.</p></div>
+    </div>
+    <span class="slide-num">6</span>
+  </section>
+
+  <section class="slide" data-layout="closing" id="s7" aria-label="Next">
+    <p class="kicker">Next update: 20 January</p>
+    <h2>Shadow run of the offline log, and the drill back on the shelf.</h2>
+    <p class="muted">Questions to the committee thread.</p>
+    <span class="slide-num">7</span>
+  </section>
+
+</main>
+<p class="deck-help no-print" aria-hidden="true">← → navigate · o overview · f fullscreen</p>
+
+<script>//inline:skills/pl4m-deck/assets/deck.js</script>
+<script>//inline:skills/pl4m-chart/assets/chart.js</script>
+<script>
+"use strict";
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+const loans26 = [64, 71, 98, 131, 152, 140, 118, 109, 126, 141, 134];
+const loans25 = [51, 55, 74, 96, 112, 101, 88, 80, 92, 109, 104];
+PL4MChart.render("#k-loans", "sparkline", { title: "Loans per month, 2026", values: loans26 });
+PL4MChart.render("#k-ontime", "sparkline", { title: "Returned on time per month, 2026", values: [91, 92, 93, 92, 94, 95, 95, 96, 96, 97, 96], format: (v) => `${v}%` });
+PL4MChart.render("#k-members", "sparkline", { title: "Members who borrowed, running total", values: [41, 70, 112, 151, 190, 214, 231, 248, 270, 293, 311] });
+PL4MChart.render("#c-loans", "line", {
+  title: "Loans per month, 2026 against 2025", labels: months, scale: 1.4,
+  series: [{ name: "2026", values: loans26, emphasis: true }, { name: "2025", values: loans25 }],
+});
+</script>
+</body>
+</html>
