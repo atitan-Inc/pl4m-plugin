@@ -1,6 +1,6 @@
 ---
 name: pl4m-style
-description: The shared design foundation for every page built for Platform (pl4m) - CSS custom-property tokens, four contrast-checked themes (paper, studio, terminal, keynote), fluid type and space scales, layout primitives, and the accessibility and anti-slop checklists. Use when building or restyling any pl4m page (the pl4m-page, pl4m-deck, pl4m-diagram, pl4m-drawing, pl4m-doc skills all build on it), when the user asks to change the look, colours, fonts or theme of a pl4m page, or wants a custom theme or a style guide (pl4m.style.md) their pages should follow.
+description: The shared design foundation for every page built for Platform (pl4m) - CSS custom-property tokens, four contrast-checked themes (paper, studio, terminal, keynote), fluid type and space scales, layout primitives, and the accessibility and anti-slop checklists. Use when building or restyling any pl4m page (pl4m-page, pl4m-deck, pl4m-diagram, pl4m-drawing, pl4m-doc, pl4m-proposal, pl4m-report, pl4m-chart, pl4m-spec, pl4m-site, pl4m-explainer and pl4m-generative all build on it), when the user asks to change the look, colours, fonts or theme of a pl4m page, or wants a custom theme or a style guide (pl4m.style.md) their pages should follow.
 ---
 
 # pl4m-style: tokens, themes, and the rules every page inherits
