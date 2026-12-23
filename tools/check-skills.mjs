@@ -142,9 +142,9 @@ export function checkCli(files, base) {
   for (const file of files) {
     const text = readFileSync(file, "utf8");
     const fenced = [...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]).join("\n");
-    const spans = [...text.replace(/```[\s\S]*?```/g, "").matchAll(/`(pl4m [^`\n]+)`/g), ...fenced.matchAll(/^\s*\$?\s*(pl4m [^\n]+)$/gm)];
+    const spans = [...text.replace(/```[\s\S]*?```/g, "").matchAll(/`(pl4m [^`]+)`/g), ...fenced.matchAll(/^\s*\$?\s*(pl4m [^\n]+)$/gm)];
     for (const m of spans) {
-      const cmd = m[1].replace(/\s#.*$/, "");
+      const cmd = m[1].replace(/\s#.*$/, "").replace(/\s+/g, " "); // a code span may wrap
       const words = cmd.split(/\s+/);
       const sub = words[1];
       if (!sub || sub.startsWith("-") || /[^a-z]/.test(sub)) continue; // `pl4m --help`, `pl4m-style`
