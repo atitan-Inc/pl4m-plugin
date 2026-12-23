@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · {{site}}</title>
+<meta name="description" content="{{description}}">
+<!-- A standalone page (the 404): publish it as its own artifact and mount it
+     at /404 on the site. It is served at whatever path was missing, so
+     everything is inline and its only link is href="/" (the one root link a
+     mount allows). -->
+<style>{{css}}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="center cluster site-bar">
+    <a class="site-name" href="/"><span class="stamp" aria-hidden="true"></span>{{site}}</a>
+  </div>
+</header>
+<main id="main" class="center stack page">
+{{content}}
+</main>
+</body>
+</html>

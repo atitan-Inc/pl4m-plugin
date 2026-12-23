@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · {{site}}</title>
+<meta name="description" content="{{description}}">
+<!--
+  pl4m-style plan (built by skills/pl4m-site/scripts/build-site.mjs from layout.html):
+  1. Purpose: a small multi-page site for a community seed library.
+  2. Theme: paper, sage accent override.
+  3. Accent: the current nav item and links only.
+  4. Type: step-4 page titles, step-1 section heads, step-0 body, step--1 meta.
+  5. Memorable: the seed-packet stamp in the header, drawn in CSS.
+-->
+<style>{{css}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="center cluster site-bar">
+    <a class="site-name" href="{{root}}"><span class="stamp" aria-hidden="true"></span>{{site}}</a>
+    <nav aria-label="Site">
+      <div class="cluster site-nav">
+        {{nav}}
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" class="center stack page">
+{{content}}
+</main>
+<footer class="site-footer">
+  <div class="center cluster">
+    <p>Riverside Seed Library · open Saturdays 10–12 in the allotment shed</p>
+    <p><a href="{{root}}about/">How lending works</a></p>
+  </div>
+</footer>
+</body>
+</html>
