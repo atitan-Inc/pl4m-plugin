@@ -5,6 +5,8 @@ carries `code`, `message`, `file` / `line` / `column` where they apply, and a
 `hint` written for you. `stage` says where a publish stopped (`validate`,
 `build`, `upload`). Warnings never fail a publish.
 
+The size and rate limits themselves are in [publishing.md](publishing.md#limits).
+
 ## Errors
 
 | Code | Usually means | Fix |

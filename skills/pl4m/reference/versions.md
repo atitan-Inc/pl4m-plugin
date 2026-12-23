@@ -1,0 +1,64 @@
+# Versions: draft vs release, editing, rollback
+
+## Draft or live: read it, don't assume it
+
+Call `list_orgs` once. For each owner it reports `tier`,
+`releases_on_publish`, `may_claim_handle` and `may_enable_site`. Decide from
+the flags; `tier` is for reporting only (it never says `unverified`).
+
+- **`releases_on_publish: true`** (today: Free and Standard): a publish goes
+  live immediately. Every publish to a mounted artifact **is** a release, so
+  check before you publish.
+- **`releases_on_publish: false`** (today: Pro and Team): a publish is a
+  **draft**; viewers keep the old version. Check it with
+  `get_preview_url(artifact_id, version_id)` (owner-only, expires in **60
+  seconds**: open it now, never send it to anyone), then
+  `release_version(artifact_id, version_id)`. Pass `release=True` on the
+  publish only when the user has already approved what they're getting.
+
+While iterating ("try a darker header", "one more pass"), leave drafts. When
+the user says publish, ship, go live or send it, release.
+
+## Every publish is a version
+
+Every `publish_artifact(artifact_id=…)` is a new immutable version behind the
+**same URL**. Make a new artifact only for a genuinely new thing.
+
+**There is no per-version note field** (not in `publish_artifact`, not in
+`list_versions`). Say what changed in your message to the user each time
+("v3: new pricing table, fixed the footer links"), and keep the title
+accurate. Check the tool schema before ever claiming you recorded a note.
+
+## Editing something already published
+
+For a single-file page, no CLI is needed:
+`download_version(artifact_id)` → edit → `publish_artifact(artifact_id=…,
+content=…)`. The URL doesn't change.
+
+**Download first whenever you didn't make the live bytes in this session.**
+Someone (the user, a teammate, another agent) may have published since.
+Editing a stale local copy and publishing it silently reverts their work.
+
+`download_version(artifact_id, version_id?)` returns `files[]` (each with
+`size` and `sha256`) and a `download_url` for a zip that lasts **five
+minutes**. That URL acts as the user: never paste it anywhere. Leave out
+`version_id` for the live version. A version that isn't live can be
+downloaded only by the owning account's writers.
+
+Multi-page sites and built directories: use the site workspace
+([site-workspace.md](site-workspace.md)).
+
+## Rollback, not re-upload
+
+When a release broke something the user can see: `rollback(artifact_id)`
+with no `to_version_id` goes one step back; `list_versions` gives ids for a
+specific target. Nothing is deleted: the version you left can be released
+again with `release_version`. Don't re-upload old files to "go back": that
+makes a new version and loses the history's meaning. If there's nothing
+earlier (`INVALID_STATE`), publish a fix instead.
+
+**How far back you can roll** depends on the plan, not on the flag: Free
+keeps the live version plus one previous (one step back); Standard, Pro and
+Team keep the full history. `list_versions` shows what's actually there.
+
+Viewers see a release or rollback within about ten seconds.

@@ -1,0 +1,150 @@
+{
+  "_comment": "The pl4m MCP tools the skills may cite. `current` is read from the source named in `source` (tool name -> argument names, ctx excluded). `planned` tools and `planned_args` may be cited only on a line that also says \"when available\". `not_tools` are JavaScript APIs written like calls in the docs (window.storage / claude.use(\"db\")), not MCP tools. Checked by tools/check-skills.mjs.",
+  "source": {
+    "repo": "atitan-Inc/pl4m-app",
+    "commit": "cf48b119",
+    "file": "services/api/src/pl4m_api/mcp/tools.py",
+    "read_on": "2026-12-22"
+  },
+  "current": {
+    "publish_artifact": [
+      "content",
+      "title",
+      "artifact_id",
+      "kind",
+      "release",
+      "slug",
+      "owner_id",
+      "file_path",
+      "tags"
+    ],
+    "list_artifacts": [
+      "owner_id",
+      "kind",
+      "limit",
+      "cursor",
+      "tag"
+    ],
+    "get_artifact": [
+      "artifact_id",
+      "title",
+      "slug"
+    ],
+    "list_versions": [
+      "artifact_id",
+      "limit",
+      "cursor"
+    ],
+    "download_version": [
+      "artifact_id",
+      "version_id"
+    ],
+    "release_version": [
+      "artifact_id",
+      "version_id"
+    ],
+    "rollback": [
+      "artifact_id",
+      "to_version_id"
+    ],
+    "share": [
+      "artifact_id",
+      "email",
+      "user_id",
+      "org_id",
+      "message"
+    ],
+    "revoke_share": [
+      "artifact_id",
+      "share_id",
+      "link_token_id"
+    ],
+    "list_orgs": [],
+    "get_preview_url": [
+      "artifact_id",
+      "version_id",
+      "path"
+    ],
+    "list_tags": [
+      "owner_id"
+    ],
+    "manage_tag": [
+      "action",
+      "tag",
+      "new_name",
+      "color",
+      "owner_id"
+    ],
+    "tag_artifact": [
+      "artifact_id",
+      "add",
+      "remove",
+      "replace"
+    ],
+    "mount_artifact": [
+      "artifact_id",
+      "path",
+      "owner_id"
+    ],
+    "unmount": [
+      "path",
+      "owner_id"
+    ],
+    "plan_mount": [
+      "artifact_id",
+      "path",
+      "owner_id"
+    ],
+    "move_route": [
+      "from_path",
+      "to_path",
+      "leave_redirect",
+      "owner_id",
+      "dry_run"
+    ],
+    "list_site": [
+      "owner_id"
+    ],
+    "get_site_manifest": [
+      "owner_id"
+    ],
+    "check_site_links": [
+      "owner_id",
+      "local_dir",
+      "path"
+    ],
+    "configure_index": [
+      "enabled",
+      "path",
+      "artifact_ids",
+      "owner_id"
+    ],
+    "get_site_url": [
+      "handle"
+    ]
+  },
+  "planned": [
+    "list_folders",
+    "create_folder",
+    "update_folder",
+    "delete_folder",
+    "move_artifact",
+    "update_artifact",
+    "share_folder",
+    "revoke_folder_share"
+  ],
+  "planned_args": {
+    "publish_artifact": [
+      "folder",
+      "description"
+    ],
+    "list_artifacts": [
+      "folder"
+    ]
+  },
+  "not_tools": [
+    "doc",
+    "collection",
+    "acquire"
+  ]
+}

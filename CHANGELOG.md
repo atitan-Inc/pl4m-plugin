@@ -1,6 +1,44 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.4.0
+
+The core `pl4m` skill, rewritten around mechanics: what the agent must do
+every time, with the tool and argument names the MCP server actually has.
+
+- **`skills/pl4m/SKILL.md`** is 1,248 words (was 3,105): an "Every time"
+  checklist, then seven numbered mechanics. **Check what exists before
+  publishing** (`list_artifacts`, by title and `tag`) and publish a new
+  version instead of a duplicate; every publish has a real title, 1–3 tags
+  reused from `list_tags`, and a one-line description in
+  `<meta name="description">`; organise unasked (tags now, folders when
+  available; team workspaces' reserved member folders); draft vs release from
+  `releases_on_publish`, describe each version, roll back rather than
+  re-upload, `download_version` before editing what you didn't make; sharing
+  by person, org, "anyone with the link" (app only) or a site mount (public,
+  dry run first); rename with `get_artifact(title=…, slug=…)` (it writes),
+  never re-publish to move or rename; multi-page dists through the CLI with
+  relative links and `pl4m check`.
+- Steps that depend on tools the server doesn't have yet (folders,
+  `move_artifact`, `update_artifact`, folder shares, `description` and
+  `folder` on publish) are marked **(when available)**, and the skill tells
+  the agent to say plainly that they aren't reachable yet.
+- Depth moved, not lost, into `skills/pl4m/reference/`: `publishing.md`,
+  `versions.md`, `sharing.md`, `sites.md`, `organising.md`, `storage.md`,
+  `cli.md` (new), beside `errors.md` and `site-workspace.md` (now
+  cross-linked to them instead of to SKILL.md sections).
+- Corrected: `title`/`slug` on `publish_artifact` apply only when the publish
+  creates the artifact; on a new version they are ignored. The CLI table now
+  includes `pl4m tag` / `pl4m tags`.
+- **`tools/check-skills.mjs`** (zero dependencies, part of
+  `npm run validate`): SKILL.md ≤ 1,500 words; every `` `tool(` `` cited in
+  `skills/pl4m/**/*.md` is in `tools/mcp-tools.json` (current tools with
+  their argument names, read from pl4m-app `cf48b119`, plus the planned
+  ones), every `name=` argument is one the tool takes, planned names appear
+  only on a "when available" line, and every relative link and `#anchor`
+  resolves. A deliberately broken fixture (`tools/fixtures/skills-drift/`)
+  must be rejected by every check, or the script fails.
+
+## 0.3.0
 
 Eight new skills: a shared design foundation and seven page types built on
 it.

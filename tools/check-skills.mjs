@@ -1,0 +1,184 @@
+// Keep skills/pl4m from drifting away from the MCP server it teaches.
+//
+//   1. skills/pl4m/SKILL.md is at most 1,500 words (counted like `wc -w`).
+//   2. Every `tool_name(` cited in skills/pl4m/**/*.md is a tool in
+//      tools/mcp-tools.json (current or planned), and every `name=` argument
+//      written inside such a call is one that tool takes.
+//   3. A planned tool, or a planned argument of a current tool, appears only
+//      on a line that also says "when available".
+//   4. Every relative link inside skills/pl4m resolves, and so does its
+//      #anchor when it names a heading in a Markdown file.
+//
+// Then the same checks run on tools/fixtures/skills-drift/, which is broken
+// on purpose: each check must report at least one problem there, or this
+// script fails. That proves the checks can fail.
+//
+// Zero dependencies: node:fs and node:path only.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, relative, resolve } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const tools = JSON.parse(readFileSync(join(root, "tools/mcp-tools.json"), "utf8"));
+const MAX_WORDS = 1500;
+const MARKER = /when available/i;
+
+function mdFiles(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...mdFiles(p));
+    else if (name.endsWith(".md")) out.push(p);
+  }
+  return out.sort();
+}
+
+export const wordCount = (text) => text.split(/\s+/).filter(Boolean).length;
+
+// GitHub's heading slug, close enough for the headings we write: lowercase,
+// drop everything but letters, digits, spaces, '-' and '_', spaces to '-'.
+const slug = (heading) =>
+  heading.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replace(/ /g, "-");
+
+function anchorsOf(file) {
+  const seen = new Map();
+  const out = new Set();
+  let fence = false;
+  for (const line of readFileSync(file, "utf8").split("\n")) {
+    if (/^\s*```/.test(line)) fence = !fence;
+    const m = !fence && /^#{1,6}\s+(.*)$/.exec(line);
+    if (!m) continue;
+    const base = slug(m[1]);
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    out.add(n ? `${base}-${n}` : base);
+  }
+  return out;
+}
+
+export function checkTools(files, base) {
+  const current = tools.current;
+  const planned = new Set(tools.planned);
+  const notTools = new Set(tools.not_tools);
+  const plannedArgs = tools.planned_args ?? {};
+  const problems = [];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    const lineOf = (index) => text.slice(0, index).split("\n").length;
+    const lineText = (n) => text.split("\n")[n - 1];
+    const where = (index) => `${relative(base, file)}:${lineOf(index)}`;
+
+    // `name(args…)` inside one code span. Args may wrap onto the next line.
+    for (const m of text.matchAll(/`([a-z][a-z0-9_]*)\(([^`]*)`/g)) {
+      const [, name, args] = m;
+      if (notTools.has(name)) continue;
+      const marked = MARKER.test(lineText(lineOf(m.index)));
+      if (planned.has(name)) {
+        if (!marked) problems.push(`${where(m.index)}: planned tool \`${name}\` on a line without "when available"`);
+        continue;
+      }
+      if (!(name in current)) {
+        problems.push(`${where(m.index)}: \`${name}(\` is not a tool in tools/mcp-tools.json`);
+        continue;
+      }
+      // Keyword arguments only (`x=`), and only outside quoted strings.
+      const bare = args.replace(/"[^"]*"|'[^']*'/g, '""');
+      for (const a of bare.matchAll(/([a-z_][a-z0-9_]*)\s*=/g)) {
+        const arg = a[1];
+        if (current[name].includes(arg)) continue;
+        if ((plannedArgs[name] ?? []).includes(arg)) {
+          if (!marked) problems.push(`${where(m.index)}: planned argument \`${name}(${arg}=)\` on a line without "when available"`);
+        } else {
+          problems.push(`${where(m.index)}: \`${name}\` takes no argument \`${arg}\``);
+        }
+      }
+    }
+
+    // A planned tool named without a call, e.g. `list_folders`.
+    for (const m of text.matchAll(/`([a-z][a-z0-9_]*)`/g)) {
+      if (planned.has(m[1]) && !MARKER.test(lineText(lineOf(m.index)))) {
+        problems.push(`${where(m.index)}: planned tool \`${m[1]}\` on a line without "when available"`);
+      }
+    }
+  }
+  return problems;
+}
+
+export function checkLinks(files, base) {
+  const problems = [];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+    for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const href = m[1];
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//")) continue; // external
+      const [path, anchor] = href.split("#");
+      const target = path ? resolve(dirname(file), path) : file;
+      if (!existsSync(target)) {
+        problems.push(`${relative(base, file)}: link \`${href}\` → ${relative(base, target)} does not exist`);
+        continue;
+      }
+      if (anchor && target.endsWith(".md") && !anchorsOf(target).has(anchor)) {
+        problems.push(`${relative(base, file)}: link \`${href}\` → no heading #${anchor} in ${relative(base, target)}`);
+      }
+    }
+  }
+  return problems;
+}
+
+export function checkWords(skillFile, base, max = MAX_WORDS) {
+  const n = wordCount(readFileSync(skillFile, "utf8"));
+  return { n, problems: n > max ? [`${relative(base, skillFile)}: ${n} words, over the ${max}-word limit`] : [] };
+}
+
+function run(dir, maxWords) {
+  const files = mdFiles(dir);
+  const words = checkWords(join(dir, "SKILL.md"), root, maxWords);
+  return { files, words, tools: checkTools(files, root), links: checkLinks(files, root) };
+}
+
+let failed = false;
+
+// The real skill: every check must be clean.
+const real = run(join(root, "skills/pl4m"), MAX_WORDS);
+for (const [label, problems] of [["words", real.words.problems], ["tools", real.tools], ["links", real.links]]) {
+  console.log(`${problems.length ? "FAIL" : "PASS"}  skills/pl4m ${label}${label === "words" ? ` (${real.words.n} / ${MAX_WORDS})` : ""}`);
+  for (const p of problems) console.log(`        ${p}`);
+  if (problems.length) failed = true;
+}
+console.log(`      ${real.files.length} files, ${Object.keys(tools.current).length} current tools from ${tools.source.repo}@${tools.source.commit}`);
+
+// The broken fixture: every check must catch something. Its SKILL.md is
+// short, so the word check runs with a limit it is known to exceed.
+const fixture = run(join(root, "tools/fixtures/skills-drift"), 20);
+for (const [label, problems] of [["words", fixture.words.problems], ["tools", fixture.tools], ["links", fixture.links]]) {
+  const ok = problems.length > 0;
+  console.log(`${ok ? "PASS" : "FAIL"}  fixture rejected by ${label} (${problems.length} problem${problems.length === 1 ? "" : "s"}, expected ≥ 1)`);
+  if (!ok) failed = true;
+}
+// Each deliberate mistake in the fixture, by kind, must be among them.
+const expected = [
+  /`publish_artefact\(` is not a tool/,
+  /`share` takes no argument `public`/,
+  /planned tool `move_artifact` on a line without/,
+  /planned tool `list_folders` on a line without/,
+  /planned argument `publish_artifact\(folder=\)` on a line without/,
+  /missing\.md does not exist/,
+  /no heading #no-such-heading/,
+];
+const all = [...fixture.tools, ...fixture.links];
+for (const re of expected) {
+  const hit = all.some((p) => re.test(p));
+  if (!hit) {
+    console.log(`FAIL  fixture: expected a problem matching ${re}`);
+    failed = true;
+  }
+}
+const allowed = ["update_artifact", "list_artifacts"]; // used correctly in the fixture
+for (const name of allowed) {
+  if (all.some((p) => p.includes(`\`${name}`))) {
+    console.log(`FAIL  fixture: a correct use of \`${name}\` was flagged`);
+    failed = true;
+  }
+}
+
+console.log(failed ? "\ncheck-skills failed" : "\ncheck-skills passed");
+process.exit(failed ? 1 : 0);

@@ -1,5 +1,8 @@
 # The site workspace, in detail
 
+The short version is in [sites.md](sites.md#the-site-workspace-in-order);
+the CLI commands are in [cli.md](cli.md).
+
 The order, every time:
 
 ```
@@ -175,7 +178,7 @@ links there.
 
 ## 5. Linking between pages: relative only
 
-The rules are in [../SKILL.md](../SKILL.md) §4 ("Linking between pages") and
+The rules are in [sites.md](sites.md#linking-between-pages-relative-never-about) and
 the fix recipe in [errors.md](errors.md) under `ABSOLUTE_ASSET_PATH`. Worked
 examples, resolved from the page's own URL (mount paths always end in `/`):
 
@@ -211,7 +214,7 @@ description, date). It's **on at `/` by default**.
 
 ## 7. Re-baselining after your own publish
 
-The compare itself is [../SKILL.md](../SKILL.md) §4 step 5. One case it
+The compare itself is step 5 of [sites.md](sites.md#the-site-workspace-in-order). One case it
 leaves open: after your own publish goes live, the next `pull --site` sees
 "site moved + folder edited" and refuses, because the baseline is still the
 old version. Confirm the live files match your folder (`download_version`:
