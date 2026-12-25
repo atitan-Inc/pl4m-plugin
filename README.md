@@ -57,6 +57,13 @@ OAuth from the server itself. Point any MCP client at the same URL:
   { "mcpServers": { "pl4m": { "url": "https://app.pl4m.com/mcp" } } }
   ```
   then sign in from Cursor's MCP settings.
+
+  Or install this repo as a Cursor plugin: `.cursor-plugin/plugin.json` is its
+  manifest, and it loads the skills from `skills/` and the server from
+  `mcp.json` (the same `https://app.pl4m.com/mcp` entry). Use **either** the
+  plugin **or** the `~/.cursor/mcp.json` entry, not both, or Cursor runs two
+  copies of the server. (`server.json` is the MCP Registry listing for the
+  same remote server, not something you install.)
 - **VS Code**: an HTTP server (Streamable HTTP):
   ```json
   { "servers": { "pl4m": { "type": "http", "url": "https://app.pl4m.com/mcp" } } }

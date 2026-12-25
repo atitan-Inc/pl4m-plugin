@@ -9,6 +9,7 @@
     "url": "https://pl4m.com"
   },
   "homepage": "https://pl4m.com",
+  "privacyPolicyUrl": "https://pl4m.com/privacy",
   "repository": "https://github.com/atitan-Inc/pl4m-plugin",
   "license": "MIT",
   "keywords": ["pl4m", "platform", "publish", "hosting", "artifacts", "mcp", "link-in-bio"]
