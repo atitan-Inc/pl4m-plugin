@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.atitan-Inc/pl4m",
+  "title": "Platform (pl4m)",
+  "description": "Give agent-built pages, apps and dashboards one lasting link, with versions and sharing.",
+  "version": "1.1.0",
+  "websiteUrl": "https://pl4m.com",
+  "repository": {
+    "url": "https://github.com/atitan-Inc/pl4m-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://app.pl4m.com/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://app.pl4m.com/icons/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://app.pl4m.com/brand/mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "light"
+    },
+    {
+      "src": "https://app.pl4m.com/brand/mark-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.pl4m.com/mcp"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Publish, share and host artifacts on Platform (pl4m): the pl4m MCP server, a skill for publishing well, and skills that build link-in-bio pages, multi-page sites, decks, docs, specs, reports and charts, diagrams, hand-drawn art, illustrated explainers and generative art on a shared design foundation.",
   "author": {
     "name": "aTitan Inc.",
@@ -10,5 +10,6 @@
   },
   "homepage": "https://pl4m.com",
   "repository": "https://github.com/atitan-Inc/pl4m-plugin",
+  "license": "MIT",
   "keywords": ["pl4m", "platform", "publish", "hosting", "artifacts", "mcp", "link-in-bio"]
 }
