@@ -2,6 +2,9 @@
 
 ## 0.5.1
 
+Shipped from main before tagging began; the baseline `v0.5.1` release is cut
+from this entry (see RELEASING.md). Later entries are written by release-please.
+
 Marketplace packaging. No skill changes.
 
 - Add the MIT `LICENSE` file and `"license": "MIT"` to `.claude-plugin/plugin.json`.
@@ -73,9 +76,6 @@ inlined copies from drifting.
   add to.
 
 ## 0.4.0
-
-Shipped from main before tagging began; the baseline `v0.4.0` release is cut
-from this entry (see RELEASING.md). Later entries are written by release-please.
 
 The core `pl4m` skill, rewritten around mechanics: what the agent must do
 every time, with the tool and argument names the MCP server actually has.

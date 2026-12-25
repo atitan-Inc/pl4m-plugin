@@ -2,7 +2,7 @@
 
 | Thing | Scheme | Source of truth | Tag |
 |---|---|---|---|
-| pl4m-plugin | SemVer | the plugin manifest version (`.claude-plugin/plugin.json`) | `v0.4.0` |
+| pl4m-plugin | SemVer | the plugin manifest version (`.claude-plugin/plugin.json`) | `v0.5.1` |
 
 ## How a release happens
 
@@ -15,8 +15,10 @@
    `docs:`, `ci:`, `chore:` and the rest do not cut a release.
 2. **release-please opens a release PR.** On every push to `main`,
    `.github/workflows/release-please.yml` opens or updates one PR titled like
-   `chore(main): release 0.5.0`. It bumps `.release-please-manifest.json`,
-   `$.version` in `.claude-plugin/plugin.json`, and prepends to `CHANGELOG.md`.
+   `chore(main): release 0.6.0` (the next `feat:` after 0.5.1). It bumps
+   `.release-please-manifest.json`, `$.version` in `.claude-plugin/plugin.json`
+   and `.cursor-plugin/plugin.json`, and prepends to `CHANGELOG.md`. `server.json` is deliberately not bumped: its
+   version follows the live MCP server, not the plugin.
 3. **Merging that PR is the release.** release-please then creates the tag
    `vX.Y.Z` (no component prefix: `include-component-in-tag: false`) and the
    GitHub Release. Nothing is published anywhere else: there is no npm
@@ -39,20 +41,21 @@
    gh api -X PUT repos/atitan-Inc/pl4m-plugin/actions/permissions/workflow \
      -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
    ```
-2. **Cut the baseline release `v0.4.0`** on the merge commit of this PR, so
+2. **Cut the baseline release `v0.5.1`** on the merge commit of this PR, so
    release-please computes the next version from it rather than from all of
    history:
    ```sh
    sha=$(git rev-parse origin/main)   # the merge commit of this PR
-   awk '/^## 0\.4\.0/{f=1;next} /^## /{f=0} f' CHANGELOG.md > /tmp/v0.4.0-notes.md
-   gh release create v0.4.0 --repo atitan-Inc/pl4m-plugin --target "$sha" \
-     --title v0.4.0 --notes-file /tmp/v0.4.0-notes.md
+   awk '/^## 0\.5\.1/{f=1;next} /^## /{f=0} f' CHANGELOG.md > /tmp/v0.5.1-notes.md
+   gh release create v0.5.1 --repo atitan-Inc/pl4m-plugin --target "$sha" \
+     --title v0.5.1 --notes-file /tmp/v0.5.1-notes.md
    ```
 3. Optionally, require the `ci-ok` and `pr-title` checks on `main` in branch
    protection.
 
 Older CHANGELOG headings (0.3.0, 0.2.1, 0.2.0, 0.1.0) still read "(unreleased)":
-they were never tagged and are left as history.
+they were never tagged and are left as history. 0.5.0 and 0.4.0 carry no
+suffix but were not tagged either; tagging starts at `v0.5.1`.
 
 Docs: https://github.com/googleapis/release-please-action ·
 https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md ·
