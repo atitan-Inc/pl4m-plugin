@@ -1,7 +1,12 @@
+[![CI](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/atitan-Inc/pl4m-plugin)](https://github.com/atitan-Inc/pl4m-plugin/releases) [![npm @pl4m/cli](https://img.shields.io/npm/v/@pl4m/cli)](https://www.npmjs.com/package/@pl4m/cli)
+
 # pl4m-plugin
 
 The **Platform (pl4m)** plugin for Claude Code and other agents: the pl4m MCP
-server, plus skills that teach an agent to use it well.
+server, plus skills that teach an agent to use it well. Owned by aTitan Inc.
+Docs at https://docs.pl4m.com.
+
+[Docs](https://docs.pl4m.com) · [Website](https://pl4m.com) · [Changelog](CHANGELOG.md) · [Releasing](RELEASING.md)
 
 | | |
 |---|---|

@@ -2,6 +2,9 @@
 
 ## 0.5.1
 
+Shipped from main before tagging began; the baseline `v0.5.1` release is cut
+from this entry (see RELEASING.md). Later entries are written by release-please.
+
 Marketplace packaging. No skill changes.
 
 - Add the MIT `LICENSE` file and `"license": "MIT"` to `.claude-plugin/plugin.json`.
@@ -110,7 +113,7 @@ every time, with the tool and argument names the MCP server actually has.
   resolves. A deliberately broken fixture (`tools/fixtures/skills-drift/`)
   must be rejected by every check, or the script fails.
 
-## 0.3.0
+## 0.3.0 (unreleased)
 
 Eight new skills: a shared design foundation and seven page types built on
 it.

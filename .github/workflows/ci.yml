@@ -1,0 +1,50 @@
+# CI for the pl4m plugin. Every PR and every push to main runs `validate`
+# (`npm run validate`: Ajv and build.mjs must agree on every links.json
+# template and fixture). `ci-ok` is the one aggregate check to gate merges on.
+# Screenshots and example renders need a browser and are not run here.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run validate
+
+  # `if: always()` so it reports red (not skipped) when validate fails or is
+  # cancelled.
+  ci-ok:
+    needs: [validate]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless validate succeeded
+        env:
+          RESULT: ${{ needs.validate.result }}
+        run: |
+          if [ "$RESULT" != "success" ]; then
+            echo "::error::validate result was '$RESULT'"
+            exit 1
+          fi
+          echo "validate succeeded"
