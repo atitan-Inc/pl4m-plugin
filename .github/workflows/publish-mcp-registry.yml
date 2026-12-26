@@ -1,0 +1,76 @@
+# Publishes server.json to the official MCP Registry.
+# It only runs when someone starts it by hand, and only from main.
+# It logs in with GitHub OIDC, so no secret is stored for it.
+# See RELEASING.md, "Publishing to the MCP Registry".
+name: publish-mcp-registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only validate server.json. Do not log in or publish."
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Needed to log in to the registry with GitHub OIDC.
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.42
+      # sha256 of mcp-publisher_linux_amd64.tar.gz, from that release's
+      # registry_1.8.42_checksums.txt. Change it together with the version.
+      MCP_PUBLISHER_SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
+    steps:
+      - name: Check out main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Check the server name and URL
+        run: |
+          set -euo pipefail
+          name="$(jq -r '.name' server.json)"
+          url="$(jq -r '.remotes[0].url' server.json)"
+          version="$(jq -r '.version' server.json)"
+          if [ "$name" != "io.github.atitan-Inc/pl4m" ]; then
+            echo "::error::server.json name is '$name', expected 'io.github.atitan-Inc/pl4m'."
+            exit 1
+          fi
+          if [ "$url" != "https://app.pl4m.com/mcp" ]; then
+            echo "::error::server.json first remote URL is '$url', expected 'https://app.pl4m.com/mcp'."
+            exit 1
+          fi
+          echo "Publishing $name version $version (remote $url)."
+
+      - name: Install mcp-publisher and check its sha256
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          echo "${MCP_PUBLISHER_SHA256}  $archive" | sha256sum -c -
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive"
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate server.json
+
+      - name: Log in to the MCP Registry
+        if: ${{ !inputs.dry_run }}
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish to the MCP Registry
+        if: ${{ !inputs.dry_run }}
+        run: ./mcp-publisher publish
