@@ -1,0 +1,1 @@
+{"expect":"auth.resource is https","set":{"mcp.json":{"mcpServers/pl4m/extensions/com.openai/auth/resource":"http://app.pl4m.com/mcp"}}}

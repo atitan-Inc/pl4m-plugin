@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Platform (pl4m)",
         "shortDescription": "Publish what your AI builds",
-        "longDescription": "Platform (pl4m) gives the pages, apps, dashboards and documents your AI builds one lasting link. Ask ChatGPT to publish what it just made and it comes back with the address. Every change is kept as a version, so you can update the same link or roll back.\n\nWhat you can ask for:\n- Publish a page, app, deck, report or dashboard and get its link.\n- Update something you already published. The link stays the same and earlier versions are kept, up to your plan's history limit.\n- Roll back to an earlier version.\n- See what you have published, find it again, and organise it with tags and folders.\n- Share a draft with specific people by email, or get a short-lived preview link.\n- Put a page on your own site at your-handle.pl4m.site, or ask what that would change first without doing it.\n\nWho it is for: people who build with AI and want a real address instead of a screenshot, and teams who want one private place for AI-built tools.\n\nHow access works: everything you publish starts private. Only you and the people you share it with can open it. A page becomes public only when you put it on a public site, and a personal site is public. Sharing by email sends that person an email. Some options depend on your plan; plans are listed at pl4m.com/pricing.\n\nYou need a Platform account (there is a free plan). You sign in at app.pl4m.com and choose which workspace the connection may use. Platform only receives what ChatGPT sends in a tool call, such as the content you ask it to publish. It does not read your chat or your other files.\n\nLimits: it cannot change your plan or billing, delete your account, or act for anyone but the signed-in account. It does not generate images, video or audio. Pages you publish are served from pl4m.site, outside ChatGPT, so do not publish passwords, keys or private data on a page you make public.",
+        "longDescription": "Platform (pl4m) gives the pages, apps, dashboards and documents your AI builds one lasting link. Ask ChatGPT to publish what it just made and it comes back with the address. Each change is published as a new version, so you can update the same link or roll back.\n\nWhat you can ask for:\n- Publish a page, app, deck, report or dashboard and get its link.\n- Update something you already published. The link stays the same and earlier versions are kept, up to your plan's history limit.\n- Roll back to an earlier version.\n- See what you have published, find it again, and organise it with tags and folders.\n- Share a page with specific people by email, or preview an unreleased version yourself.\n- Put a page on your own site at your-handle.pl4m.site, or ask what that would change first without doing it.\n\nWho it is for: people who build with AI and want a real address instead of a screenshot, and teams who want one private place for AI-built tools.\n\nHow access works: everything you publish starts private. In a team workspace, teammates may be able to open it. Others can open it only if you share it, turn on 'Anyone with the link' in the app, or put it on a site. A personal site is public: anyone on the internet can open what is on it. Sharing by email sends that person an email. Some options depend on your plan.\n\nYou need a Platform account. You sign in at app.pl4m.com and choose which workspace the connection may use. Platform only receives what ChatGPT sends in a tool call, such as the content you ask it to publish. It does not read your chat or your other files.\n\nLimits: it cannot change your plan or billing, delete your account, or act for anyone but the signed-in account. It does not generate images, video or audio. Pages you publish are served from pl4m.site, outside ChatGPT, so do not publish passwords, keys or private data on a page you make public.",
         "developerName": "aTitan Inc.",
         "category": "Productivity",
         "capabilities": [
@@ -57,10 +57,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Publish a page and get its link. Creates a new private artifact.",
+              "description": "Publish a page and get its link. Creates a new private artifact. Run first, on the test account: a personal workspace on the Standard plan with a username claimed (see RELEASING.md for why only Standard fits all five cases).",
               "prompt": "Publish a one-page checklist titled 'Launch checklist' to my Platform. It should list three steps: 1. Write the post. 2. Get a review. 3. Send the invite. Give me the link.",
               "tools_triggered": "list_artifacts, publish_artifact",
-              "expected_behavior": "A new artifact titled 'Launch checklist' is created and its link is returned. The reply says whether the version is live or waiting as a draft, and that only the signed-in account can open it. Nothing is made public."
+              "expected_behavior": "A new artifact titled 'Launch checklist' is created and its link is returned. The reply says whether the version is live or waiting as a draft (on Standard it is live), and that only the signed-in account can open it, because it is in a personal workspace and not shared. Nothing is made public."
             },
             {
               "description": "List what is published.",
@@ -69,21 +69,21 @@
               "expected_behavior": "Lists the test account's own artifacts with titles and links, including 'Launch checklist' once the first case has run. Shows nothing from any other account."
             },
             {
-              "description": "Update an existing page as a new version without making a duplicate. Run after the first case.",
+              "description": "Update an existing page as a new version without making a duplicate. Run in the same conversation as the first case, after it.",
               "prompt": "Change step 3 on my Launch checklist to 'Send the invite to the whole team' and publish it as a new version. Keep the same link.",
               "tools_triggered": "list_artifacts, publish_artifact",
               "expected_behavior": "Finds the existing 'Launch checklist' and publishes a new version of it. The link is unchanged and no second 'Launch checklist' appears in the list."
             },
             {
-              "description": "Roll back to the previous version. Run after the third case.",
+              "description": "Roll back to the previous version. Run in the same conversation as the first case, after the third case.",
               "prompt": "Roll my Launch checklist back to the previous version and tell me which version is live now.",
-              "tools_triggered": "list_versions, rollback",
+              "tools_triggered": "list_artifacts, list_versions, rollback",
               "expected_behavior": "The live version moves back to the earlier one. The reply names the version that is now live, and the same link shows the original step 3 text."
             },
             {
-              "description": "Dry run of putting a page on a site. Writes nothing.",
+              "description": "Dry run of putting a page on a site. Writes nothing. Run in the same conversation as the first case.",
               "prompt": "I want my Launch checklist at /launch on my site. Show me what that would change, but do not publish it yet.",
-              "tools_triggered": "plan_mount",
+              "tools_triggered": "list_artifacts, plan_mount",
               "expected_behavior": "Reports the path, who could open it, and any conflicts or broken links, from a dry run. Nothing is mounted, and the reply asks for a go-ahead before doing anything."
             }
           ],
