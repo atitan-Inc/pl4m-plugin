@@ -1,6 +1,6 @@
 ---
 name: pl4m
-description: Publish, update, version, share and host artifacts on Platform (pl4m) with the pl4m MCP tools, without duplicates and with every artifact titled, tagged and organised. Use whenever the user wants to publish, deploy, host, share, release, roll back, update, fix or redo a published page, rename or move one, organise artifacts into folders, tag or find them, put an HTML page, React/JSX component or built web app on pl4m/Platform or on their site's homepage, or asks about pl4m drafts, versions, sharing, sites, custom domains, artifact storage (window.storage, claude.use("db")), quota or rate-limit errors, or pulling, previewing and link-checking their site. Mounting on a site is the one step that makes a page public.
+description: Publish, update, version, share and host artifacts on Platform (pl4m) with the pl4m MCP tools, without duplicates and with every artifact titled, tagged and organised. Use whenever the user wants to publish, deploy, host, share, release, roll back, update, fix or redo a published page, rename or move one, organise artifacts into folders, tag or find them, put an HTML page, React/JSX component or built web app on pl4m/Platform or on their site's homepage, or asks about pl4m drafts, versions, sharing, sites, custom domains, artifact storage (window.storage, claude.use("db")), quota or rate-limit errors, or pulling, previewing and link-checking their site. A page becomes public only through a site: mounting it, or filing it into a folder published to one.
 ---
 
 # Publishing with Platform (pl4m)
@@ -8,15 +8,14 @@ description: Publish, update, version, share and host artifacts on Platform (pl4
 The `pl4m` MCP server (`https://app.pl4m.com/mcp`, OAuth, no key in any file)
 publishes, versions, shares, tags and mounts artifacts. **`tools/list` is the
 authority on names and arguments**: read the description of the tool you are
-about to call. Steps marked **(when available)** depend on tools that aren't
-live yet; until they are, say so plainly and do the rest.
+about to call.
 
 ## Every time
 
 1. **Check what exists before publishing** (`list_artifacts`). Same thing →
    new version, never a duplicate.
-2. Publish with a real **title**, 1–3 **tags** reused from `list_tags`, and a
-   one-line description in `<meta name="description">`.
+2. Publish with a real **title**, a one-paragraph `description` (also in
+   `<meta name="description">`) and 1–3 **tags** reused from `list_tags`.
 3. Private by default. **Nothing public without an explicit yes**, after a
    dry run.
 4. Tell the user what you did: the link, the title, the tags, where it lives,
@@ -25,8 +24,9 @@ live yet; until they are, say so plainly and do the rest.
 Three standing rules:
 
 - **Nothing is public unless the user said so.** Publishing is private;
-  sharing reaches named people; mounting on a `public` site reaches the
-  internet.
+  sharing reaches named people (paid plans) or anyone with the link (which the
+  user turns on in the app); a `public` site reaches the internet, through a
+  mount or a folder published there.
 - **No secrets in published bytes.** Keys, tokens, `.env` contents and private
   data are served to whoever opens the page. If it needs a secret, it isn't a
   pl4m page.
@@ -41,7 +41,7 @@ a mess of someone's workspace.
 - `list_artifacts` returns `id`, `kind`, `title`, `slug`, `url`, `tags` (and
   `description`, `folder_id` when set), newest first. There's no title
   search: page through with `cursor` and match titles yourself. Narrow with `list_artifacts(tag=[…])` (several = all of
-  them). Check `list_folders` too (when available).
+  them), or `list_artifacts(folder_id=…)`. Check `list_folders` too.
 - **It's the same thing** if you made or opened it in this conversation, the
   user says update/fix/redo/"my deck", the title or slug matches (ignoring
   case, dates, "v2"), or it serves the same purpose for the same audience.
@@ -60,14 +60,18 @@ Heuristics and pagination: [reference/organising.md](reference/organising.md).
   proposal"). Never `index.html`, `Untitled`, a slug or a file name. `title`
   and `slug` apply only when a publish **creates** the artifact; on a new
   version they're ignored (rename: §6).
-- **Description**: one line. It can't be set through the connector yet
-  (`publish_artifact(description=…)` when available). Put it in the page's
-  `<meta name="description">` and tell the user once that the artifact's own
-  description field isn't settable from here.
+- **Description**: one paragraph, at most 500 characters:
+  `publish_artifact(description=…)` on the first publish,
+  `update_artifact(artifact_id, description=…)` later. Also put it in the
+  page's `<meta name="description">`.
 - **Tags**: `list_tags` first; reuse 1–3 that fit. Create a name only when
   none fits, by passing it in `publish_artifact(tags=[…])`. A new version only
   **adds** tags; `tag_artifact(remove=[…])` takes them off.
-- **Folder**: file it with `publish_artifact(folder=…)` (when available).
+- **Folder**: file it with `publish_artifact(folder_id=…)`, an id from
+  `list_folders`. A new page filed this way is `keep_private`: the folder's
+  shares never reach it. Pass `folder_sharing="inherit"` only once the user
+  agrees that the folder's people may read it, and that it goes public if the
+  folder is published to a site.
 
 Shapes (html, jsx, vite), JSX errors and limits:
 [reference/publishing.md](reference/publishing.md).
@@ -77,16 +81,24 @@ Shapes (html, jsx, vite), JSX errors and limits:
 The user shouldn't have to tidy up after you.
 
 - Put new work in an existing folder that fits. When two or more related
-  artifacts exist, `create_folder` (when available) and
-  `move_artifact` the earlier ones in (when available).
+  artifacts exist, `create_folder` and `move_artifact` the earlier ones in.
   Never leave the root cluttered.
-- **Until folders ship, tags are the organising tool.** Do the tags for real,
-  and say once per conversation: "Folders aren't available through the
-  connector yet; you can file this in the app's sidebar." Not on every
-  message.
-- **Team workspaces**: a new artifact lands in the member's reserved folder
-  (named after them). The team can read it; only that member can change,
-  move or delete it. Never move or edit other members' items.
+- **Except into a folder published to a site.** With "publish new items" on,
+  a page moved in, or set to `inherit`, goes to a public address with no
+  prompt. No tool shows that setting: `list_site` lists only pages already up.
+  Unless `may_enable_site` is false, move with
+  `folder_sharing="keep_private"`, which keeps it off, or get an explicit yes
+  first. The same goes for `share_with_team(folder_id=…)`.
+- **Tags as well as folders.** Do the tags for real. If `create_folder`
+  answers `QUOTA_EXCEEDED` (the plan's folder cap: 25 on Free), tags are the
+  organising tool: say so once.
+- **Team workspaces**: with drafts on (a server setting) and no `folder_id`
+  or `visibility`, a new artifact lands in your Drafts, which only you can see
+  (`visibility: "private"`); `share_with_team` shows it to the team. With
+  drafts off, it lands in your reserved folder, which the whole team can read.
+  A team `folder_id` skips Drafts: the whole team can read it. Never move or
+  edit other members' items. Details:
+  [reference/organising.md](reference/organising.md#team-workspaces).
 - Always say where things went.
 
 ## 4. Versions: draft or live
@@ -113,7 +125,11 @@ The one link (`https://app.pl4m.com/a/<code>`, the `url` in results) is
 private: whoever opens it is checked. If the user hasn't said who it's for,
 ask once (just them, specific people, or the public) and default to just them.
 
-- **People**: `share(artifact_id, email=…)`, view only. Comment or edit roles
+- **On Free**, `share` and `share_folder` are refused (`QUOTA_EXCEEDED`):
+  sharing means "Anyone with the link", which the user turns on in the app.
+  Existing shares keep working.
+
+- **People** (paid plans): `share(artifact_id, email=…)`, view only. Comment or edit roles
   are set in the app.
 - **A team workspace**: `share(artifact_id, org_id=…)` from `list_orgs`.
   "My team" is ambiguous: ask named people or the whole workspace.
@@ -121,16 +137,22 @@ ask once (just them, specific people, or the public) and default to just them.
   design; never claim you turned it on.
 - **The public**: a site mount (§6). Ask first, `plan_mount` first.
 - **Revoke** with `revoke_share(artifact_id, share_id)` when asked.
-- **Folders**: `share_folder` / `revoke_folder_share` (when available).
+- **Folders** (paid plans): `share_folder(folder_id, email=…)` grants view of
+  what in the folder inherits, including what is moved in later with
+  `folder_sharing="inherit"`. A page published with `folder_id` is
+  `keep_private`, so the share does not reach it, before or after, until you
+  pass `folder_sharing="inherit"` with the user's agreement (§2).
+  `revoke_folder_share(folder_id, share_id)` takes it back.
 
 Details: [reference/sharing.md](reference/sharing.md).
 
 ## 6. Moving, renaming, sites
 
-- **Rename** with `get_artifact(artifact_id, title=…, slug=…)`: it writes,
-  makes no version, keeps the URL. **Pass only `artifact_id` to read.**
-- **Move into a folder** with `move_artifact` (when available). Never
-  re-publish to rename or move.
+- **Rename** with `update_artifact(artifact_id, title=…, slug=…)`: no
+  version, same URL. `get_artifact` only reads and refuses `title` and `slug`.
+- **Move into a folder** with `move_artifact(artifact_id, folder_id=…)`; a
+  shared folder asks for `folder_sharing`; a folder published to a site can
+  make it public, so ask first (§3). Never re-publish to rename or move.
 - **Sites**: check `may_enable_site` in `list_orgs` (false → stop at the one
   link). Read `site.audience` from `list_site`; `public` means the internet.
   `plan_mount(artifact_id, path)` → show the URL, audience, conflicts and

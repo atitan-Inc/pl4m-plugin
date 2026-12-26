@@ -1,10 +1,10 @@
 {
-  "_comment": "The pl4m MCP tools the skills may cite. `current` is read from the source named in `source` (tool name -> argument names, ctx excluded). `planned` tools and `planned_args` may be cited only on a line that also says \"when available\". `not_tools` are JavaScript APIs written like calls in the docs (window.storage / claude.use(\"db\")), not MCP tools. Checked by tools/check-skills.mjs.",
+  "_comment": "The pl4m MCP tools the skills may cite. `current` is read from the source named in `source` (tool name -> argument names in the published schema, ctx excluded; get_artifact's `title` and `slug` are accepted only to be refused and are left out of its schema, so they are left out here). `planned` tools and `planned_args` may be cited only on a line that also says \"when available\". `not_tools` are JavaScript APIs written like calls in the docs (window.storage / claude.use(\"db\")), not MCP tools. Checked by tools/check-skills.mjs.",
   "source": {
     "repo": "atitan-Inc/pl4m-app",
-    "commit": "cf48b119",
+    "commit": "e47eb631",
     "file": "services/api/src/pl4m_api/mcp/tools.py",
-    "read_on": "2026-12-22"
+    "read_on": "2026-12-25"
   },
   "current": {
     "publish_artifact": [
@@ -16,19 +16,23 @@
       "slug",
       "owner_id",
       "file_path",
-      "tags"
+      "tags",
+      "description",
+      "folder_id",
+      "folder_sharing",
+      "visibility"
     ],
     "list_artifacts": [
       "owner_id",
       "kind",
       "limit",
       "cursor",
-      "tag"
+      "tag",
+      "folder_id",
+      "scope"
     ],
     "get_artifact": [
-      "artifact_id",
-      "title",
-      "slug"
+      "artifact_id"
     ],
     "list_versions": [
       "artifact_id",
@@ -81,6 +85,55 @@
       "remove",
       "replace"
     ],
+    "update_artifact": [
+      "artifact_id",
+      "title",
+      "description",
+      "slug"
+    ],
+    "move_artifact": [
+      "artifact_id",
+      "folder_id",
+      "folder_sharing"
+    ],
+    "share_with_team": [
+      "artifact_id",
+      "folder_id",
+      "folder_sharing"
+    ],
+    "list_folders": [
+      "owner_id",
+      "parent_id",
+      "limit",
+      "cursor"
+    ],
+    "create_folder": [
+      "name",
+      "parent_id",
+      "owner_id",
+      "slug"
+    ],
+    "update_folder": [
+      "folder_id",
+      "name",
+      "parent_id",
+      "slug",
+      "folder_sharing"
+    ],
+    "delete_folder": [
+      "folder_id",
+      "recursive"
+    ],
+    "share_folder": [
+      "folder_id",
+      "email",
+      "user_id",
+      "org_id"
+    ],
+    "revoke_folder_share": [
+      "folder_id",
+      "share_id"
+    ],
     "mount_artifact": [
       "artifact_id",
       "path",
@@ -121,27 +174,35 @@
     ],
     "get_site_url": [
       "handle"
-    ]
-  },
-  "planned": [
-    "list_folders",
-    "create_folder",
-    "update_folder",
-    "delete_folder",
-    "move_artifact",
-    "update_artifact",
-    "share_folder",
-    "revoke_folder_share"
-  ],
-  "planned_args": {
-    "publish_artifact": [
-      "folder",
-      "description"
     ],
-    "list_artifacts": [
-      "folder"
+    "list_comments": [
+      "artifact_id",
+      "status",
+      "cursor"
+    ],
+    "create_comment": [
+      "artifact_id",
+      "body",
+      "quote",
+      "prefix",
+      "suffix",
+      "selector",
+      "path",
+      "version_id"
+    ],
+    "reply_comment": [
+      "comment_id",
+      "body"
+    ],
+    "resolve_comment": [
+      "comment_id"
+    ],
+    "reopen_comment": [
+      "comment_id"
     ]
   },
+  "planned": [],
+  "planned_args": {},
   "not_tools": [
     "doc",
     "collection",

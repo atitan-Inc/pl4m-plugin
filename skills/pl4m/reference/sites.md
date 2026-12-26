@@ -1,6 +1,8 @@
 # Sites: the public address
 
-Mounting on a site is the one step that can put a page on the open internet.
+A site is the only way a page reaches the open internet, and there are two
+ways onto one: mounting the page, or filing it into a folder published to the
+site with "publish new items" on ([organising.md](organising.md#folders)).
 The flow in detail (pull, preview, check, dry runs, every conflict kind) is
 [site-workspace.md](site-workspace.md); this page is the model.
 
@@ -58,8 +60,10 @@ tools picks one. On an org site, a plain member may only mount under
 - `move_route(from_path, to_path)` leaves a **301** at the old path by
   default. Keep it unless nothing links there. **Run it with
   `dry_run=true` first** and show the result.
-- Renaming an artifact (`get_artifact(title=…)`) never changes its site
-  path; moving its route never changes its title. Neither needs a republish.
+- Renaming an artifact (`update_artifact(artifact_id, title=…)`) never
+  changes a path it is mounted at; moving its route never changes its title.
+  Neither needs a republish. (Its `slug` is its path only inside a folder
+  published to a site: changing it there takes the old path down.)
 
 ## The built-in index
 
