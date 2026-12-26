@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/atitan-Inc/pl4m-plugin/compare/v0.5.1...v0.6.0) (2026-12-26)
+
+
+### Features
+
+* add spec, site, explainer, generative and chart skills; deck presets (0.5.0) ([#9](https://github.com/atitan-Inc/pl4m-plugin/issues/9)) ([b5bea3a](https://github.com/atitan-Inc/pl4m-plugin/commit/b5bea3af7693f52ebf72b04d5a1933ecf6cbd534))
+
 ## 0.5.1
 
 Shipped from main before tagging began; the baseline `v0.5.1` release is cut

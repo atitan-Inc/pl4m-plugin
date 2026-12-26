@@ -1,7 +1,7 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Publish, share and host what your agent builds on Platform (pl4m). Adds the pl4m MCP server plus skills for publishing well and for building pages, sites, decks, docs, specs, reports, charts, diagrams and generative art.",
   "author": {
     "name": "aTitan Inc.",
