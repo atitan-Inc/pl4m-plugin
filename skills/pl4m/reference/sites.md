@@ -20,7 +20,7 @@ one link**. To find out why, run `plan_mount` (it writes nothing) and read
 - `QUOTA_EXCEEDED`, or anything else: the plan has no site. Tell the user
   that a public site address needs Standard or higher.
 
-Don't use `tier` from `list_orgs` for this: it never says `unverified`, so a
+Don't guess it from the plan name: a plan never says `unverified`, so a
 user with an unconfirmed email would be told to pay. Don't call
 `mount_artifact` to find out either.
 
@@ -58,8 +58,8 @@ tools picks one. On an org site, a plain member may only mount under
 - `unmount(path)` makes the page private again. The artifact and its one
   link are untouched.
 - `move_route(from_path, to_path)` leaves a **301** at the old path by
-  default. Keep it unless nothing links there. **Run it with
-  `dry_run=true` first** and show the result.
+  default. Keep it unless nothing links there. **Run
+  `plan_move_route(from_path, to_path)` first** and show the result.
 - Renaming an artifact (`update_artifact(artifact_id, title=…)`) never
   changes a path it is mounted at; moving its route never changes its title.
   Neither needs a republish. (Its `slug` is its path only inside a folder
@@ -75,9 +75,10 @@ the index's path always wins. More: [site-workspace.md](site-workspace.md#6-inde
 
 ## Addresses
 
-- `get_site_url(handle)`: on a public site `token` is null. A members-only
-  site gets a 5-minute sign-in URL in `url`. Give people `site_url`, never
-  `url`.
+- A site's address is `site.url` from `list_site`.
+  `create_site_sign_in_url(handle)`: on a public site `url` is that address
+  and nothing is created. A members-only site gets a 5-minute sign-in URL in
+  `url`. Give people `site_url`, never `url`.
 - **Custom domains** exist (`get_site_manifest` lists them under
   `hostnames`). **No tool or CLI command adds one**: it's a setting in the
   user's Platform account.
@@ -136,7 +137,7 @@ It needs the CLI ([cli.md](cli.md)).
    `releases_on_publish` is true, publishing a mounted artifact **is** a
    release, so step 4 comes first.
 6. **Confirm, then mount, move or release.** `plan_mount` for a first mount,
-   `move_route(dry_run=true)` for a move: show the result, wait for a yes.
+   `plan_move_route` for a move: show the result, wait for a yes.
    For a page **already mounted**, a new version needs only step 4's check,
    plus the user's OK where it goes live immediately. After any real mount,
    move, release or rollback, run `pl4m check` once more.
@@ -146,4 +147,4 @@ audience (`exposure.makes_public: true` means **anyone on the internet**, in
 those words), each conflict with your fix, and each broken link (or "not
 fully checked" when `link_check_complete` is false, never "no links break").
 Then ask. Every field and conflict kind:
-[site-workspace.md](site-workspace.md#4-dry-runs-plan_mount-and-move_routedry_runtrue).
+[site-workspace.md](site-workspace.md#4-dry-runs-plan_mount-and-plan_move_route).

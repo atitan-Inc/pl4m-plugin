@@ -11,7 +11,7 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 
 | Code | Usually means | Fix |
 |---|---|---|
-| `VALIDATION_ERROR` | an argument is malformed: an id that isn't a UUID, a path with `..`, both `content` and `file_path`, `file_path` over the remote server | the message names the field; pass the id exactly as a tool returned it |
+| `VALIDATION_ERROR` | an argument is malformed, or the tool doesn't take it (every tool refuses an unknown argument): an id that isn't a UUID, a path with `..`, both `content` and `file_path` on a local stdio server, `file_path` or `local_dir` over the hosted server | the message names the field; pass the id exactly as a tool returned it |
 | `UNSUPPORTED_IMPORT` | JSX imports a package outside Claude's library set | use an allowed package (listed in the error), or build a directory app instead |
 | `SYNTAX_ERROR` | JSX/HTML doesn't parse | fix it at `line`/`column` |
 | `NO_DEFAULT_EXPORT` | a JSX artifact has nothing to render | `export default function App() {…}` |
@@ -24,7 +24,7 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 | `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write` |
 | `NOT_FOUND` | no such thing **for this credential** (also the answer for someone else's) | check the id; for site paths, the hint lists the paths that exist |
 | `INVALID_STATE` | e.g. releasing a version that isn't `ready`, mounting with no live version, rolling back with nothing earlier | release first / publish a fix |
-| `CONFLICT` | the target is taken (a site path on mount or move) | `plan_mount` / `move_route(dry_run=true)` reports this up front as an `occupied` conflict. Pick another path, or unmount/move what is there, with the user's OK |
+| `CONFLICT` | the target is taken (a site path on mount or move) | `plan_mount` / `plan_move_route` reports this up front as an `occupied` conflict. Pick another path, or unmount/move what is there, with the user's OK |
 | `ABSOLUTE_ASSET_PATH` | a root-absolute `src` or `href` in the HTML: an asset (`/x.js`) **or a page link (`/about`)**. **An error when mounting**, a warning when publishing. Only `href="/"` and `//host/…` are exempt | make each one relative to its page (`about/`, `../about/`, `./x.js`), or build with `base: './'`. Republish, `pl4m check <dir> --path <mount>`, mount again |
 | `MOUNT_CHECK_INCOMPLETE` | the pre-mount scan couldn't finish within its bounds | a refusal, not a pass: make the artifact smaller |
 | `EMAIL_UNVERIFIED` | going live on a site, claiming a handle, or link sharing needs a confirmed email | the user confirms their address (free) |
@@ -35,7 +35,7 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 ## Link-check findings (not errors)
 
 `check_site_links` / `pl4m check` succeed with a `findings[]` list, and
-`plan_mount` / `move_route(dry_run=true)` return the same shape in
+`plan_mount` / `plan_move_route` return the same shape in
 `broken_links[]`. Each has `page`, `file`, `line`, `column`, `href`,
 `resolved`, `message` and `hint`. `complete: false` (or
 `link_check_complete: false` on a plan) means a bound was hit, which is

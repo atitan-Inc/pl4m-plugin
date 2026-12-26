@@ -105,7 +105,8 @@ The user shouldn't have to tidy up after you.
 
 - Read `releases_on_publish` from `list_orgs`; don't assume it from a plan
   name. `true`: a publish is live at once. `false`: it's a **draft**; check it
-  with `get_preview_url` (expires in **60 seconds**: open it now, never send
+  with `get_preview_url(artifact_id, version_id)`, using the publish's
+  `version_id` (expires in **60 seconds**: open it now, never send
   it), then `release_version`.
 - Leave drafts while iterating. Release when the user says publish, ship or
   go live. `release=True` on the publish only when they've already approved
@@ -157,8 +158,8 @@ Details: [reference/sharing.md](reference/sharing.md).
   link). Read `site.audience` from `list_site`; `public` means the internet.
   `plan_mount(artifact_id, path)` → show the URL, audience, conflicts and
   broken links → explicit yes → `mount_artifact`. "Put it up" isn't consent.
-- **Move a route**: `move_route(from_path, to_path, dry_run=true)` first; keep
-  the 301 it leaves. `unmount(path)` makes it private again.
+- **Move a route**: `plan_move_route(from_path, to_path)` first, then
+  `move_route`; keep the 301 it leaves. `unmount(path)` makes it private again.
 
 Sites, the index, custom domains and relative links:
 [reference/sites.md](reference/sites.md).

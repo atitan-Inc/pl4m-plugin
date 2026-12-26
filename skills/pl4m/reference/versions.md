@@ -2,16 +2,17 @@
 
 ## Draft or live: read it, don't assume it
 
-Call `list_orgs` once. For each owner it reports `tier`,
-`releases_on_publish`, `may_claim_handle` and `may_enable_site`. Decide from
-the flags; `tier` is for reporting only (it never says `unverified`).
+Call `list_orgs` once. For each owner it reports `releases_on_publish`,
+`may_claim_handle` and `may_enable_site`. Decide from the flags, not from a
+plan name.
 
 - **`releases_on_publish: true`** (today: Free and Standard): a publish goes
   live immediately. Every publish to a mounted artifact **is** a release, so
   check before you publish.
 - **`releases_on_publish: false`** (today: Pro and Team): a publish is a
   **draft**; viewers keep the old version. Check it with
-  `get_preview_url(artifact_id, version_id)` (owner-only, expires in **60
+  `get_preview_url(artifact_id, version_id)`, with the `version_id` the
+  publish returned (owner-only, expires in **60
   seconds**: open it now, never send it to anyone), then
   `release_version(artifact_id, version_id)`. Pass `release=True` on the
   publish only when the user has already approved what they're getting.
