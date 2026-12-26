@@ -1,0 +1,1 @@
+{"expect":"auth.type is oauth","set":{"mcp.json":{"mcpServers/pl4m/extensions/com.openai/auth":{"type":"none"}}}}

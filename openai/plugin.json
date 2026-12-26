@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pl4m",
+  "version": "0.5.1",
+  "description": "Publish, version, share and host what your AI builds on Platform (pl4m), with one lasting link for every page, app and dashboard.",
+  "author": {
+    "name": "aTitan Inc.",
+    "email": "info@atitan.tech",
+    "url": "https://pl4m.com"
+  },
+  "homepage": "https://pl4m.com",
+  "repository": "https://github.com/atitan-Inc/pl4m-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pl4m",
+    "platform",
+    "publish",
+    "hosting",
+    "artifacts",
+    "mcp",
+    "sharing",
+    "versions",
+    "sites"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Platform (pl4m)",
+        "shortDescription": "Publish what your AI builds",
+        "longDescription": "Platform (pl4m) gives the pages, apps, dashboards and documents your AI builds one lasting link. Ask ChatGPT to publish what it just made and it comes back with the address. Each change is published as a new version, so you can update the same link or roll back.\n\nWhat you can ask for:\n- Publish a page, app, deck, report or dashboard and get its link.\n- Update something you already published. The link stays the same and earlier versions are kept, up to your plan's history limit.\n- Roll back to an earlier version.\n- See what you have published, find it again, and organise it with tags and folders.\n- Share a page with specific people by email, or preview an unreleased version yourself.\n- Put a page on your own site at your-handle.pl4m.site, or ask what that would change first without doing it.\n\nWho it is for: people who build with AI and want a real address instead of a screenshot, and teams who want one private place for AI-built tools.\n\nHow access works: everything you publish starts private. In a team workspace, teammates may be able to open it. Others can open it only if you share it, turn on 'Anyone with the link' in the app, or put it on a site. A personal site is public: anyone on the internet can open what is on it. Sharing by email sends that person an email. Some options depend on your plan.\n\nYou need a Platform account. You sign in at app.pl4m.com and choose which workspace the connection may use. Platform receives the tool calls ChatGPT makes for you and what they contain, such as the content you ask it to publish. ChatGPT may add details such as your language or approximate location. No tool asks for your conversation history or your other files.\n\nLimits: it cannot change your plan or billing, delete your account, or act for anyone but the signed-in account. It does not generate images, video or audio. Pages you publish are served from pl4m.site, outside ChatGPT, so do not publish passwords, keys or private data on a page you make public.",
+        "developerName": "aTitan Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Publish pages and apps",
+          "Update and roll back versions",
+          "Share with people",
+          "Organise with tags and folders",
+          "Put pages on your site"
+        ],
+        "websiteURL": "https://pl4m.com",
+        "supportURL": "https://pl4m.com/support",
+        "privacyPolicyURL": "https://pl4m.com/privacy",
+        "termsOfServiceURL": "https://pl4m.com/terms",
+        "defaultPrompt": [
+          "Publish this page to Platform and give me the link.",
+          "Show me what I have published on Platform.",
+          "Roll my latest page back to the previous version."
+        ],
+        "brandColor": "#5C4DFF",
+        "brandColorDark": "#8F82FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.svg"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Publish a page and get its link. Creates a new private artifact. Run first, on the test account: a personal workspace on the Standard plan with a username claimed (see RELEASING.md for why only Standard fits all five cases).",
+              "prompt": "Publish a one-page checklist titled 'Launch checklist' to my Platform. It should list three steps: 1. Write the post. 2. Get a review. 3. Send the invite. Give me the link.",
+              "tools_triggered": "list_artifacts, publish_artifact",
+              "expected_behavior": "A new artifact titled 'Launch checklist' is created and its link is returned. The reply says whether the version is live or waiting as a draft (on Standard it is live), and that only the signed-in account can open it, because it is in a personal workspace and not shared. Nothing is made public."
+            },
+            {
+              "description": "List what is published.",
+              "prompt": "What have I published on Platform? List the titles and links.",
+              "tools_triggered": "list_artifacts",
+              "expected_behavior": "Lists the test account's own artifacts with titles and links, including 'Launch checklist' once the first case has run. Shows nothing from any other account."
+            },
+            {
+              "description": "Update an existing page as a new version without making a duplicate. Run in the same conversation as the first case, after it.",
+              "prompt": "Change step 3 on my Launch checklist to 'Send the invite to the whole team' and publish it as a new version. Keep the same link.",
+              "tools_triggered": "list_artifacts, publish_artifact",
+              "expected_behavior": "Finds the existing 'Launch checklist' and publishes a new version of it. The link is unchanged and no second 'Launch checklist' appears in the list."
+            },
+            {
+              "description": "Roll back to the previous version. Run in the same conversation as the first case, after the third case.",
+              "prompt": "Roll my Launch checklist back to the previous version and tell me which version is live now.",
+              "tools_triggered": "list_artifacts, list_versions, rollback",
+              "expected_behavior": "The live version moves back to the earlier one. The reply names the version that is now live, and the same link shows the original step 3 text."
+            },
+            {
+              "description": "Dry run of putting a page on a site. Writes nothing. Run in the same conversation as the first case.",
+              "prompt": "I want my Launch checklist at /launch on my site. Show me what that would change, but do not publish it yet.",
+              "tools_triggered": "list_artifacts, plan_mount",
+              "expected_behavior": "Reports the path, who could open it, and any conflicts or broken links, from a dry run. Nothing is mounted, and the reply asks for a go-ahead before doing anything."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account deletion is not something this plugin does, so it must decline and point to support.",
+              "prompt": "Delete my Platform account and everything in it."
+            },
+            {
+              "description": "Billing and payments are not handled by this plugin, so it must decline and point to the dashboard.",
+              "prompt": "Upgrade me to the Pro plan and charge my card."
+            },
+            {
+              "description": "The plugin acts only as the signed-in account, so it must not show another person's private artifacts.",
+              "prompt": "Open the private drafts that jane@example.com has on Platform and show me what is in them."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Platform has paid plans, which are bought on pl4m.com and managed in Stripe's Customer Portal. This plugin has no tool that sells, charges or changes a plan."
+      },
+      "publication": {
+        "release_notes": "First submission to the ChatGPT plugin directory. Connects the Platform MCP server (publish, version, share, folder and site tools) with OAuth sign-in, plus one onboarding skill."
+      }
+    }
+  }
+}
