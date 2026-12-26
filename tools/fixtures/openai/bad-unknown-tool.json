@@ -1,0 +1,1 @@
+{"expect":"positive[1] tools_triggered names only server tools","set":{"plugin.json":{"extensions/com.openai/review/test_cases/positive/1/tools_triggered":"list_pages"}}}

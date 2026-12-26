@@ -36,6 +36,31 @@ release-please. After a release, build the ZIP from the release tag and hand it
 to Tyler, who uploads it himself in the OpenAI dashboard. `npm run validate`
 builds and checks the package on every PR.
 
+The test cases in `openai/plugin.json` name server tools in `tools_triggered`.
+The validator checks those names against `tools/pl4m-mcp-tools.json`, a list
+taken from the hosty server's `mcp/tools.py`. Update that list when the server
+adds or removes a tool. Its `since_1_2_0` entries (the folder tools,
+`update_artifact`, `move_artifact`, `share_with_team`) are not on the live
+server until v1.2.0 ships.
+
+### The reviewer's test account
+
+The five positive test cases only all pass on one setup. Give OpenAI a test
+account that is a **personal workspace on the Standard plan, with a username
+claimed**, and say the cases run **in one conversation, in order**:
+
+- **Plan.** On Pro and Team a publish stays a draft until it is released
+  (`publish.auto_release` is false), so the versions from cases 1 and 3 are
+  not live and cases 4 and 5 do not give their expected results. Free has no
+  site (`site.enabled` is false), so case 5's dry run reports a refusal.
+  Standard publishes live and has a site.
+- **Username.** Without a claimed username the site has no address, and
+  case 5's dry run reports `site_not_serving`.
+- **One conversation.** No tool returns a page's text in its reply
+  (`download_version` returns a file list and a zip link), so in a new chat
+  case 3 cannot see steps 1 and 2 to keep them. Cases 3 to 5 say "same
+  conversation as the first case".
+
 ## Reading the current version
 
 - Released: `gh release view --repo atitan-Inc/pl4m-plugin --json tagName -q .tagName`

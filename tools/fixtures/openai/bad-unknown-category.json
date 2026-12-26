@@ -1,0 +1,1 @@
+{"expect":"category is one of OpenAI's categories","set":{"plugin.json":{"extensions/com.openai/interface/category":"Publishing"}}}

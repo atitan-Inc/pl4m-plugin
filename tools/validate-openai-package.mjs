@@ -1,5 +1,9 @@
 // Validator for the OpenAI plugin directory package (a folder or the built ZIP).
-// Limits come from https://developers.openai.com/plugins/deploy/submission (read 2026-12-25).
+// Limits come from https://developers.openai.com/plugins/deploy/submission (read 2026-12-25) and
+// https://developers.openai.com/plugins/deploy/submission-errors (read 2026-12-25). Where they differ, the
+// stricter one is used: root `description` is 1024 (submission-errors: "`description` must be 1,024
+// characters or fewer"); `interface.longDescription` is 4000 on both pages.
+// Tool names in test cases are checked against tools/pl4m-mcp-tools.json (taken from the hosty server).
 // Schemas in tools/schemas/ are vendored from https://agent-plugins.org/schemas/1.0.0/{plugin,mcp}.schema.json (fetched 2026-12-25).
 // It cannot run OpenAI's own checks (skill scan, domain verification, MCP scan, tool scan).
 // Usage:
@@ -48,7 +52,7 @@ export function validatePackage(root) {
   // ---- identity
   check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(plugin.name) && plugin.name.length <= 64, "name: lowercase, hyphens, <=64", plugin.name);
   check(/^\d+\.\d+\.\d+$/.test(plugin.version ?? ""), "version is semver", plugin.version);
-  check((plugin.description ?? "").length <= 4000, "description <=4000");
+  check([...(plugin.description ?? "")].length <= 1024, "description <=1024 (submission-errors)", String([...(plugin.description ?? "")].length));
   check((plugin.author?.name ?? "").length <= 120 && (plugin.author?.email ?? "").length <= 320 && /^https:\/\//.test(plugin.author?.url ?? ""), "author fields within limits, https url");
   check(!plugin.homepage || /^https:\/\//.test(plugin.homepage) && plugin.homepage.length <= 2048, "homepage https");
   check((plugin.keywords ?? []).length <= 25, "keywords <=25", String((plugin.keywords ?? []).length));
@@ -59,7 +63,9 @@ export function validatePackage(root) {
   check(len(ui.shortDescription) > 0 && len(ui.shortDescription) <= 30, "shortDescription 1..30", `${len(ui.shortDescription)}`);
   check(len(ui.longDescription) > 0 && len(ui.longDescription) <= 4000, "longDescription 1..4000", `${len(ui.longDescription)}`);
   check(len(ui.developerName) > 0 && len(ui.developerName) <= 80, "developerName 1..80", ui.developerName);
-  check(!!ui.category, "category set", ui.category);
+  // submission-errors, plugin_category_unknown: the only values accepted.
+  const CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics", "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel", "Entertainment", "Other"];
+  check(CATEGORIES.includes(ui.category), "category is one of OpenAI's categories", ui.category);
   check((ui.capabilities ?? []).length <= 20 && (ui.capabilities ?? []).every((c) => len(c) <= 120), "capabilities <=20 x <=120");
   for (const k of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
     const v = ui[k] ?? "";
@@ -68,6 +74,8 @@ export function validatePackage(root) {
   const dp = Array.isArray(ui.defaultPrompt) ? ui.defaultPrompt : [ui.defaultPrompt].filter(Boolean);
   check(dp.length <= 3 && dp.every((p) => len(p) <= 128) && new Set(dp).size === dp.length, "defaultPrompt <=3, each <=128, unique", dp.map(len).join(","));
   check(dp.every((p) => !/@\w/.test(p)), "defaultPrompt has no @mentions");
+  // submission-errors, starter prompts: "Each prompt must be non-empty, unique ..., one line".
+  check(dp.every((p) => typeof p === "string" && p.trim().length > 0 && !/[\r\n]/.test(p)), "defaultPrompt entries non-empty, one line");
 
   // ---- colours: WCAG contrast
   const lum = (hex) => {
@@ -123,8 +131,13 @@ export function validatePackage(root) {
     check(!s.headers || Object.keys(s.headers).length === 0, `${n}: no headers (public submissions reject non-empty headers)`);
     const a = s.extensions?.["com.openai"]?.auth;
     check(!!a && ["none", "oauth", "mixed"].includes(a.type), `${n}: auth.type set`, a?.type);
+    // Every Platform tool needs a signed-in account, so the server is protected: submission says
+    // "Don't set auth.type to \"none\" for a protected server", and "mixed" means some tools work signed out.
+    check(a?.type === "oauth", `${n}: auth.type is oauth (protected server)`, a?.type);
     if (a && a.type !== "none") {
       check(/^https:\/\//.test(a.authorizationUrl ?? "") && /^https:\/\//.test(a.tokenUrl ?? ""), `${n}: authorizationUrl and tokenUrl are https`);
+      // submission: "All OAuth endpoints must use HTTPS". The resource is the server's own URL, also https.
+      check(/^https:\/\/[^/@\s]+(\/|$)/.test(a.resource ?? ""), `${n}: auth.resource is https`, a.resource);
       check(["provided", "dcr", "cimd"].includes(a.client?.mode), `${n}: client.mode`, a.client?.mode);
       if (a.client?.mode === "dcr") check(/^https:\/\//.test(a.registrationUrl ?? "") && Object.keys(a.client).length === 1, `${n}: dcr has registrationUrl and only mode in client`);
     }
@@ -135,6 +148,12 @@ export function validatePackage(root) {
   check((tc?.positive ?? []).length === 5, "exactly 5 positive test cases", String(tc?.positive?.length));
   check((tc?.negative ?? []).length === 3, "exactly 3 negative test cases", String(tc?.negative?.length));
   for (const [i, c] of (tc?.positive ?? []).entries()) check(c.description && c.prompt && c.tools_triggered && c.expected_behavior && c.description.length <= 4000, `positive[${i}] has description, prompt, tools_triggered, expected_behavior`);
+  const known = JSON.parse(readFileSync(join(here, "pl4m-mcp-tools.json"), "utf8")).tools;
+  for (const [i, c] of (tc?.positive ?? []).entries()) {
+    const names = String(c.tools_triggered ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    const unknown = names.filter((x) => !known.includes(x));
+    check(names.length > 0 && unknown.length === 0, `positive[${i}] tools_triggered names only server tools`, unknown.join(","));
+  }
   for (const [i, c] of (tc?.negative ?? []).entries()) check(c.description && c.prompt, `negative[${i}] has description and prompt`);
   check(typeof oa.review?.commerce === "boolean", "review.commerce declared");
   ok("NOTE review.demo_recording_url", oa.review?.demo_recording_url ? "set" : "not set in the ZIP: required before submit, enter it in the dashboard (Review details) once the video is hosted");

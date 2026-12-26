@@ -1,0 +1,1 @@
+{"expect":"defaultPrompt entries non-empty","set":{"plugin.json":{"extensions/com.openai/interface/defaultPrompt/2":"  "}}}
