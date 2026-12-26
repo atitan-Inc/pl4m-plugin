@@ -28,6 +28,17 @@
    is only updated by hand (see "Publishing to the MCP Registry" below). Users
    get the new version from the marketplace on `/plugin marketplace update`.
 
+## OpenAI plugin directory
+
+`openai/` is the source for the ChatGPT plugin-directory ZIP. It is separate
+from the Claude/Cursor manifests so Claude Code installs are untouched.
+`npm run build-openai-zip` writes `dist/pl4m-openai-plugin-<version>.zip`
+(deterministic: same inputs give the same sha256); the `version` inside it is
+taken from `.claude-plugin/plugin.json`. `openai/plugin.json` is also bumped by
+release-please. After a release, build the ZIP from the release tag and hand it
+to Tyler, who uploads it himself in the OpenAI dashboard. `npm run validate`
+builds and checks the package on every PR.
+
 ## Reading the current version
 
 - Released: `gh release view --repo atitan-Inc/pl4m-plugin --json tagName -q .tagName`

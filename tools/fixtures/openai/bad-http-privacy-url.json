@@ -1,0 +1,1 @@
+{"expect":"privacyPolicyURL https","set":{"plugin.json":{"extensions/com.openai/interface/privacyPolicyURL":"http://pl4m.com/privacy"}}}
