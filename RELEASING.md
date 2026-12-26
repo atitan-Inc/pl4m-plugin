@@ -36,6 +36,8 @@ release-please. After a release, build the ZIP from the release tag and hand it
 to Tyler, who uploads it himself in the OpenAI dashboard. `npm run validate`
 builds and checks the package on every PR.
 
+Do not upload until https://app.pl4m.com/api/v1/meta shows 1.2.0 and https://pl4m.com/support returns 200.
+
 The test cases in `openai/plugin.json` name server tools in `tools_triggered`.
 The validator checks those names against `tools/pl4m-mcp-tools.json`, a list
 taken from the hosty server's `mcp/tools.py`. Update that list when the server
