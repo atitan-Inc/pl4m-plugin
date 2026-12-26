@@ -158,7 +158,19 @@ Sites, the index, custom domains and relative links:
 
 Every result has `ok`; on failure `errors[]` has a `code`, location and
 `hint`: fix the input and call again rather than asking the user. Don't loop
-on `RATE_LIMITED` or retry `QUOTA_EXCEEDED`. Full table:
+on `RATE_LIMITED` or retry `QUOTA_EXCEEDED`.
+
+**When a call needs a permission the connection doesn't have**, the
+connector asks for it. Your client may open a sign-in to approve it by
+itself; if not, the result has `ok: false`, a sentence saying what is
+missing, and an `allow_url`. Show the user that link and say what it is
+for in one line; once they say they allowed it, repeat the same call once.
+Don't reconnect the server for this, and don't ask for more than the call
+needed. If the result says the user said no, carry on without it and don't
+ask again. A result saying their role can't do it means a workspace admin
+has to, not a new permission.
+
+Full table:
 [reference/errors.md](reference/errors.md). Pages that save data
 (`window.storage`, `claude.use("db")`):
 [reference/storage.md](reference/storage.md).
