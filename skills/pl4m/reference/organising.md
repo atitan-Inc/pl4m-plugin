@@ -50,8 +50,8 @@ URL. `get_artifact` only reads: it refuses `title` and `slug`.
    `publish_artifact(tags=[…])` (unknown names are created) or
    `tag_artifact(add=[…])`. Lowercase, short, singular, no dates.
 4. A new version only **adds** tags; `tag_artifact(artifact_id, remove=[…])`
-   or `replace=[…]` takes them off. `manage_tag(action="update", tag=…,
-   new_name=…)` renames a tag everywhere; `action="delete"` removes it from
+   or `replace=[…]` takes them off. `update_tag(tag=…,
+   new_name=…)` renames a tag everywhere; `delete_tag(tag=…)` removes it from
    every artifact (ask first).
 
 Tags organise; they never change who can read anything.
@@ -152,7 +152,7 @@ machine-readable list is `tools/mcp-tools.json` in the plugin repo.
 | find existing | `list_artifacts(tag=…, folder_id=…)`, `list_tags`, `list_folders` |
 | rename | `update_artifact(artifact_id, title=…, slug=…)` |
 | description | `publish_artifact(description=…)` on the first publish, `update_artifact(artifact_id, description=…)` after |
-| tag | `publish_artifact(tags=…)`, `tag_artifact`, `manage_tag` |
+| tag | `publish_artifact(tags=…)`, `tag_artifact`, `create_tag`, `update_tag`, `delete_tag` |
 | folders | `create_folder`, `update_folder`, `delete_folder` |
 | move into a folder | `move_artifact(artifact_id, folder_id=…)`, or `publish_artifact(folder_id=…)` |
 | share a folder | `share_folder`, `revoke_folder_share` |

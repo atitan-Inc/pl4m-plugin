@@ -1,10 +1,10 @@
 {
-  "_comment": "The pl4m MCP tools the skills may cite. `current` is read from the source named in `source` (tool name -> argument names in the published schema, ctx excluded; get_artifact's `title` and `slug` are accepted only to be refused and are left out of its schema, so they are left out here). `planned` tools and `planned_args` may be cited only on a line that also says \"when available\". `not_tools` are JavaScript APIs written like calls in the docs (window.storage / claude.use(\"db\")), not MCP tools. Checked by tools/check-skills.mjs.",
+  "_comment": "The pl4m MCP tools the skills may cite. `current` is the hosted server's tools/list (https://app.pl4m.com/mcp), as named in `source`: tool name -> argument names in schema order. get_artifact's `title` and `slug` are accepted only to be refused and are left out of its schema, so they are left out here. `stdio_only` are arguments only the local stdio server's schema has; they may be cited only on a line that also says \"stdio\". `planned` tools and `planned_args` may be cited only on a line that also says \"when available\". `not_tools` are JavaScript APIs written like calls in the docs (window.storage / claude.use(\"db\")), not MCP tools. Checked by tools/check-skills.mjs.",
   "source": {
     "repo": "atitan-Inc/pl4m-app",
-    "commit": "e47eb631",
-    "file": "services/api/src/pl4m_api/mcp/tools.py",
-    "read_on": "2026-12-25"
+    "commit": "8c35b008",
+    "file": "services/api/src/pl4m_api/mcp/server.py (build_server) + its tools/list",
+    "read_on": "2026-12-26"
   },
   "current": {
     "publish_artifact": [
@@ -15,7 +15,6 @@
       "release",
       "slug",
       "owner_id",
-      "file_path",
       "tags",
       "description",
       "folder_id",
@@ -60,8 +59,7 @@
     ],
     "revoke_share": [
       "artifact_id",
-      "share_id",
-      "link_token_id"
+      "share_id"
     ],
     "list_orgs": [],
     "get_preview_url": [
@@ -72,11 +70,19 @@
     "list_tags": [
       "owner_id"
     ],
-    "manage_tag": [
-      "action",
+    "create_tag": [
+      "name",
+      "color",
+      "owner_id"
+    ],
+    "update_tag": [
       "tag",
       "new_name",
       "color",
+      "owner_id"
+    ],
+    "delete_tag": [
+      "tag",
       "owner_id"
     ],
     "tag_artifact": [
@@ -148,12 +154,17 @@
       "path",
       "owner_id"
     ],
+    "plan_move_route": [
+      "from_path",
+      "to_path",
+      "leave_redirect",
+      "owner_id"
+    ],
     "move_route": [
       "from_path",
       "to_path",
       "leave_redirect",
-      "owner_id",
-      "dry_run"
+      "owner_id"
     ],
     "list_site": [
       "owner_id"
@@ -162,9 +173,7 @@
       "owner_id"
     ],
     "check_site_links": [
-      "owner_id",
-      "local_dir",
-      "path"
+      "owner_id"
     ],
     "configure_index": [
       "enabled",
@@ -172,7 +181,7 @@
       "artifact_ids",
       "owner_id"
     ],
-    "get_site_url": [
+    "create_site_sign_in_url": [
       "handle"
     ],
     "list_comments": [
@@ -199,6 +208,15 @@
     ],
     "reopen_comment": [
       "comment_id"
+    ]
+  },
+  "stdio_only": {
+    "publish_artifact": [
+      "file_path"
+    ],
+    "check_site_links": [
+      "local_dir",
+      "path"
     ]
   },
   "planned": [],

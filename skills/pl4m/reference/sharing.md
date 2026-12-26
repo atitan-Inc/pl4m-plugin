@@ -3,8 +3,8 @@
 ## The one link
 
 Every artifact has one link, `https://app.pl4m.com/a/<code>`. It's `url` in
-`publish_artifact`, `get_artifact` and `get_preview_url` (with no
-`version_id`). It carries no credential and doesn't expire: whoever opens it
+`publish_artifact`, `get_artifact`, `list_artifacts`, `release_version` and
+`rollback`; `?path=/about` on it opens a page inside. It carries no credential and doesn't expire: whoever opens it
 is checked at that moment. That's the URL to give the user.
 
 **Private is the default.** A fresh artifact is readable only by its owner

@@ -92,9 +92,9 @@ pl4m check [--owner ID]                  # the site as it is now
 pl4m check <dir> --path /docs/           # as if <dir> were mounted at /docs/
 ```
 
-MCP: `check_site_links(owner_id?, local_dir?, path?)`. `local_dir` and
-`path` go together, and `local_dir` works **over stdio only**. Over
-`app.pl4m.com/mcp`, check local files with the CLI.
+MCP: `check_site_links(owner_id?)` checks the live site. A local stdio
+server also takes `local_dir` and `path`, together, for local files; over
+`app.pl4m.com/mcp` they are refused, so check local files with the CLI.
 
 The check runs on the server and reads the site's pages from storage.
 Nothing is fetched from the internet, and nothing is published or mounted by
@@ -118,11 +118,12 @@ checking. Each finding has `page`, `file`, `line`, `column`, `href`,
   `limit`) shows what's left. Over the limit is `RATE_LIMITED` with a retry
   time. Don't loop on it: tell the user when checks are available again.
 
-## 4. Dry runs: `plan_mount` and `move_route(dry_run=true)`
+## 4. Dry runs: `plan_mount` and `plan_move_route`
 
 `plan_mount(artifact_id, path, owner_id?)` takes the same arguments as
-`mount_artifact`. `move_route(from_path, to_path, leave_redirect?,
-owner_id?, dry_run=true)` plans a move. Neither writes anything. Both return:
+`mount_artifact`. `plan_move_route(from_path, to_path, leave_redirect?,
+owner_id?)` takes the same arguments as `move_route` and plans a move.
+Neither writes anything. Both return:
 
 | field | read it as |
 |---|---|

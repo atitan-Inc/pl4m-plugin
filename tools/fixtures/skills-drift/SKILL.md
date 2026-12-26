@@ -8,7 +8,9 @@ Every line below is wrong on purpose, except where it says "correct".
 - Archive it with `example_planned_tool(artifact_id)`, a planned tool with no marker.
 - Check `example_listed_tool` first, also planned and unmarked.
 - Publish with `publish_artifact(content=…, example_arg=…)`, a planned argument with no marker.
+- Publish a file with `publish_artifact(file_path=…)`, an argument only the local server takes, on an unmarked line.
 - Correct: `example_planned_tool(artifact_id)` (when available).
+- Correct: on a local stdio server, `publish_artifact(file_path=…)`.
 - Correct: rename with `update_artifact(artifact_id, title=…)`.
 - Correct: `list_artifacts(tag=["client"])`, `list_artifacts(folder_id="root")` and `move_artifact(artifact_id, folder_id=…)`.
 - A link to [a missing file](missing.md) and to [a missing heading](SKILL.md#no-such-heading).

@@ -5,7 +5,9 @@
 //      tools/mcp-tools.json (current or planned), and every `name=` argument
 //      written inside such a call is one that tool takes.
 //   3. A planned tool, or a planned argument of a current tool, appears only
-//      on a line that also says "when available".
+//      on a line that also says "when available". An argument only the local
+//      stdio server takes (`stdio_only`) appears only on a line that says
+//      "stdio": `current` is the hosted schema.
 //   4. Every relative link inside skills/pl4m resolves, and so does its
 //      #anchor when it names a heading in a Markdown file.
 //   5. Every `pl4m <command> --flag` cited is in `pl4m --help`
@@ -25,6 +27,7 @@ const root = new URL("..", import.meta.url).pathname;
 const tools = JSON.parse(readFileSync(join(root, "tools/mcp-tools.json"), "utf8"));
 const MAX_WORDS = 1500;
 const MARKER = /when available/i;
+const STDIO = /stdio/i;
 
 function mdFiles(dir) {
   const out = [];
@@ -64,6 +67,7 @@ export function checkTools(files, base, { strict = true, list = tools } = {}) {
   const planned = new Set(list.planned);
   const notTools = new Set(list.not_tools);
   const plannedArgs = list.planned_args ?? {};
+  const stdioOnly = list.stdio_only ?? {};
   const problems = [];
   for (const file of files) {
     const text = readFileSync(file, "utf8");
@@ -92,6 +96,10 @@ export function checkTools(files, base, { strict = true, list = tools } = {}) {
       for (const a of bare.matchAll(/([a-z_][a-z0-9_]*)\s*=/g)) {
         const arg = a[1];
         if (current[name].includes(arg)) continue;
+        if ((stdioOnly[name] ?? []).includes(arg)) {
+          if (!STDIO.test(lineText(lineOf(m.index)))) problems.push(`${where(m.index)}: stdio-only argument \`${name}(${arg}=)\` on a line without "stdio"`);
+          continue;
+        }
         if ((plannedArgs[name] ?? []).includes(arg)) {
           if (!marked) problems.push(`${where(m.index)}: planned argument \`${name}(${arg}=)\` on a line without "when available"`);
         } else {
@@ -217,6 +225,7 @@ const expected = [
   /planned tool `example_planned_tool` on a line without/,
   /planned tool `example_listed_tool` on a line without/,
   /planned argument `publish_artifact\(example_arg=\)` on a line without/,
+  /stdio-only argument `publish_artifact\(file_path=\)` on a line without "stdio"/,
   /missing\.md does not exist/,
   /no heading #no-such-heading/,
   /flag `--description`/,
@@ -231,6 +240,10 @@ for (const re of expected) {
   }
 }
 const allowed = ["update_artifact", "list_artifacts", "move_artifact"]; // used correctly in the fixture
+if (all.filter((p) => p.includes("stdio-only argument")).length !== 1) {
+  console.log("FAIL  fixture: expected exactly one stdio-only problem (the stdio-marked line is correct)");
+  failed = true;
+}
 for (const name of allowed) {
   if (all.some((p) => p.includes(`\`${name}`))) {
     console.log(`FAIL  fixture: a correct use of \`${name}\` was flagged`);

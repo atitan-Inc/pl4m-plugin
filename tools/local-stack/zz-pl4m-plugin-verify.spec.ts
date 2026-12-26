@@ -74,11 +74,14 @@ async function ownerWithMcp(label: string, tier: string | null): Promise<{ accou
 
 async function publishAndOpenUp(request: APIRequestContext, mcp: HttpMcp, token: string, html: string) {
   const p = (await mcp.call("publish_artifact", { content: html, title: "Juno Park — music, videos, merch" })) as Record<string, any>;
-  log(`publish_artifact -> ok=${p.ok} code=${p.code} released=${p.released} taken_down=${p.taken_down} url=${p.url} warnings=${short((p.warnings ?? []).map((w: any) => w.code))}`);
+  // v1.2.0: no `code` in the result; `url` is `<app>/a/<code>`.
+  p.code = new URL(p.url).pathname.split("/").pop();
+  log(`publish_artifact -> ok=${p.ok} version_id=${p.version_id} code=${p.code} released=${p.released} taken_down=${p.taken_down} url=${p.url} warnings=${short((p.warnings ?? []).map((w: any) => w.code))}`);
   expect(p.ok, short(p)).toBe(true);
   await syncNewVersions();
-  const link = (await mcp.call("get_preview_url", { artifact_id: p.artifact_id })) as any;
-  log(`get_preview_url -> ${link.url}`);
+  const link = (await mcp.call("get_preview_url", { artifact_id: p.artifact_id, version_id: p.version_id })) as any;
+  log(`get_preview_url(version_id) -> ok=${link.ok} expires_at=${link.expires_at}; get_artifact url -> ${((await mcp.call("get_artifact", { artifact_id: p.artifact_id })) as any).url}`);
+  expect(link.ok, short(link)).toBe(true);
   const ga = await put(request, `/v1/artifacts/${p.artifact_id}/general-access`, token, { access: "anyone_with_link" });
   log(`PUT .../general-access {access: anyone_with_link} -> ${ga.status()} ${await ga.text()}`);
   return p;
@@ -112,8 +115,7 @@ test("FREE owner: publish, one link, click counts; the skill stops at the one li
   log(`tools/list (${tools.length}): ${tools.join(", ")}`);
   const orgs = (await mcp.call("list_orgs", {})) as any;
   const me = orgs.owners[0];
-  log(`list_orgs -> tier=${me.tier} releases_on_publish=${me.releases_on_publish} may_claim_handle=${me.may_claim_handle} may_enable_site=${me.may_enable_site}`);
-  expect(me.tier).toBe("free");
+  log(`list_orgs -> releases_on_publish=${me.releases_on_publish} may_claim_handle=${me.may_claim_handle} may_enable_site=${me.may_enable_site}`);
   expect(me.may_enable_site).toBe(false);
   log("skill (pl4m §4, pl4m-links step 6): may_enable_site=false -> stop at the one link; a public site address needs Standard or higher");
 
@@ -161,8 +163,7 @@ test("STANDARD owner (PAID PATH, tier via pl4m_set_owner_tier): mount, the site 
   const html = buildCreator();
   const { account, token, mcp } = await ownerWithMcp("pl4mstd", "standard");
   const me = ((await mcp.call("list_orgs", {})) as any).owners[0];
-  log(`list_orgs -> tier=${me.tier} releases_on_publish=${me.releases_on_publish} may_claim_handle=${me.may_claim_handle} may_enable_site=${me.may_enable_site}`);
-  expect(me.tier).toBe("standard");
+  log(`list_orgs -> releases_on_publish=${me.releases_on_publish} may_claim_handle=${me.may_claim_handle} may_enable_site=${me.may_enable_site}`);
   expect(me.may_enable_site).toBe(true);
   const p = await publishAndOpenUp(request, mcp, token, html);
   const widen = await put(request, `/v1/artifacts/${p.artifact_id}/db-settings`, token, { write_level: "link" });
@@ -174,7 +175,7 @@ test("STANDARD owner (PAID PATH, tier via pl4m_set_owner_tier): mount, the site 
   const site1 = (await mcp.call("list_site", {})) as any;
   log(`claimed handle; list_site -> site.url=${site1.site?.url} audience=${site1.site?.audience} index=${short(site1.site?.index ?? null)}`);
   const mount = (await mcp.call("mount_artifact", { artifact_id: p.artifact_id, path: "/" })) as any;
-  log(`mount_artifact(path="/") on Standard -> ok=${mount.ok} path=${mount.path} artifact_code=${mount.artifact_code}`);
+  log(`mount_artifact(path="/") on Standard -> ok=${mount.ok} path=${mount.path} artifact_id=${mount.artifact_id}`);
   expect(mount.ok, short(mount)).toBe(true);
 
   const served = await fetchSite(request, siteHost(handle), "/");
