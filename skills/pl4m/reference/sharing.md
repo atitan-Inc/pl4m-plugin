@@ -3,15 +3,24 @@
 ## The one link
 
 Every artifact has one link, `https://app.pl4m.com/a/<code>`. It's `url` in
-`publish_artifact`, `get_artifact` and `get_preview_url` (with no
-`version_id`). It carries no credential and doesn't expire: whoever opens it
+`publish_artifact`, `get_artifact`, `list_artifacts`, `release_version` and
+`rollback`; `?path=/about` on it opens a page inside. It carries no credential and doesn't expire: whoever opens it
 is checked at that moment. That's the URL to give the user.
 
 **Private is the default.** A fresh artifact is readable only by its owner
-(and, on an org owner, as that owner's rules allow; in a team workspace, by
-the members, see [organising.md](organising.md#team-workspaces)).
+(and, on an org owner, as that owner's rules allow; for who sees a new
+artifact in a team workspace, see
+[organising.md](organising.md#team-workspaces)).
 
 ## Who to share with, and how
+
+**On Free, `share` and `share_folder` are refused** (`QUOTA_EXCEEDED`:
+"Sharing with specific people needs a paid plan. On this plan you can share
+with anyone who has the link instead."). On Free, sharing means "Anyone with
+the link", which the user turns on in the app's Share dialog: tell them
+where, and never claim you did it. Shares that already exist keep working and
+can still be revoked. The rows below for people, a team workspace and a
+folder need a paid plan.
 
 | The user means | Do |
 |---|---|
@@ -20,7 +29,7 @@ the members, see [organising.md](organising.md#team-workspaces)).
 | "my team" and it's unclear which | ask: named people, or the whole workspace? |
 | "anyone with the link" | **no tool, on purpose.** The owner turns on general access (view or comment) in the app's Share dialog. Tell them where; never claim you did it |
 | "the public", "put it online", "on my site" | that's a **site mount**: [sites.md](sites.md). Ask first, dry-run first |
-| a whole folder (when available) | `share_folder` / `revoke_folder_share` (when available); until then, share each artifact |
+| a whole folder | `share_folder(folder_id, email=…)` (or `user_id`, `org_id`): view only. It reaches what in the folder inherits its sharing, including what is moved in later with `folder_sharing="inherit"`. It never reaches a `keep_private` artifact, and a new page published with `publish_artifact(folder_id=…)` is `keep_private`, whether the folder was shared before or after; pass `folder_sharing="inherit"` (on the publish or with `move_artifact`) once the user agrees that the folder's people may read it, and that it goes public if the folder is published to a site ([organising.md](organising.md#folders)). `revoke_folder_share(folder_id, share_id)` takes it back. No email is sent for a folder share |
 
 - `share(email=…)` to someone with no account becomes a pending invite
   (`pending: true`; the response looks the same either way, on purpose).

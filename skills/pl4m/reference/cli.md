@@ -22,22 +22,24 @@ history, `ps`). Ask the user to paste it themselves. `pl4m logout` forgets it.
 | `pl4m preview [--dir DIR] [--port 4321] [--runtime-origin URL]` | local preview with the site's routing and headers | none |
 | `pl4m tag <id> [--add a,b] [--remove c]` | tag or untag by name | `tag_artifact` |
 | `pl4m tags [--owner ID]` | the workspace's tags and counts | `list_tags` |
-| `pl4m tags create\|rename\|color\|delete <name> [...]` | manage tags (`--color gray\|red\|…\|pink`) | `manage_tag` |
+| `pl4m tags create\|rename\|color\|delete <name> [...]` | manage tags (`--color gray\|red\|…\|pink`) | `create_tag` / `update_tag` / `delete_tag` |
 | `pl4m share <id> --to <email\|user-id> [--message TEXT]` | share with a person (`--org` for an org id) | `share` |
 | `pl4m release <id> [version-id]` | make a version live | `release_version` |
 | `pl4m rollback <id> [--to version-id]` | move the live pointer back | `rollback` |
 | `pl4m site ls [--owner ID]` | what is on the site, and where | `list_site` |
 | `pl4m site mount <id> <path>` | **mount at a public URL** (has no dry run: call `plan_mount` first, then ask) | `mount_artifact` |
-| `pl4m site open <handle>` | print a URL that opens a site | `get_site_url` |
+| `pl4m site open <handle>` | print a URL that opens a site | `create_site_sign_in_url` |
 | `pl4m check [--owner ID]` / `pl4m check <dir> --path /docs/` | link check, live or as if `<dir>` were mounted; exit 1 on a finding **or** an incomplete check | `check_site_links` |
 
 Global flags: `--json` prints the raw response; `--api URL` overrides the
 write service origin for one call.
 
 **No CLI command** for: unmount, move a route, the index, revoking a share,
-renaming, versions listing, or the org list. Use the MCP tools (`unmount`,
-`move_route`, `configure_index`, `revoke_share`, `get_artifact`,
-`list_versions`, `list_orgs`). Folders and descriptions are in neither yet.
+renaming, setting a description, listing, creating or sharing folders,
+versions listing, or the org list. Use the MCP tools (`unmount`,
+`plan_move_route`, `move_route`, `configure_index`, `revoke_share`, `update_artifact`,
+`list_folders`, `create_folder`, `share_folder`, `list_versions`,
+`list_orgs`).
 
 Preview binds `127.0.0.1` only; if its port is taken it exits. Pick another
 `--port`; never kill what holds it. Details:

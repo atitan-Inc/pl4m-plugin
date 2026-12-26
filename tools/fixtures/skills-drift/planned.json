@@ -1,0 +1,5 @@
+{
+  "_comment": "Placeholder planned tools and arguments for this fixture only, so check-skills.mjs can prove its \"when available\" check fails when it should. They are not pl4m tools.",
+  "planned": ["example_planned_tool", "example_listed_tool"],
+  "planned_args": { "publish_artifact": ["example_arg"] }
+}

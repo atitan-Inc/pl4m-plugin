@@ -59,7 +59,8 @@ button styles, layouts and custom CSS/JS, and
    returned `artifact_id` (write it into the working folder, e.g.
    `pl4m-links/.pl4m-artifact`, so a later edit republishes to the same
    artifact). Where `list_orgs` reports `releases_on_publish: false`, it's a
-   draft: preview with `get_preview_url`, then
+   draft: preview with `get_preview_url(artifact_id, version_id)` (the
+   publish's `version_id`), then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
 6. **Mounting on the site** follows the `pl4m` skill §4: read `list_orgs`

@@ -11,20 +11,20 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 
 | Code | Usually means | Fix |
 |---|---|---|
-| `VALIDATION_ERROR` | an argument is malformed: an id that isn't a UUID, a path with `..`, both `content` and `file_path`, `file_path` over the remote server | the message names the field; pass the id exactly as a tool returned it |
+| `VALIDATION_ERROR` | an argument is malformed, or the tool doesn't take it (every tool refuses an unknown argument): an id that isn't a UUID, a path with `..`, both `content` and `file_path` on a local stdio server, `file_path` or `local_dir` over the hosted server | the message names the field; pass the id exactly as a tool returned it |
 | `UNSUPPORTED_IMPORT` | JSX imports a package outside Claude's library set | use an allowed package (listed in the error), or build a directory app instead |
 | `SYNTAX_ERROR` | JSX/HTML doesn't parse | fix it at `line`/`column` |
 | `NO_DEFAULT_EXPORT` | a JSX artifact has nothing to render | `export default function App() {…}` |
 | `NO_INDEX_HTML` | a directory/archive has no `index.html` at its root | publish the build **output** directory, not the project |
 | `TOO_LARGE` / `TOO_MANY_FILES` | over a size or file-count limit | shrink: compress images, drop source maps, split |
 | `ARCHIVE_INVALID` / `UNSAFE_ARCHIVE_ENTRY` | a corrupt archive / an entry that escapes the root (`../`, absolute) | repack the directory; the CLI packs safely |
-| `QUOTA_EXCEEDED` | a plan limit (account storage, artifact count) or a feature the plan lacks: mounting on a site or claiming a handle on Free ("may not publish to a site on the free tier"), a custom domain on Free or Standard | read the hint; the user frees space or upgrades. Not retryable. On a mount: stop at the one link |
+| `QUOTA_EXCEEDED` | a plan limit (account storage, artifact count, folder count) or a feature the plan lacks: mounting on a site or claiming a handle on Free ("may not publish to a site on the free tier"), a custom domain on Free or Standard, and on Free `share` ("Sharing with specific people needs a paid plan. On this plan you can share with anyone who has the link instead."), `share_folder` ("this account may not share folders on its plan") or `folder_sharing="inherit"` into a folder whose people could not already read the page | read the hint; the user frees space or upgrades. Not retryable. On a mount: stop at the one link. On a refused `share`: on Free, sharing means "Anyone with the link", which the user turns on in the app's Share dialog; ask them, never claim you did it |
 | `RATE_LIMITED` | the per-minute publish limit (30 per credential and per owner) or the hourly cap per owner; the message names which. From `check_site_links` / `pl4m check`: the owner's hourly link checks (`site.link_checks_per_hour`) are used up | per-minute: wait 60 s and retry once (the hint only says "wait a few seconds", and the `Retry-After` value doesn't reach MCP results). Hourly ("publishes an hour"): stop and tell the user; it resets within the hour. A link check: don't loop; `pl4m check` prints the wait, so tell the user when checks are back. A dry-run plan is never refused for it: it answers with `link_check_complete: false` instead |
 | `UNAUTHORIZED` | the connector isn't signed in, or its sign-in was revoked | ask the user to reconnect the `pl4m` server (`/mcp` in Claude Code) |
 | `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write` |
 | `NOT_FOUND` | no such thing **for this credential** (also the answer for someone else's) | check the id; for site paths, the hint lists the paths that exist |
 | `INVALID_STATE` | e.g. releasing a version that isn't `ready`, mounting with no live version, rolling back with nothing earlier | release first / publish a fix |
-| `CONFLICT` | the target is taken (a site path on mount or move) | `plan_mount` / `move_route(dry_run=true)` reports this up front as an `occupied` conflict. Pick another path, or unmount/move what is there, with the user's OK |
+| `CONFLICT` | the target is taken (a site path on mount or move) | `plan_mount` / `plan_move_route` reports this up front as an `occupied` conflict. Pick another path, or unmount/move what is there, with the user's OK |
 | `ABSOLUTE_ASSET_PATH` | a root-absolute `src` or `href` in the HTML: an asset (`/x.js`) **or a page link (`/about`)**. **An error when mounting**, a warning when publishing. Only `href="/"` and `//host/…` are exempt | make each one relative to its page (`about/`, `../about/`, `./x.js`), or build with `base: './'`. Republish, `pl4m check <dir> --path <mount>`, mount again |
 | `MOUNT_CHECK_INCOMPLETE` | the pre-mount scan couldn't finish within its bounds | a refusal, not a pass: make the artifact smaller |
 | `EMAIL_UNVERIFIED` | going live on a site, claiming a handle, or link sharing needs a confirmed email | the user confirms their address (free) |
@@ -35,7 +35,7 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 ## Link-check findings (not errors)
 
 `check_site_links` / `pl4m check` succeed with a `findings[]` list, and
-`plan_mount` / `move_route(dry_run=true)` return the same shape in
+`plan_mount` / `plan_move_route` return the same shape in
 `broken_links[]`. Each has `page`, `file`, `line`, `column`, `href`,
 `resolved`, `message` and `hint`. `complete: false` (or
 `link_check_complete: false` on a plan) means a bound was hit, which is

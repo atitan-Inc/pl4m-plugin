@@ -5,7 +5,9 @@
 //      tools/mcp-tools.json (current or planned), and every `name=` argument
 //      written inside such a call is one that tool takes.
 //   3. A planned tool, or a planned argument of a current tool, appears only
-//      on a line that also says "when available".
+//      on a line that also says "when available". An argument only the local
+//      stdio server takes (`stdio_only`) appears only on a line that says
+//      "stdio": `current` is the hosted schema.
 //   4. Every relative link inside skills/pl4m resolves, and so does its
 //      #anchor when it names a heading in a Markdown file.
 //   5. Every `pl4m <command> --flag` cited is in `pl4m --help`
@@ -25,6 +27,7 @@ const root = new URL("..", import.meta.url).pathname;
 const tools = JSON.parse(readFileSync(join(root, "tools/mcp-tools.json"), "utf8"));
 const MAX_WORDS = 1500;
 const MARKER = /when available/i;
+const STDIO = /stdio/i;
 
 function mdFiles(dir) {
   const out = [];
@@ -59,11 +62,12 @@ function anchorsOf(file) {
   return out;
 }
 
-export function checkTools(files, base, { strict = true } = {}) {
-  const current = tools.current;
-  const planned = new Set(tools.planned);
-  const notTools = new Set(tools.not_tools);
-  const plannedArgs = tools.planned_args ?? {};
+export function checkTools(files, base, { strict = true, list = tools } = {}) {
+  const current = list.current;
+  const planned = new Set(list.planned);
+  const notTools = new Set(list.not_tools);
+  const plannedArgs = list.planned_args ?? {};
+  const stdioOnly = list.stdio_only ?? {};
   const problems = [];
   for (const file of files) {
     const text = readFileSync(file, "utf8");
@@ -92,6 +96,10 @@ export function checkTools(files, base, { strict = true } = {}) {
       for (const a of bare.matchAll(/([a-z_][a-z0-9_]*)\s*=/g)) {
         const arg = a[1];
         if (current[name].includes(arg)) continue;
+        if ((stdioOnly[name] ?? []).includes(arg)) {
+          if (!STDIO.test(lineText(lineOf(m.index)))) problems.push(`${where(m.index)}: stdio-only argument \`${name}(${arg}=)\` on a line without "stdio"`);
+          continue;
+        }
         if ((plannedArgs[name] ?? []).includes(arg)) {
           if (!marked) problems.push(`${where(m.index)}: planned argument \`${name}(${arg}=)\` on a line without "when available"`);
         } else {
@@ -162,10 +170,10 @@ export function checkWords(skillFile, base, max = MAX_WORDS) {
   return { n, problems: n > max ? [`${relative(base, skillFile)}: ${n} words, over the ${max}-word limit`] : [] };
 }
 
-function run(dir, maxWords) {
+function run(dir, maxWords, list = tools) {
   const files = mdFiles(dir);
   const words = checkWords(join(dir, "SKILL.md"), root, maxWords);
-  return { files, words, tools: checkTools(files, root), links: checkLinks(files, root), cli: checkCli(files, root) };
+  return { files, words, tools: checkTools(files, root, { list }), links: checkLinks(files, root), cli: checkCli(files, root) };
 }
 
 let failed = false;
@@ -193,8 +201,17 @@ for (const [label, problems] of [
 }
 
 // The broken fixture: every check must catch something. Its SKILL.md is
-// short, so the word check runs with a limit it is known to exceed.
-const fixture = run(join(root, "tools/fixtures/skills-drift"), 20);
+// short, so the word check runs with a limit it is known to exceed. The real
+// list may have nothing planned, so the fixture adds placeholder planned
+// names (tools/fixtures/skills-drift/planned.json) to keep the
+// "when available" check tested.
+const fixturePlanned = JSON.parse(readFileSync(join(root, "tools/fixtures/skills-drift/planned.json"), "utf8"));
+const fixtureList = {
+  ...tools,
+  planned: [...tools.planned, ...fixturePlanned.planned],
+  planned_args: { ...tools.planned_args, ...fixturePlanned.planned_args },
+};
+const fixture = run(join(root, "tools/fixtures/skills-drift"), 20, fixtureList);
 for (const [label, problems] of [["words", fixture.words.problems], ["tools", fixture.tools], ["links", fixture.links], ["cli", fixture.cli]]) {
   const ok = problems.length > 0;
   console.log(`${ok ? "PASS" : "FAIL"}  fixture rejected by ${label} (${problems.length} problem${problems.length === 1 ? "" : "s"}, expected ≥ 1)`);
@@ -204,9 +221,11 @@ for (const [label, problems] of [["words", fixture.words.problems], ["tools", fi
 const expected = [
   /`publish_artefact\(` is not a tool/,
   /`share` takes no argument `public`/,
-  /planned tool `move_artifact` on a line without/,
-  /planned tool `list_folders` on a line without/,
-  /planned argument `publish_artifact\(folder=\)` on a line without/,
+  /`get_artifact` takes no argument `title`/,
+  /planned tool `example_planned_tool` on a line without/,
+  /planned tool `example_listed_tool` on a line without/,
+  /planned argument `publish_artifact\(example_arg=\)` on a line without/,
+  /stdio-only argument `publish_artifact\(file_path=\)` on a line without "stdio"/,
   /missing\.md does not exist/,
   /no heading #no-such-heading/,
   /flag `--description`/,
@@ -220,7 +239,11 @@ for (const re of expected) {
     failed = true;
   }
 }
-const allowed = ["update_artifact", "list_artifacts"]; // used correctly in the fixture
+const allowed = ["update_artifact", "list_artifacts", "move_artifact"]; // used correctly in the fixture
+if (all.filter((p) => p.includes("stdio-only argument")).length !== 1) {
+  console.log("FAIL  fixture: expected exactly one stdio-only problem (the stdio-marked line is correct)");
+  failed = true;
+}
 for (const name of allowed) {
   if (all.some((p) => p.includes(`\`${name}`))) {
     console.log(`FAIL  fixture: a correct use of \`${name}\` was flagged`);
