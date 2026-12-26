@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "pl4m": {
+      "type": "streamable-http",
+      "url": "https://app.pl4m.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.pl4m.com/authorize",
+            "tokenUrl": "https://app.pl4m.com/token",
+            "registrationUrl": "https://app.pl4m.com/register",
+            "resource": "https://app.pl4m.com/mcp",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

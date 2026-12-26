@@ -117,6 +117,22 @@ The plugin itself has no dependencies; `package.json` is only for these checks.
 |---|---|---|---|
 | ![](docs/screenshots/minimal-phone.png) | ![](docs/screenshots/creator-phone.png) | ![](docs/screenshots/business-phone.png) | ![](docs/screenshots/portfolio-phone.png) |
 
+## OpenAI plugin directory
+
+The ChatGPT plugin-directory package is built from `openai/` (plus the shared
+logo assets and `LICENSE`):
+
+```sh
+npm run build-openai-zip     # dist/pl4m-openai-plugin-<version>.zip, reproducible
+npm run validate-openai      # builds in memory, checks OpenAI's limits, runs the negative fixtures
+node tools/validate-openai-package.mjs dist/pl4m-openai-plugin-<version>.zip   # check a built ZIP
+```
+
+The ZIP is uploaded by hand (Tyler does this) in the OpenAI dashboard. The
+review details and test cases in `openai/plugin.json` are the source of truth for
+the submission. OpenAI's own skill scan, MCP scan and domain verification can
+only run on their side.
+
 ## Privacy
 
 The plugin sends nothing anywhere by itself. It connects your agent to the

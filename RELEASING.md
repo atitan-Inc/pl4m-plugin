@@ -17,13 +17,24 @@
    `.github/workflows/release-please.yml` opens or updates one PR titled like
    `chore(main): release 0.6.0` (the next `feat:` after 0.5.1). It bumps
    `.release-please-manifest.json`, `$.version` in `.claude-plugin/plugin.json`
-   and `.cursor-plugin/plugin.json`, and prepends to `CHANGELOG.md`. `server.json` is deliberately not bumped: its
+   and `.cursor-plugin/plugin.json` and `openai/plugin.json`, and prepends to `CHANGELOG.md`. `server.json` is deliberately not bumped: its
    version follows the live MCP server, not the plugin.
 3. **Merging that PR is the release.** release-please then creates the tag
    `vX.Y.Z` (no component prefix: `include-component-in-tag: false`) and the
    GitHub Release. Nothing is published anywhere else: there is no npm
    package (`package.json` is private, dev-only). Users get the new version
    from the marketplace on `/plugin marketplace update`.
+
+## OpenAI plugin directory
+
+`openai/` is the source for the ChatGPT plugin-directory ZIP. It is separate
+from the Claude/Cursor manifests so Claude Code installs are untouched.
+`npm run build-openai-zip` writes `dist/pl4m-openai-plugin-<version>.zip`
+(deterministic: same inputs give the same sha256); the `version` inside it is
+taken from `.claude-plugin/plugin.json`. `openai/plugin.json` is also bumped by
+release-please. After a release, build the ZIP from the release tag and hand it
+to Tyler, who uploads it himself in the OpenAI dashboard. `npm run validate`
+builds and checks the package on every PR.
 
 ## Reading the current version
 

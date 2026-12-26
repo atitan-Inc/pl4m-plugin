@@ -18,6 +18,11 @@
           "type": "json",
           "path": ".cursor-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "openai/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

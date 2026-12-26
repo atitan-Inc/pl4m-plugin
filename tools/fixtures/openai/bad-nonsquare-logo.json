@@ -1,0 +1,1 @@
+{"expect":"logo square","set":{"plugin.json":{"extensions/com.openai/interface/logo":"./assets/nonsquare.png"}},"copy":{"assets/nonsquare.png":"nonsquare.png"}}
