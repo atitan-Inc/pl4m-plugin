@@ -21,9 +21,10 @@
    version follows the live MCP server, not the plugin.
 3. **Merging that PR is the release.** release-please then creates the tag
    `vX.Y.Z` (no component prefix: `include-component-in-tag: false`) and the
-   GitHub Release. Nothing is published anywhere else: there is no npm
-   package (`package.json` is private, dev-only). Users get the new version
-   from the marketplace on `/plugin marketplace update`.
+   GitHub Release. A release publishes nothing anywhere else: there is no npm
+   package (`package.json` is private, dev-only), and the MCP Registry entry
+   is only updated by hand (see "Publishing to the MCP Registry" below). Users
+   get the new version from the marketplace on `/plugin marketplace update`.
 
 ## Reading the current version
 
@@ -31,6 +32,47 @@
   or `git tag --list 'v*' --sort=-v:refname | head -1`.
 - On `main`: `jq -r .version .claude-plugin/plugin.json` (and
   `.release-please-manifest.json`, which must match).
+
+## Publishing to the MCP Registry
+
+`server.json` is listed in the official MCP Registry as
+`io.github.atitan-Inc/pl4m`. The only thing that writes to the registry is
+`.github/workflows/publish-mcp-registry.yml`. It is manual (it never runs on a
+push, a tag or a PR) and only runs from `main`.
+
+It logs in with GitHub OIDC (`mcp-publisher login github-oidc`), which is the
+documented way to publish under an organisation namespace. There is no stored
+secret or token for it.
+
+1. **Bump `server.json`'s `version` in a PR first** and merge it. The registry
+   rejects a version it already has, and release-please does not bump this file.
+2. **Dry run**, which checks the name and URL and runs `mcp-publisher validate`
+   without logging in:
+   ```sh
+   gh workflow run publish-mcp-registry.yml --ref main -f dry_run=true
+   ```
+3. **Publish** once the dry run is green:
+   ```sh
+   gh workflow run publish-mcp-registry.yml --ref main -f dry_run=false
+   ```
+
+The workflow refuses to run unless `server.json`'s `name` is exactly
+`io.github.atitan-Inc/pl4m` and its first remote URL is
+`https://app.pl4m.com/mcp`, so it cannot publish a second entry by mistake.
+
+**Updating the pinned `mcp-publisher`.** The workflow pins a release tag
+(`MCP_PUBLISHER_VERSION`) and the sha256 of its `mcp-publisher_linux_amd64.tar.gz`
+(`MCP_PUBLISHER_SHA256`). To move to a new release, change both together, taking
+the sha256 from that release's checksums file:
+```sh
+tag=v1.8.42   # the new tag
+gh release download "$tag" -R modelcontextprotocol/registry \
+  -p "registry_${tag#v}_checksums.txt" -O - | grep 'mcp-publisher_linux_amd64.tar.gz$'
+```
+Never point it at `releases/latest`.
+
+Docs: https://modelcontextprotocol.io/registry/github-actions ·
+https://modelcontextprotocol.io/registry/authentication
 
 ## One-time manual steps (orchestrator, after this PR merges)
 
