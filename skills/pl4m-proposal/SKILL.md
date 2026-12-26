@@ -51,7 +51,9 @@ Three rules before the templates:
 These pages are for other people: publish private, then walk the user
 through the `pl4m` skill's sharing — `share(email=…)` per reader or
 `share(org_id=…)` for the workspace; comment access is set in the app's
-Share dialog. Publishing to a team workspace keeps it `org_members`;
+Share dialog. On Free, `share` is refused: sharing there means "Anyone with
+the link", which the user turns on in the app's Share dialog: tell them
+that anyone with the link can open it, and let them decide. Publishing to a team workspace keeps it `org_members`;
 **never mount a team page on a public site without the explicit yes**.
 Print CSS makes the PDF the meeting handout. Update the same artifact
 (same URL) as decisions land — the decision log is why.

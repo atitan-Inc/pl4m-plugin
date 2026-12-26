@@ -35,9 +35,11 @@ Global flags: `--json` prints the raw response; `--api URL` overrides the
 write service origin for one call.
 
 **No CLI command** for: unmount, move a route, the index, revoking a share,
-renaming, versions listing, or the org list. Use the MCP tools (`unmount`,
-`move_route`, `configure_index`, `revoke_share`, `get_artifact`,
-`list_versions`, `list_orgs`). Folders and descriptions are in neither yet.
+renaming, setting a description, listing, creating or sharing folders,
+versions listing, or the org list. Use the MCP tools (`unmount`,
+`move_route`, `configure_index`, `revoke_share`, `update_artifact`,
+`list_folders`, `create_folder`, `share_folder`, `list_versions`,
+`list_orgs`).
 
 Preview binds `127.0.0.1` only; if its port is taken it exits. Pick another
 `--port`; never kill what holds it. Details:
