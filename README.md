@@ -12,7 +12,27 @@ publish well.
 
 [Docs](https://docs.pl4m.com) · [Website](https://pl4m.com) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-<img src="docs/screenshots/portfolio-desktop.png" width="600" alt="Example page: a designer's dark portfolio with name, bio and social links, a grid of six colorful project tiles, a CV download and a button to book an intro call">
+## Made with the skills in this plugin
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><a href="skills/pl4m-links/"><img src="docs/gallery/link-in-bio.jpg" width="280" alt="A musician's link-in-bio page on a purple gradient: round avatar, social icons, a button to listen to the new single, a tour countdown and a video"></a><br><a href="skills/pl4m-links/">Link in bio, musician</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-deck/"><img src="docs/gallery/slide-deck.png" width="280" alt="The dark title slide of a deck, with the title Why the garden survived the frost in large cream letters"></a><br><a href="skills/pl4m-deck/">Slide deck</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-generative/"><img src="docs/gallery/generative-art.jpg" width="280" alt="Generative art: hundreds of thin red, blue, green and gold strokes flowing together into branching curves on cream paper"></a><br><a href="skills/pl4m-generative/">Generative art</a></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="skills/pl4m-report/"><img src="docs/gallery/data-report.png" width="280" alt="A report on seed lending: four key numbers above a line chart that compares each month of 2026 with 2025"></a><br><a href="skills/pl4m-report/">Data report</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-explainer/"><img src="docs/gallery/illustrated-explainer.jpg" width="280" alt="Two steps of an explainer about frost, each with a watercolor picture: the sun warming the soil by day, and heat rising from the soil at night"></a><br><a href="skills/pl4m-explainer/">Illustrated explainer</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-links/"><img src="docs/gallery/portfolio.jpg" width="280" alt="A designer's dark portfolio page: name, short bio and social links above a grid of six colorful project tiles"></a><br><a href="skills/pl4m-links/">Portfolio, designer</a></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="skills/pl4m-links/"><img src="docs/gallery/small-business.jpg" width="280" alt="A bakery page in warm browns: logo and description, buttons to pre-order and book catering, opening hours, address and two products"></a><br><a href="skills/pl4m-links/">Small business page</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-page/"><img src="docs/gallery/event-invite.png" width="280" alt="An invite to a winter seed swap: date, title, a short description, and buttons to RSVP by email or add it to a calendar"></a><br><a href="skills/pl4m-page/">Event invite</a></td>
+    <td width="33%" valign="top"><a href="skills/pl4m-site/"><img src="docs/gallery/small-website.png" width="280" alt="The home page of a seed library website: a menu, a large headline, and three cards titled Borrow, Return and Learn"></a><br><a href="skills/pl4m-site/">Small website</a></td>
+  </tr>
+</table>
+
+These are examples you can ask for. The people and places in them are invented.
 
 ## Install
 
@@ -103,19 +123,19 @@ Your agent picks the right one from what you ask for.
 | Skill | What it does |
 |---|---|
 | [`pl4m`](skills/pl4m/) | Publish, update, share, roll back and organize your pages |
-| [`pl4m-links`](skills/pl4m-links/) | Build a link-in-bio page |
-| [`pl4m-page`](skills/pl4m-page/) | Make a landing page, personal page, event invite or blog post |
-| [`pl4m-site`](skills/pl4m-site/) | Build a small website or blog with several pages |
-| [`pl4m-deck`](skills/pl4m-deck/) | Make a slide deck that prints to PDF |
-| [`pl4m-doc`](skills/pl4m-doc/) | Write a guide, how-to, runbook or decision record |
-| [`pl4m-spec`](skills/pl4m-spec/) | Write a technical or product spec |
-| [`pl4m-proposal`](skills/pl4m-proposal/) | Write a proposal, one-pager, roadmap, retro or status update |
-| [`pl4m-report`](skills/pl4m-report/) | Turn a CSV or metrics into a report with charts |
-| [`pl4m-chart`](skills/pl4m-chart/) | Add line, area, bar, donut and sparkline charts to a page |
-| [`pl4m-diagram`](skills/pl4m-diagram/) | Draw a flowchart, architecture or sequence diagram |
-| [`pl4m-drawing`](skills/pl4m-drawing/) | Make watercolor and hand-sketched illustrations |
-| [`pl4m-explainer`](skills/pl4m-explainer/) | Explain how something works, step by step, with pictures |
-| [`pl4m-generative`](skills/pl4m-generative/) | Create generative art and patterns you can export as PNG or SVG |
+| [`pl4m-links`](skills/pl4m-links/) | Build a link-in-bio page · [see an example](docs/screenshots/creator-desktop.png) |
+| [`pl4m-page`](skills/pl4m-page/) | Make a landing page, personal page, event invite or blog post · [see an example](docs/examples/example-event-desktop.png) |
+| [`pl4m-site`](skills/pl4m-site/) | Build a small website or blog with several pages · [see an example](docs/examples/example-site-desktop.png) |
+| [`pl4m-deck`](skills/pl4m-deck/) | Make a slide deck that prints to PDF · [see an example](docs/examples/example-deck-desktop.png) |
+| [`pl4m-doc`](skills/pl4m-doc/) | Write a guide, how-to, runbook or decision record · [see an example](docs/examples/example-doc-desktop.png) |
+| [`pl4m-spec`](skills/pl4m-spec/) | Write a technical or product spec · [see an example](docs/examples/example-spec-desktop.png) |
+| [`pl4m-proposal`](skills/pl4m-proposal/) | Write a proposal, one-pager, roadmap, retro or status update · [see an example](docs/examples/example-proposal-desktop.png) |
+| [`pl4m-report`](skills/pl4m-report/) | Turn a CSV or metrics into a report with charts · [see an example](docs/examples/example-report-desktop.png) |
+| [`pl4m-chart`](skills/pl4m-chart/) | Add line, area, bar, donut and sparkline charts to a page · [see an example](docs/examples/example-chart-desktop.png) |
+| [`pl4m-diagram`](skills/pl4m-diagram/) | Draw a flowchart, architecture or sequence diagram · [see an example](docs/examples/example-diagram-desktop.png) |
+| [`pl4m-drawing`](skills/pl4m-drawing/) | Make watercolor and hand-sketched illustrations · [see an example](docs/examples/example-drawing-desktop.png) |
+| [`pl4m-explainer`](skills/pl4m-explainer/) | Explain how something works, step by step, with pictures · [see an example](docs/examples/example-explainer-desktop.png) |
+| [`pl4m-generative`](skills/pl4m-generative/) | Create generative art and patterns you can export as PNG or SVG · [see an example](docs/examples/example-generative-desktop.png) |
 | [`pl4m-style`](skills/pl4m-style/) | Change the colors, fonts and theme of any page |
 
 Working on the plugin itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
