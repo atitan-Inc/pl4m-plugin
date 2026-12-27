@@ -477,7 +477,7 @@
         "id": { "$ref": "#/definitions/id" },
         "title": { "type": "string", "maxLength": 120 },
         "address": { "type": "string", "minLength": 1, "maxLength": 300 },
-        "query": { "type": "string", "maxLength": 300, "description": "What to search for in the maps app, if not the address (e.g. 'Northside Bakery, Portland')." },
+        "query": { "type": "string", "maxLength": 300, "description": "What to search for in the maps app, if not the address (e.g. 'Tumblefern Bakery, Maple Hollow')." },
         "image": { "$ref": "#/definitions/image", "description": "Optional photo of the storefront or a static map image you host." },
         "schedule": { "$ref": "#/definitions/schedule" }
       }

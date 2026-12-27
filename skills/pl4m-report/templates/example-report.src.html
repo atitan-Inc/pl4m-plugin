@@ -31,7 +31,7 @@
 
   <header class="stack-s">
     <p class="meta">Seed library · 2026 season · data as of <time datetime="2026-12-15">15 December 2026</time></p>
-    <h1 style="max-inline-size: 24ch">Lending doubled, and the bean shelf did most of it</h1>
+    <h1 style="max-inline-size: 24ch">Lending doubled, and the bean shelf led the way</h1>
     <p class="muted" style="max-inline-size: 52ch">Nine hundred and forty packets went out this season — 2.1× last
       year — and returns of saved seed kept pace. The numbers below are the
       whole story; the table at the end is the raw data.</p>
@@ -48,7 +48,7 @@
     <h2 id="h-trend">Lending by month, against last year</h2>
     <figure class="panel">
       <div id="trend" class="chart"></div>
-      <figcaption>The May peak is seed-starting week; the September bump is the autumn-sowing workshop. 2025 in grey, 2026 in the accent colour, labelled directly — no legend to hunt for.</figcaption>
+      <figcaption>The May peak is seed-starting week; the September bump is the autumn-sowing workshop. 2025 in gray, 2026 in the accent color, labeled directly — no legend to hunt for.</figcaption>
     </figure>
   </section>
 
@@ -56,7 +56,7 @@
     <h2 id="h-cats">What went out, by family</h2>
     <figure class="panel">
       <div id="cats" class="chart"></div>
-      <figcaption>Bars start at zero. Beans alone beat 2025's whole season.</figcaption>
+      <figcaption>Bars start at zero. Beans alone came to more than two thirds of everything lent in 2025.</figcaption>
     </figure>
   </section>
 
@@ -92,7 +92,7 @@
 <script>
 "use strict";
 // Charts and table from the one JSON block, drawn by pl4m-chart (inlined above,
-// verbatim from skills/pl4m-chart/assets/chart.js). Colours are theme tokens.
+// verbatim from skills/pl4m-chart/assets/chart.js). Colors are theme tokens.
 const DATA = JSON.parse(document.getElementById("report-data").textContent);
 const { labels, y2026, y2025 } = DATA.monthly;
 PL4MChart.render("#trend", "line", {

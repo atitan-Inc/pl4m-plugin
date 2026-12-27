@@ -108,7 +108,7 @@ rebuilding and republishing.
 
 ```json
 { "type": "hours", "rows": [ { "days": "Tue – Fri", "hours": "7:00 – 15:00" }, { "days": "Mon", "hours": "Closed" } ], "note": "Holiday hours: …" }
-{ "type": "map", "id": "directions", "address": "1234 N Example St\nPortland, OR", "query": "Northside Bakery Portland" }
+{ "type": "map", "id": "directions", "address": "1234 N Example St\nMaple Hollow, OR", "query": "Tumblefern Bakery Maple Hollow" }
 ```
 `map` is an address card with Google Maps and Apple Maps buttons (no embedded
 map, for the CSP reason above). Add `image` for a storefront photo.

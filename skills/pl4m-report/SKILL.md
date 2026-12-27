@@ -18,7 +18,7 @@ one embedded JSON block. Foundation and checklists: `pl4m-style`.
 ## The shape (order matters)
 
 1. **The headline is the takeaway** — "Lending doubled, and the bean
-   shelf did most of it", never "2026 report". The `.meta` line above it
+   shelf led the way", never "2026 report". The `.meta` line above it
    carries the **as-of date** (`<time>`), because the page is a snapshot.
 2. **KPI tiles** (`.grid` of `.stat` in `.panel`s): 3–5, each value with
    its comparison in the label ("940 — 449 in 2025"). No sparkline

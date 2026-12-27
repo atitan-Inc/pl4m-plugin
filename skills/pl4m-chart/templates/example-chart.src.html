@@ -9,7 +9,7 @@
   pl4m-style plan:
   1. Purpose: show every pl4m-chart type with real-looking data and its text alternative.
   2. Theme: paper (light; dark via prefers-color-scheme), defaults.
-  3. Accent: the one emphasised series or bar per chart; everything else muted.
+  3. Accent: the one emphasized series or bar per chart; everything else muted.
   4. Type: step-3 title, step-1 section heads, step-0 body, step--1 captions.
   5. Memorable: sparklines sitting inside the KPI numbers they explain.
 -->
@@ -35,7 +35,7 @@
 <main id="main" class="center stack" style="--stack: var(--space-l); padding-block: var(--space-xl)">
 
   <header class="stack-s">
-    <p class="meta">Neighbourhood tool library · data as of <time datetime="2026-12-15">15 December 2026</time></p>
+    <p class="meta">Neighborhood tool library · data as of <time datetime="2026-12-15">15 December 2026</time></p>
     <h1>Loans are up a third, and the drill does most of the work</h1>
     <p class="muted prose">Every chart on this page comes from the same small module and the JSON block at the
       bottom of the source. Each one has a title and a description with the real numbers, and a
@@ -52,7 +52,7 @@
     <h2 id="h-line">Loans by month, against last year</h2>
     <figure class="panel">
       <div id="c-line"></div>
-      <figcaption>Line: two series labelled at their ends. This year in the accent colour and solid; last year muted and dashed, so the pair still reads in greyscale.</figcaption>
+      <figcaption>Line: two series labeled at their ends. This year in the accent color and solid; last year muted and dashed, so the pair still reads in grayscale.</figcaption>
     </figure>
   </section>
 
@@ -138,7 +138,7 @@ PL4MChart.render("#c-area", "area", {
   series: [{ name: "members", values: D.members, emphasis: true }], table: true,
 });
 PL4MChart.render("#c-bar", "bar", { title: "Loans by tool, 2026", rows: D.tools, highlight: 0, categoryName: "Tool", valueName: "Loans", table: true });
-PL4MChart.render("#c-donut", "donut", { title: "Borrowers by neighbourhood, 2026", parts: D.areas, center: "311", centerLabel: "members", categoryName: "Neighbourhood", valueName: "Members", table: true });
+PL4MChart.render("#c-donut", "donut", { title: "Borrowers by neighborhood, 2026", parts: D.areas, center: "311", centerLabel: "members", categoryName: "Neighborhood", valueName: "Members", table: true });
 PL4MChart.render("#c-cols", "bar", { title: "Repairs per quarter, 2026", rows: D.repairs, orientation: "vertical", highlight: 3, height: 220, categoryName: "Quarter", valueName: "Repairs", table: true });
 </script>
 </body>
