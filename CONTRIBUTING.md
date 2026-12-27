@@ -17,6 +17,7 @@ Fixes and new ideas are welcome. For a security problem, follow
 | `llms-install.md` | Install steps for Cline |
 | `tools/` | The checks and build scripts below |
 | `docs/examples/`, `docs/screenshots/` | Rendered examples, written by the scripts below |
+| `docs/cli/` | Pictures for the [`@pl4m/cli`](https://www.npmjs.com/package/@pl4m/cli) page on npm |
 
 ## Set up and check
 
