@@ -1,4 +1,4 @@
-[![CI](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/atitan-Inc/pl4m-plugin)](https://github.com/atitan-Inc/pl4m-plugin/releases) [![npm @pl4m/cli](https://img.shields.io/npm/v/@pl4m/cli)](https://www.npmjs.com/package/@pl4m/cli)
+[![CI](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/atitan-Inc/pl4m-plugin)](https://github.com/atitan-Inc/pl4m-plugin/releases) [![npm @pl4m/cli](https://img.shields.io/npm/v/@pl4m/cli)](https://www.npmjs.com/package/@pl4m/cli) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/atitan-inc/pl4m-plugin)
 
 # pl4m-plugin
 
