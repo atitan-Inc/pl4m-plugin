@@ -8,7 +8,8 @@
     "build-templates": "for t in minimal creator business portfolio; do node skills/pl4m-links/scripts/build.mjs skills/pl4m-links/templates/$t/links.json; done",
     "screenshots": "node tools/screenshots.mjs",
     "build-examples": "node tools/build-examples.mjs",
-    "render-examples": "node tools/render-examples.mjs"
+    "render-examples": "node tools/render-examples.mjs",
+    "gallery": "node tools/gallery.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
