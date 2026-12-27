@@ -1,121 +1,123 @@
-[![CI](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/atitan-Inc/pl4m-plugin)](https://github.com/atitan-Inc/pl4m-plugin/releases) [![npm @pl4m/cli](https://img.shields.io/npm/v/@pl4m/cli)](https://www.npmjs.com/package/@pl4m/cli) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/atitan-inc/pl4m-plugin)
+[![CI](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atitan-Inc/pl4m-plugin/actions/workflows/ci.yml) [![npm @pl4m/cli](https://img.shields.io/npm/v/@pl4m/cli)](https://www.npmjs.com/package/@pl4m/cli) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/atitan-inc/pl4m-plugin)
 
-# pl4m-plugin
+# Platform for agents
 
-The **Platform (pl4m)** plugin for Claude Code and other agents: the pl4m MCP
-server, plus skills that teach an agent to use it well. Owned by aTitan Inc.
-Docs at https://docs.pl4m.com.
+Give your agent instantly deployable webpages.
 
-[Docs](https://docs.pl4m.com) · [Website](https://pl4m.com) · [Changelog](CHANGELOG.md) · [Releasing](RELEASING.md)
+Ask your agent for a page, an app or a dashboard, and it publishes to a real
+URL. Every update is kept as a new version (the Free plan keeps the current one
+and the one before it), and you choose who can open it. This plugin is the
+Platform (pl4m) MCP server plus skills that teach your agent to build and
+publish well.
 
-| | |
-|---|---|
-| `.mcp.json` | the `pl4m` MCP server: `https://app.pl4m.com/mcp`. You sign in with OAuth when first used. **No token or key lives in this repo, or in your config** |
-| `skills/pl4m/` | the core skill, in mechanics: check what exists before publishing (a new version, never a duplicate), every publish titled and tagged, organising unasked, draft vs release and rollback, sharing (private by default; the one step that makes something public), renaming and moving, multi-page dists. Depth lives in `reference/` (publishing, versions, sharing, sites, organising, storage, CLI, errors, the site workspace). `tools/check-skills.mjs` keeps every tool it cites in step with the MCP server |
-| `skills/pl4m-links/` | build a link-in-bio page ("Linktree, but more configurable") from one `links.json`, publish it, and (on Standard or Pro, which include a site) mount it on your site when you confirm. Four templates, a JSON Schema, a no-dependency build script |
-| `skills/pl4m-style/` | the shared design foundation: CSS tokens in three `@layer`s (base → theme → user overrides), four contrast-checked themes (`paper`, `studio`, `terminal`, `keynote`), fluid type/space scales, layout primitives, the accessibility and anti-slop checklists |
-| `skills/pl4m-page/` | single pages: landing, personal, event/invite (with the `.ics` and no-forms RSVP patterns), announcement, blog post |
-| `skills/pl4m-deck/` | presentations: dependency-free scroll-snap slides, keyboard nav, overview, speaker notes, prints to PDF; pitch, technical-review and status-update presets |
-| `skills/pl4m-diagram/` | diagrams as hand-laid inline SVG, with a rough.js hand-drawn variant |
-| `skills/pl4m-drawing/` | watercolor and sketch: an SVG watercolor filter, the Hobbs layered wash, rough.js + perfect-freehand (vendored, MIT), all seeded |
-| `skills/pl4m-doc/` | long-form docs: runbooks, ADRs, specs, how-tos, with contents, copyable code and a print path |
-| `skills/pl4m-proposal/` | team decision docs: proposals, one-pagers, roadmaps, retros, status updates: the ask first, owners and dates on everything, a decision log |
-| `skills/pl4m-report/` | data reports: KPI tiles and charts (via `pl4m-chart`) drawn from JSON embedded in the page, with the data table from the same JSON |
-| `skills/pl4m-chart/` | zero-dependency SVG charts (line, area, bar, donut, sparkline) in one module that pages inline verbatim; theme-token colours, a text alternative with the numbers, an optional data table |
-| `skills/pl4m-spec/` | technical and product specs: decision first, goals and non-goals, design with inline SVG diagrams, alternatives, gated rollout, open questions, under a contents list with anchors |
-| `skills/pl4m-site/` | multi-page static sites: a zero-dependency build script for shared nav and footer, relative links only, a 404 and a sitemap, published as one directory |
-| `skills/pl4m-explainer/` | scrolling watercolor explainers from the drawing primitives, readable with JS off, gentle reveals that respect reduced motion |
-| `skills/pl4m-generative/` | seeded generative art: flow fields, noise, meshes, patterns, data art in SVG and Canvas, reproducible from a seed in the URL, PNG/SVG export |
+[Docs](https://docs.pl4m.com) · [Website](https://pl4m.com) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-Every skill's `templates/*.html` is a working example, built from the
-`.src.html` next to it by `node tools/build-examples.mjs` and rendered
-under pl4m's real CSP by `node tools/render-examples.mjs` (screenshots in
-`docs/examples/`).
+<img src="docs/screenshots/portfolio-desktop.png" width="600" alt="Example page: a designer's dark portfolio with name, bio and social links, a grid of six colorful project tiles, a CV download and a button to book an intro call">
 
-## Install in Claude Code
+## Install
+
+There is no API key to paste. You sign in through the browser.
+
+### Claude Code
 
 ```
 /plugin marketplace add atitan-Inc/pl4m-plugin
 /plugin install pl4m@pl4m
 ```
 
-or from a shell:
+Then run `/mcp`, pick **pl4m**, and sign in. If the install summary asks for
+it, run `/reload-plugins` first.
 
-```sh
-claude plugin marketplace add atitan-Inc/pl4m-plugin
-claude plugin install pl4m@pl4m
-```
+On Claude Code 2.1.275 or later, installing is one step:
+`/plugin install pl4m --marketplace atitan-Inc/pl4m-plugin`. From a shell, use
+`claude plugin marketplace add atitan-Inc/pl4m-plugin`, then
+`claude plugin install pl4m@pl4m`.
 
-On Claude Code 2.1.275 or later it's one step:
-`/plugin install pl4m --marketplace atitan-Inc/pl4m-plugin`.
+### Other agents
 
-Then run `/mcp`, pick **pl4m**, and sign in. Ask for something like "publish
-this page to pl4m" or "make me a link-in-bio page". The skills load on their own.
+Every client uses the same address: `https://app.pl4m.com/mcp`.
 
-## Other agents (same URL, no key)
-
-The server is a standard remote MCP server (Streamable HTTP) that discovers
-OAuth from the server itself. Point any MCP client at the same URL:
-
-- **Cursor**: the entry lands in `~/.cursor/mcp.json`:
+- **Grok Build (formerly Cursor)**: add this to `~/.cursor/mcp.json`, then sign
+  in from **Customize** in the sidebar:
   ```json
   { "mcpServers": { "pl4m": { "url": "https://app.pl4m.com/mcp" } } }
   ```
-  then sign in from Cursor's MCP settings.
+  Or install this repo as a Cursor plugin, which adds the skills too. Use
+  **either** the plugin **or** the `mcp.json` entry, not both, or Cursor runs
+  two copies of the server.
+- **Grok Build TUI**: `grok mcp add --transport http pl4m https://app.pl4m.com/mcp`,
+  then `grok mcp login pl4m`.
+- **VS Code**: run **MCP: Add Server** from the Command Palette, choose **HTTP**,
+  enter the address and the ID `pl4m`, then select **Global** and **Copilot
+  Global**. Choose **Authenticate** when VS Code offers it.
+- **Claude app (claude.ai, Claude Desktop, Cowork)**: open
+  [Connectors](https://claude.ai/customize/connectors), click **+ Add**, then
+  **Add custom connector**, and paste the address. Keep **OAuth**, and choose
+  **Automatic registration (DCR)** if asked. On Team and Enterprise, an owner
+  adds it once for the organization, then each member connects.
+- **ChatGPT** (web; Business, Enterprise and Edu): open
+  [Plugins](https://chatgpt.com/plugins), click **+**, then **Add custom MCP
+  server**. Enter the address, choose **OAuth**, and select **Create as a
+  plugin**. An admin may need to do this for you.
+- **ChatGPT desktop app**: Settings, **MCP servers**, **Add server**,
+  **Streamable HTTP**, the address, **Save**, **Restart**, then **Authenticate**.
+- **Codex**: `codex mcp add pl4m --url https://app.pl4m.com/mcp`, then
+  `codex mcp login pl4m`.
+- **Gemini CLI**: `gemini mcp add --transport http --scope user pl4m https://app.pl4m.com/mcp`,
+  then `/mcp auth pl4m` inside Gemini CLI.
+- **Anything else**: add a remote MCP server (Streamable HTTP, OAuth) at the
+  address above. Cline steps are in [llms-install.md](llms-install.md).
 
-  Or install this repo as a Cursor plugin: `.cursor-plugin/plugin.json` is its
-  manifest, and it loads the skills from `skills/` and the server from
-  `mcp.json` (the same `https://app.pl4m.com/mcp` entry). Use **either** the
-  plugin **or** the `~/.cursor/mcp.json` entry, not both, or Cursor runs two
-  copies of the server. (`server.json` is the MCP Registry listing for the
-  same remote server, not something you install.)
-- **VS Code**: an HTTP server (Streamable HTTP):
-  ```json
-  { "servers": { "pl4m": { "type": "http", "url": "https://app.pl4m.com/mcp" } } }
-  ```
-- **claude.ai / Claude Desktop / Cowork**: add a custom connector with the URL
-  `https://app.pl4m.com/mcp`. On Team and Enterprise an owner adds it once for
-  the organisation.
-- **ChatGPT**: Plugins → **+** → *Add custom MCP server* (desktop: Settings →
-  MCP servers, type Streamable HTTP), name `pl4m`, the URL above, and sign-in
-  method **OAuth**. On ChatGPT web this is a Business / Enterprise / Edu feature.
-- **Codex**: `url = "https://app.pl4m.com/mcp"` under the server in `~/.codex/config.toml`.
-- **Gemini CLI**: `gemini mcp add --transport http pl4m https://app.pl4m.com/mcp`
-  (`httpUrl`, not `url`; it writes to the project's settings unless you pass a scope).
-- **Anything else**: a remote/HTTP MCP server at `https://app.pl4m.com/mcp`.
+These connect the server only, apart from the Cursor plugin. The skills are plain
+Markdown, so any agent that reads instructions can use them: copy the folders
+from [`skills/`](skills/) into its skills or instructions directory.
 
-The Platform app's **Connect agents** page generates the exact snippet for
-each client. The skills are plain Markdown (`skills/*/SKILL.md` plus their
-`reference/` files), so any agent that reads instructions can use them: copy
-the folder into its skills or instructions directory.
+Longer version, per client: https://pl4m.com/connect.md and https://docs.pl4m.com/connect
 
-## Without MCP: the CLI
+### Without MCP
+
+The CLI publishes a built folder from your disk. Create a token under
+[Connect agents](https://app.pl4m.com/settings/agents) in the Platform app, then:
 
 ```sh
-npx @pl4m/cli login --token     # paste a personal API token on stdin
+npx @pl4m/cli login --token     # paste the token when it waits for input
 npx @pl4m/cli publish dist/
 ```
 
-The CLI publishes built directories, which a remote MCP server can't read from
-your disk.
+## Try it
 
-## Developing this plugin
+| Ask your agent | What you get |
+|---|---|
+| "Publish this page to pl4m" | A link to the page. Ask for a change and the same link gets a new version |
+| "Make me a link-in-bio page from these links" | A finished page with your links and socials, at its own link |
+| "Turn these notes into a slide deck and publish it" | A deck that opens in the browser, at a link you can present from |
 
-```sh
-claude plugin validate .                 # manifests, skills, MCP config
-npm install                              # dev-only: ajv, playwright-core
-npm run build-templates                  # links.json -> index.html for each template
-npm run validate                         # templates + fixtures, skill drift (tools, links, CLI), inlined-copy drift
-npm run build-examples                   # .src.html -> .html, site templates -> dist/
-npm run render-examples                  # every example under pl4m's CSP -> docs/examples/
-npm run screenshots                      # headless Chromium under pl4m's CSP -> docs/screenshots/
-```
+New pages are private until you share them. Until then, the link opens only for
+you or, in a Team workspace, for its members.
 
-The plugin itself has no dependencies; `package.json` is only for these checks.
+## Skills
 
-| minimal | creator | business | portfolio |
-|---|---|---|---|
-| ![](docs/screenshots/minimal-phone.png) | ![](docs/screenshots/creator-phone.png) | ![](docs/screenshots/business-phone.png) | ![](docs/screenshots/portfolio-phone.png) |
+Your agent picks the right one from what you ask for.
+
+| Skill | What it does |
+|---|---|
+| [`pl4m`](skills/pl4m/) | Publish, update, share, roll back and organize your pages |
+| [`pl4m-links`](skills/pl4m-links/) | Build a link-in-bio page |
+| [`pl4m-page`](skills/pl4m-page/) | Make a landing page, personal page, event invite or blog post |
+| [`pl4m-site`](skills/pl4m-site/) | Build a small website or blog with several pages |
+| [`pl4m-deck`](skills/pl4m-deck/) | Make a slide deck that prints to PDF |
+| [`pl4m-doc`](skills/pl4m-doc/) | Write a guide, how-to, runbook or decision record |
+| [`pl4m-spec`](skills/pl4m-spec/) | Write a technical or product spec |
+| [`pl4m-proposal`](skills/pl4m-proposal/) | Write a proposal, one-pager, roadmap, retro or status update |
+| [`pl4m-report`](skills/pl4m-report/) | Turn a CSV or metrics into a report with charts |
+| [`pl4m-chart`](skills/pl4m-chart/) | Add line, area, bar, donut and sparkline charts to a page |
+| [`pl4m-diagram`](skills/pl4m-diagram/) | Draw a flowchart, architecture or sequence diagram |
+| [`pl4m-drawing`](skills/pl4m-drawing/) | Make watercolor and hand-sketched illustrations |
+| [`pl4m-explainer`](skills/pl4m-explainer/) | Explain how something works, step by step, with pictures |
+| [`pl4m-generative`](skills/pl4m-generative/) | Create generative art and patterns you can export as PNG or SVG |
+| [`pl4m-style`](skills/pl4m-style/) | Change the colors, fonts and theme of any page |
+
+Working on the plugin itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacy
 
