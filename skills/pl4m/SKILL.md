@@ -129,18 +129,19 @@ ask once (just them, specific people, or the public) and default to just them.
   sharing means "Anyone with the link", which the user turns on in the app.
   Existing shares keep working.
 - **People** (paid plans): `share(artifact_id, email=…)`, view only, drafts
-  included. Comment or edit roles are set in the app.
+  included. Comment or edit roles: in the app.
 - **A team**: its own draft goes through `share_with_team` (§3), never
-  `share(org_id=…)`, which is refused there. `share(artifact_id, org_id=…)` is
-  for a page another owner owns, e.g. a personal page shown to a team. "My
-  team" is ambiguous: ask named people or everyone.
-- **Anyone with the link**: the owner's Share dialog only. No tool does it;
-  never claim you did.
+  `share(org_id=…)` (refused there). `share(artifact_id, org_id=…)` is for
+  another owner's page, e.g. a personal page shown to a team. "My team" is
+  ambiguous: ask named people or everyone.
+- **Anyone with the link**: the owner's Share dialog. No MCP tool does it;
+  never claim you did. The CLI can: explicit yes first
+  ([reference/cli.md](reference/cli.md)).
 - **The public**: a site mount (§6). Ask first, `plan_mount` first.
 - **Revoke**: `revoke_share(artifact_id, share_id)`.
 - **Folders** (paid plans): `share_folder(folder_id, email=…)` grants view of
   what in the folder inherits, now and later, never a `keep_private` page (§2).
-  `revoke_folder_share(folder_id, share_id)` takes it back.
+  `revoke_folder_share(folder_id, share_id)` undoes it.
 
 Details: [reference/sharing.md](reference/sharing.md).
 
