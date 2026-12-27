@@ -58,7 +58,11 @@ because a remote server can't read your disk. For a built directory:
 ```sh
 pl4m publish dist/ --title "Docs site" --tag docs   # new artifact
 pl4m publish dist/ <artifact-id>                    # new version of an existing one
+pl4m publish dist/ --owner <team>/<slug> --team     # new, in a workspace inside a team
 ```
+
+Use the last one only when the user asked for it: everyone in that workspace
+can open the page at once. On a team, the first one lands in your Drafts.
 
 `npx @pl4m/cli` if `pl4m` isn't installed; sign in once with
 `pl4m login --token` (reads stdin: the user pastes it, never on a command

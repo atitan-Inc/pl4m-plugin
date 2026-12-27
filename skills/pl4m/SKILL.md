@@ -63,19 +63,21 @@ More: [reference/organising.md](reference/organising.md).
 - **Tags**: `list_tags` first; reuse 1–3 that fit. Create a name only when
   none fits, by passing it in `publish_artifact(tags=[…])`. A new version only
   **adds** tags; `tag_artifact(remove=[…])` takes them off.
-- **Folder**: file it with `publish_artifact(folder_id=…)`, an id from
-  `list_folders`. A new page filed this way is `keep_private`: the folder's
-  shares never reach it. Pass `folder_sharing="inherit"` only once the user
-  agrees that the folder's people may read it, and that it goes public if the
-  folder is published to a site.
+- **Folder** (on a team, only when asked: §3):
+  `publish_artifact(folder_id=…)`, id from `list_folders`. That makes a new
+  page `keep_private`: the folder's shares never reach it. Pass
+  `folder_sharing="inherit"` only once the user agrees that the folder's
+  people may read it, and that it goes public if the folder is published to a
+  site.
 
 Shapes, JSX errors, limits:
 [reference/publishing.md](reference/publishing.md).
 
 ## 3. Organise unasked
 
-- Put new work in an existing folder that fits. When two or more related
-  artifacts exist, `create_folder` and `move_artifact` the earlier ones in.
+- Put new work in an existing folder that fits (on a team, only when asked).
+  For two or more related artifacts, `create_folder` and `move_artifact` the
+  earlier ones in.
 - **Except into a folder published to a site.** With "publish new items" on,
   a page moved in, or set to `inherit`, goes to a public address with no
   prompt. No tool shows that setting: `list_site` lists only pages already up.

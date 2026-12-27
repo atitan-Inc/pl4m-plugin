@@ -2,7 +2,7 @@
 
 The user should never have to tidy up after you. Every artifact you publish
 is findable by its title, carries the right tags, and sits in a folder that
-fits.
+fits (on a team, only when the user asks for one).
 
 ## Finding what already exists
 
@@ -60,14 +60,19 @@ Tags organise; they never change who can read anything.
 
 - File new work into an existing folder that fits: `list_folders`, then
   `publish_artifact(folder_id=…)` or `move_artifact(artifact_id, folder_id=…)`.
+  **On a team, only when the user asks**: a team `folder_id` skips your Drafts,
+  so the whole team can read the page at once
+  ([Team workspaces](#team-workspaces)).
   A new artifact published with `folder_id` is `keep_private` in any folder:
   the folder's shares do not reach it until you pass
   `folder_sharing="inherit"`, once the user agrees that the folder's people
   may read it, and that it goes public if the folder is published to a site
   (below).
 - Create one with `create_folder(name=…)` when two or more related
-  artifacts would sit in it, and move the earlier ones in.
-- Never leave the workspace root cluttered with loose artifacts.
+  artifacts would sit in it, and move the earlier ones in (on a team, only
+  when asked).
+- Never leave the workspace root cluttered with loose artifacts. On a team,
+  leave new pages in Drafts until the user asks.
 - **Moving into a shared folder changes who can read the artifact.** On a
   paid plan, `move_artifact` answers `CHOICE_REQUIRED` there until you pass
   `folder_sharing="inherit"` (the folder's people can read it) or

@@ -5,7 +5,23 @@ pl4m — publish artifacts to Platform
 
   pl4m publish <file|dir|archive> [id]    publish; a directory is zipped client-side
         --title T  --slug S  --owner ID  --release  --kind html|jsx|vite
+        (--owner also takes a workspace as <team>/<slug>, everywhere it is accepted)
         --tag a,b                         attach tags by name (created if new)
+        --draft | --team                  a NEW artifact on a team: your Drafts (only you
+                                          see it) or the team; neither = the default
+
+  From CI (or with any flag below): the same page every run, every setting
+  checked before anything is written. docs/deploy-from-ci.md has the whole story.
+        --artifact ID | PL4M_ARTIFACT_ID  the page to update; in CI one of these or
+        --create                          ...--create is required (nothing else is sent)
+        --general-access restricted|anyone_with_link  [--link-permission view|comment]
+        --site-path /docs/ | none         a path on your site, or take it off the site
+        --folder ID|none  --inherit|--keep-private  where it lives on a team
+        --release | --no-release          go live now, or publish and wait for a person
+        --db-write-level owner|editors|viewers|link   who may write its saved data
+        --dry-run                         print what would change; change nothing
+        --config FILE                     settings from a file (./pl4m.json is read
+                                          on its own only in CI); flags win over it
   pl4m ls [--owner ID] [--limit N]        list your artifacts
         [--tag a,b]                       ...carrying ALL of these tags
   pl4m open <id> [--version ID] [--path /about]
@@ -24,31 +40,56 @@ pl4m — publish artifacts to Platform
 
   pl4m tag <id> [--add a,b] [--remove c]  tag or untag an artifact by name
   pl4m tags [--owner ID]                  the workspace's tags and their counts
+  pl4m workspaces [--owner TEAM]          a team's workspaces (closed, open, archived)
   pl4m tags create|rename|color|delete <name> [...]
                                           manage them (--color gray|red|...|pink)
 
-  pl4m share <id> --to <email|user-id>    share with a person (--org for an org id)
+  pl4m comments <id> [ls --status open|resolved|all] [--cursor CURSOR]
+                                          an artifact's comment threads (paged)
+  pl4m comments <id> add --body TEXT [--quote Q [--prefix P] [--suffix S]]
+                   [--selector CSS] [--path /page] [--version version-id]
+                                          comment: page-level, text- or element-anchored
+  pl4m comments reply <comment-id> --body TEXT
+                                          reply (reopens a resolved thread)
+  pl4m comments resolve|reopen <comment-id>
+
+  pl4m share <id> --to <email|user-id>    share with a person, on a paid plan (--org for an org id)
                    [--message TEXT]       a note for the notification email
+  pl4m share-with-team <id> [--folder ID] one of your Drafts becomes visible to the team
+                   [--inherit|--keep-private]  ...into a folder shared with people (Free: private)
   pl4m release <id> [version-id]          make a version live
   pl4m rollback <id> [--to version-id]    move the live pointer back
 
   pl4m site ls [--owner ID]               what is on your site, and where
   pl4m site mount <id> <path>             put an artifact on your site AT A PUBLIC URL
-  pl4m site open <handle>                 print a URL that opens a site (any handle)
+  pl4m site open <handle> [path]          print a URL that opens a site (any handle) at a path
+  pl4m site domains [--owner ID]          your custom domains, and the records each needs
   pl4m check [--owner ID]                 check every link on your site (server side)
   pl4m check <dir> --path /docs/          ...as if <dir> were mounted at /docs/
                                           exit 1 if a link is broken or the check is incomplete
 
-  --json      print the raw response, envelope and all
+  --json      print one JSON document on stdout (human lines go to stderr)
   --api URL   override the write service origin for one call
+
+Exit codes, the same for every command: 0 done, 1 refused, 2 usage (nothing
+sent), 3 update the CLI, 4 auth (token, scope or role), 5 plan or quota,
+6 network or server, 7 published but waiting for an admin.
 
 Auth: `pl4m login --token`, or PL4M_TOKEN in the environment. The token is
 never accepted as an argument — it would be in your shell history and in `ps`.
 
+When a newer release exists, one hint line appears on stderr at most once a day.
+PL4M_NO_UPDATE_CHECK=1 (or CI, --json, or piping stderr) suppresses it. CI
+counts when CI is set to anything but empty, `false` or `0`.
+
 Everything is private by default. A free owner's publish goes live; a Pro
-owner's publish is a draft until `pl4m release`. In a team workspace a new
-artifact lands in your own reserved folder: the team can read it, only you can
-change it. If that folder is shared or mounted on a site, the new artifact
+owner's new version is not released until `pl4m release`.
+
+On a team, a new artifact lands in your Drafts: only you can see it -- not
+your teammates, not the team's admins -- until `pl4m share-with-team`. (With
+drafts switched off on the server it goes to the team, as --team does.) With
+--team it lands in your own reserved folder: the team can read it, only you
+can change it. If that folder is shared or mounted on a site, the new artifact
 inherits neither until you move it in again with inherit.
 
 `pl4m site mount` is the one command that makes something readable on a site:
