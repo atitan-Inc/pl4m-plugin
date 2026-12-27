@@ -22,7 +22,7 @@ matter:
   **A poll, guestbook or counter saves nothing for readers until the owner
   widens this.** There is no tool for it. Tell the user.
 - It works on the artifact's own host (its one link), **not on a site path
-  and not on a draft preview**: there `claude.use("db")` resolves `null`.
+  and not on the preview of an unreleased version**: there `claude.use("db")` resolves `null`.
   Write pages that degrade quietly when it's `null`. Personal data then stays
   on the device.
 - Limits exist (document counts, total size, a 256 KiB value cap, write

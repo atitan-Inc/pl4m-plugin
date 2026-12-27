@@ -32,8 +32,9 @@ carry.
 |---|---|---|
 | `title`, `slug`, `description` | set (`description`: one paragraph, at most 500 characters) | **ignored**: change them with `update_artifact(artifact_id, title=…, description=…, slug=…)` |
 | `tags` (up to 20 names) | attached; unknown names are created | **added** to what it has; never removed (`tag_artifact(remove=…)` does that) |
-| `release` | `True` skips the draft where `releases_on_publish` is false | same |
+| `release` | `True` makes it live at once where `releases_on_publish` is false | same |
 | `kind` | optional override | don't pass it |
+| `owner_id`, `visibility` | which owner, and in a team who sees it: your Drafts by default, everyone with `visibility="workspace"` ([organising.md](organising.md#team-workspaces)) | don't pass `visibility`: a new version never changes who sees the page |
 | `folder_id` | files it in that folder (`list_folders`). A new artifact is `keep_private` in any folder, so the folder's shares do not reach it, whether made before or after; pass `folder_sharing="inherit"` once the user agrees. In a folder published to a site with "publish new items" on, `inherit` also puts it at a public address | files it there; `move_artifact` does the same on its own |
 
 A title says what the thing is: "Q3 board update", "Acme proposal v2". Never

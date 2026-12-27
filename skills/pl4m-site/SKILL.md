@@ -91,7 +91,8 @@ is in the file: don't submit it anywhere.
 3. Publish the **dist**, not the sources: `pl4m publish dist --title
    "Riverside Seed Library" --tag site`. A new version of the same site is
    `pl4m publish dist <artifact-id>`.
-4. Mounting is public on a personal site: `plan_mount`, show the result,
+4. Mounting is public on a personal site, and can be on a team's
+   (`exposure.audience` in the plan says): `plan_mount`, show the result,
    explicit yes, then `mount_artifact` (the `pl4m` skill, §6).
 
 Adding a page = a `pages[]` entry and a fragment, rebuild, re-check,

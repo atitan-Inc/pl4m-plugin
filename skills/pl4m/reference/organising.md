@@ -118,23 +118,53 @@ link.
 
 ## Team workspaces
 
-Where a new artifact lands depends on the server's drafts setting and on
-what the publish names:
+Where a new artifact lands depends on what the publish names:
 
-- **Drafts on, no `folder_id` and no `visibility`**: the publisher's
-  **Drafts**. Only they can see it, not teammates and not admins.
-- **Drafts off** (the server's default): there are no Drafts. A new artifact
-  lands in the publisher's reserved folder, so **the whole team can read
-  every new page**.
-- **A team `folder_id`** (not a draft folder) skips Drafts either way: the
-  page is filed there and **the whole team can read it**. Name one only when
-  the user wants the team to see the page.
-- `publish_artifact(visibility="workspace")` publishes straight to the team.
+- **No `folder_id` and no `visibility`**: your **Drafts**. Only you can see
+  it, not teammates and not admins.
+- **`visibility="workspace"`**: the team, or the workspace that `owner_id`
+  names. Everyone in it can open the page at once.
+- **A team `folder_id`** (not a draft folder): the page is filed there and
+  **the whole team can read it**. Name one only when the user wants that.
 
-The response's `visibility` says where it went (`"private"`: Drafts;
-`"workspace"`: the whole team). `share_with_team(artifact_id, folder_id=…)`
-moves a draft out to the team; into a folder published to a site it can
-make the page public, so get an explicit yes first (see Folders).
+The result's `visibility` says where it went (`"private"`: your Drafts;
+`"workspace"`: the team or workspace), so read it and tell the user.
+`list_artifacts(owner_id=…, scope="drafts")` lists your Drafts.
+
+`share_with_team(artifact_id, folder_id=…)` moves your own draft out so the
+whole team can open it. It is the only tool that does: `move_artifact` can't
+put a draft in a team folder, and `share(org_id=…)` with the team that owns
+the page is refused ([sharing.md](sharing.md)). Into a folder published to a
+site it can make the page public, so get an explicit yes first (see Folders).
+A draft can't be mounted on a site either (`PRIVATE_NOT_MOUNTABLE`).
+
+**"Draft" has two meanings; keep them apart.** A page in Drafts is about who
+can open it. An unreleased version (`releases_on_publish: false`) is about
+which version viewers see. `share_with_team` doesn't release a version, and
+`release_version` doesn't show a draft to the team. A new version never moves
+the page.
+
+### A workspace inside a team
+
+A team can hold workspaces with their own members. Find a workspace's id with
+`list_workspaces(team_id=…)`: each has an `id` (the `owner_id` other tools
+take), `display_name`, `slug`, `team_access` and `archived_at` (set:
+read-only). Team owners and admins see all of them, others only the ones they
+are in.
+
+A workspace holds no drafts. A publish with its `owner_id` and no
+`visibility` or `folder_id` lands in your Drafts on the **team**, and the
+result has `requested_owner_id`, the workspace you aimed at. Then:
+
+- **Never call or offer `share_with_team`.** It shows the page to the whole
+  team, not to that workspace.
+- If the user wants everyone in that workspace to open the page, publish it
+  again with `owner_id=<requested_owner_id>` and `visibility="workspace"`.
+  This makes a second page; the first one stays in your Drafts, so say so.
+- If the user already asked for the workspace to see it, pass
+  `visibility="workspace"` with that `owner_id` on the first publish.
+
+### Members' folders
 
 Each member has a **reserved folder** (named after them): everybody in the
 workspace can read it; only that member can file into it or change what is
@@ -144,7 +174,7 @@ ask them or an admin.
 
 ## Tool status
 
-Read from pl4m-app `e47eb631` (`services/api/src/pl4m_api/mcp/tools.py`); the
+Read from pl4m-app `65919ed5` (`services/api/src/pl4m_api/mcp/tools.py`); the
 machine-readable list is `tools/mcp-tools.json` in the plugin repo.
 
 | Need | Tool |
@@ -156,3 +186,5 @@ machine-readable list is `tools/mcp-tools.json` in the plugin repo.
 | folders | `create_folder`, `update_folder`, `delete_folder` |
 | move into a folder | `move_artifact(artifact_id, folder_id=…)`, or `publish_artifact(folder_id=…)` |
 | share a folder | `share_folder`, `revoke_folder_share` |
+| find a workspace in a team | `list_workspaces(team_id=…)` |
+| show your draft to the team | `share_with_team(artifact_id)` |

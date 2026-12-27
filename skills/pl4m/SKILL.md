@@ -19,14 +19,14 @@ about to call.
 3. Private by default. **Nothing public without an explicit yes**, after a
    dry run.
 4. Tell the user what you did: the link, the title, the tags, where it lives,
-   whether it's live or a draft, and what changed in this version.
+   who can open it, whether it's live, and what changed in this version.
 
-Three standing rules:
+Standing rules:
 
 - **Nothing is public unless the user said so.** Publishing is private;
   sharing reaches named people (paid plans) or anyone with the link (which the
-  user turns on in the app); a `public` site reaches the internet, through a
-  mount or a folder published there.
+  user turns on in the app); a site's `public` pages reach the internet,
+  through a mount, a route move or a folder published there.
 - **No secrets in published bytes.** Keys, tokens, `.env` contents and private
   data are served to whoever opens the page. If it needs a secret, it isn't a
   pl4m page.
@@ -35,24 +35,21 @@ Three standing rules:
 
 ## 1. Before publishing, check what exists
 
-This is the most important rule. Duplicates are the main way an agent makes
-a mess of someone's workspace.
-
 - `list_artifacts` returns `id`, `kind`, `title`, `slug`, `url`, `tags` (and
   `description`, `folder_id` when set), newest first. There's no title
-  search: page through with `cursor` and match titles yourself. Narrow with `list_artifacts(tag=[…])` (several = all of
-  them), or `list_artifacts(folder_id=…)`. Check `list_folders` too.
+  search: page through with `cursor` and match titles yourself. Narrow with
+  `list_artifacts(tag=[…])` (several = all of them) or
+  `list_artifacts(folder_id=…)`.
 - **It's the same thing** if you made or opened it in this conversation, the
   user says update/fix/redo/"my deck", the title or slug matches (ignoring
   case, dates, "v2"), or it serves the same purpose for the same audience.
   Then publish a new version: `publish_artifact(artifact_id=…, content=…)`.
   Same URL; don't pass `kind`.
 - **Unsure? Ask once**: "Update *Q3 report* or make a new one?"
-- Before editing something you didn't make in this session,
-  `download_version(artifact_id)` first, so you don't overwrite someone's
-  newer work.
+- Before editing something you didn't make in this session, call
+  `download_version(artifact_id)`, so you don't overwrite newer work.
 
-Heuristics and pagination: [reference/organising.md](reference/organising.md).
+More: [reference/organising.md](reference/organising.md).
 
 ## 2. Every publish is complete
 
@@ -62,8 +59,7 @@ Heuristics and pagination: [reference/organising.md](reference/organising.md).
   version they're ignored (rename: §6).
 - **Description**: one paragraph, at most 500 characters:
   `publish_artifact(description=…)` on the first publish,
-  `update_artifact(artifact_id, description=…)` later. Also put it in the
-  page's `<meta name="description">`.
+  `update_artifact(artifact_id, description=…)` later.
 - **Tags**: `list_tags` first; reuse 1–3 that fit. Create a name only when
   none fits, by passing it in `publish_artifact(tags=[…])`. A new version only
   **adds** tags; `tag_artifact(remove=[…])` takes them off.
@@ -73,50 +69,51 @@ Heuristics and pagination: [reference/organising.md](reference/organising.md).
   agrees that the folder's people may read it, and that it goes public if the
   folder is published to a site.
 
-Shapes (html, jsx, vite), JSX errors and limits:
+Shapes, JSX errors, limits:
 [reference/publishing.md](reference/publishing.md).
 
 ## 3. Organise unasked
 
-The user shouldn't have to tidy up after you.
-
 - Put new work in an existing folder that fits. When two or more related
   artifacts exist, `create_folder` and `move_artifact` the earlier ones in.
-  Never leave the root cluttered.
 - **Except into a folder published to a site.** With "publish new items" on,
   a page moved in, or set to `inherit`, goes to a public address with no
   prompt. No tool shows that setting: `list_site` lists only pages already up.
   Unless `may_enable_site` is false, move with
   `folder_sharing="keep_private"`, which keeps it off, or get an explicit yes
   first. The same goes for `share_with_team(folder_id=…)`.
-- **Tags as well as folders.** Do the tags for real. If `create_folder`
-  answers `QUOTA_EXCEEDED` (the plan's folder cap: 25 on Free), tags are the
-  organising tool: say so once.
-- **Team workspaces**: with drafts on (a server setting) and no `folder_id`
-  or `visibility`, a new artifact lands in your Drafts, which only you can see
-  (`visibility: "private"`); `share_with_team` shows it to the team. With
-  drafts off, it lands in your reserved folder, which the whole team can read.
-  A team `folder_id` skips Drafts: the whole team can read it. Never move or
-  edit other members' items. Details:
+- If `create_folder` answers `QUOTA_EXCEEDED` (the plan's folder cap: 25 on
+  Free), organise with tags and say so once.
+- **Teams**: a new page with no `folder_id` or `visibility` lands in your
+  Drafts, which only you can see (the result says `visibility: "private"`).
+  `share_with_team(artifact_id)` shows it to the whole team; a team
+  `folder_id` or `visibility="workspace"` does so at once. Never move or edit
+  other members' items. Details:
   [reference/organising.md](reference/organising.md#team-workspaces).
-- Always say where things went.
+- **If the result has `requested_owner_id`**, you aimed at a workspace inside
+  the team and the page is in your Drafts. Never call or offer
+  `share_with_team`: the whole team would see it. If the user wants everyone
+  in that workspace to open it, publish again with
+  `owner_id=<requested_owner_id>` and `visibility="workspace"`; the first page
+  stays in Drafts. If they already asked for that, pass both on the first
+  publish (`list_workspaces` has the id).
 
-## 4. Versions: draft or live
+## 4. Versions: unreleased or live
 
-- Read `releases_on_publish` from `list_orgs`; don't assume it from a plan
-  name. `true`: a publish is live at once. `false`: it's a **draft**; check it
-  with `get_preview_url(artifact_id, version_id)`, using the publish's
-  `version_id` (expires in **60 seconds**: open it now, never send
-  it), then `release_version`.
-- Leave drafts while iterating. Release when the user says publish, ship or
-  go live. `release=True` on the publish only when they've already approved
-  the result.
+- Read `releases_on_publish` from `list_orgs`, not from a plan name. `true`: a
+  publish is live at once. `false`: viewers don't see the version yet; check
+  it with `get_preview_url(artifact_id, version_id)` (expires in **60
+  seconds**: open it now, never send it), then `release_version`.
+- This isn't Drafts (§3), which is about who can open the page. Releasing
+  doesn't share it, and `share_with_team` doesn't release it.
+- Leave versions unreleased while iterating. Release when the user says
+  publish, ship or go live; `release=True` only when they've approved the
+  result.
 - **Describe each version** in your message ("v3: new pricing table, fixed
-  footer links"). There's no per-version note field; check the schema before
-  claiming you recorded one.
+  footer links"). There's no per-version note field, so don't claim one.
 - **Roll back, don't re-upload**: `rollback(artifact_id)` goes one step back;
   `list_versions` gives ids for `to_version_id`. Free keeps one previous
-  version; paid plans keep full history.
+  version; paid plans keep all.
 
 Details: [reference/versions.md](reference/versions.md).
 
@@ -129,20 +126,18 @@ ask once (just them, specific people, or the public) and default to just them.
 - **On Free**, `share` and `share_folder` are refused (`QUOTA_EXCEEDED`):
   sharing means "Anyone with the link", which the user turns on in the app.
   Existing shares keep working.
-
-- **People** (paid plans): `share(artifact_id, email=…)`, view only. Comment or edit roles
-  are set in the app.
-- **A team workspace**: `share(artifact_id, org_id=…)` from `list_orgs`.
-  "My team" is ambiguous: ask named people or the whole workspace.
-- **Anyone with the link**: the owner's Share dialog only. No tool, by
-  design; never claim you turned it on.
+- **People** (paid plans): `share(artifact_id, email=…)`, view only, drafts
+  included. Comment or edit roles are set in the app.
+- **A team**: its own draft goes through `share_with_team` (§3), never
+  `share(org_id=…)`, which is refused there. `share(artifact_id, org_id=…)` is
+  for a page another owner owns, e.g. a personal page shown to a team. "My
+  team" is ambiguous: ask named people or everyone.
+- **Anyone with the link**: the owner's Share dialog only. No tool does it;
+  never claim you did.
 - **The public**: a site mount (§6). Ask first, `plan_mount` first.
-- **Revoke** with `revoke_share(artifact_id, share_id)` when asked.
+- **Revoke**: `revoke_share(artifact_id, share_id)`.
 - **Folders** (paid plans): `share_folder(folder_id, email=…)` grants view of
-  what in the folder inherits, including what is moved in later with
-  `folder_sharing="inherit"`. A page published with `folder_id` is
-  `keep_private`, so the share does not reach it, before or after, until you
-  pass `folder_sharing="inherit"` with the user's agreement (§2).
+  what in the folder inherits, now and later, never a `keep_private` page (§2).
   `revoke_folder_share(folder_id, share_id)` takes it back.
 
 Details: [reference/sharing.md](reference/sharing.md).
@@ -150,18 +145,24 @@ Details: [reference/sharing.md](reference/sharing.md).
 ## 6. Moving, renaming, sites
 
 - **Rename** with `update_artifact(artifact_id, title=…, slug=…)`: no
-  version, same URL. `get_artifact` only reads and refuses `title` and `slug`.
+  version, same URL.
 - **Move into a folder** with `move_artifact(artifact_id, folder_id=…)`; a
   shared folder asks for `folder_sharing`; a folder published to a site can
   make it public, so ask first (§3). Never re-publish to rename or move.
 - **Sites**: check `may_enable_site` in `list_orgs` (false → stop at the one
-  link). Read `site.audience` from `list_site`; `public` means the internet.
-  `plan_mount(artifact_id, path)` → show the URL, audience, conflicts and
+  link). `plan_mount(artifact_id, path)` → show URL, audience, conflicts,
   broken links → explicit yes → `mount_artifact`. "Put it up" isn't consent.
-- **Move a route**: `plan_move_route(from_path, to_path)` first, then
-  `move_route`; keep the 301 it leaves. `unmount(path)` makes it private again.
+- **Who can read a page** is its route's `audience` (`list_site`) or a plan's
+  `exposure.audience`; `public` means the internet. `site.audience` is only
+  the root's rule. Never infer it from the account type.
+- A page in Drafts can't be mounted (`PRIVATE_NOT_MOUNTABLE`): show it to the
+  team or workspace first (§3).
+- **Move a route**: `plan_move_route(from_path, to_path)`, then `move_route`;
+  keep the 301. **A move can make a page public** (`exposure.makes_public`):
+  get an explicit yes, as for a mount. `unmount(path)` stops only that path;
+  shares and other routes stay.
 
-Sites, the index, custom domains and relative links:
+Custom domains, the index, relative links:
 [reference/sites.md](reference/sites.md).
 
 ## 7. Multi-page sites and built directories
@@ -172,15 +173,15 @@ Sites, the index, custom domains and relative links:
 - **Relative links only**: `about/`, `./style.css`, Vite `base: './'`. A
   root-absolute `/about` is a publish warning but refuses the mount
   (`ABSOLUTE_ASSET_PATH`). Give page URLs with the trailing slash.
-- Check before you go live: `pl4m check <dir> --path /docs/` (or
+- Check first: `pl4m check <dir> --path /docs/` (or
   `check_site_links` for the live site). Incomplete is not a pass.
-- The flow: pull → edit → preview → check → compare → publish → confirm →
-  mount. [reference/site-workspace.md](reference/site-workspace.md).
+- The flow: pull, edit, preview, check, compare, publish, confirm, mount.
+  [reference/site-workspace.md](reference/site-workspace.md).
 
 ## Errors and storage
 
 Every result has `ok`; on failure `errors[]` has a `code`, location and
-`hint`: fix the input and call again rather than asking the user. Don't loop
+`hint`: fix the input and call again. Don't loop
 on `RATE_LIMITED` or retry `QUOTA_EXCEEDED`. Full table:
 [reference/errors.md](reference/errors.md). Pages that save data
 (`window.storage`, `claude.use("db")`):

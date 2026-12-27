@@ -1,6 +1,6 @@
-# Versions: draft vs release, editing, rollback
+# Versions: unreleased or live, editing, rollback
 
-## Draft or live: read it, don't assume it
+## Unreleased or live: read it, don't assume it
 
 Call `list_orgs` once. For each owner it reports `releases_on_publish`,
 `may_claim_handle` and `may_enable_site`. Decide from the flags, not from a
@@ -9,16 +9,20 @@ plan name.
 - **`releases_on_publish: true`** (today: Free and Standard): a publish goes
   live immediately. Every publish to a mounted artifact **is** a release, so
   check before you publish.
-- **`releases_on_publish: false`** (today: Pro and Team): a publish is a
-  **draft**; viewers keep the old version. Check it with
+- **`releases_on_publish: false`** (today: Pro and Team): a publish is an
+  **unreleased version**; viewers keep the old one. Check it with
   `get_preview_url(artifact_id, version_id)`, with the `version_id` the
   publish returned (owner-only, expires in **60
   seconds**: open it now, never send it to anyone), then
   `release_version(artifact_id, version_id)`. Pass `release=True` on the
   publish only when the user has already approved what they're getting.
 
-While iterating ("try a darker header", "one more pass"), leave drafts. When
-the user says publish, ship, go live or send it, release.
+While iterating ("try a darker header", "one more pass"), leave versions
+unreleased. When the user says publish, ship, go live or send it, release.
+
+This is not the same as a page in a team's **Drafts**, which is about who can
+open it ([organising.md](organising.md#team-workspaces)). Releasing a version
+doesn't show a draft to the team, and `share_with_team` doesn't release one.
 
 ## Every publish is a version
 

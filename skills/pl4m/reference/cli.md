@@ -27,7 +27,7 @@ history, `ps`). Ask the user to paste it themselves. `pl4m logout` forgets it.
 | `pl4m release <id> [version-id]` | make a version live | `release_version` |
 | `pl4m rollback <id> [--to version-id]` | move the live pointer back | `rollback` |
 | `pl4m site ls [--owner ID]` | what is on the site, and where | `list_site` |
-| `pl4m site mount <id> <path>` | **mount at a public URL** (has no dry run: call `plan_mount` first, then ask) | `mount_artifact` |
+| `pl4m site mount <id> <path>` | **mount on the site, often a public URL** (has no dry run: call `plan_mount` first, then ask) | `mount_artifact` |
 | `pl4m site open <handle>` | print a URL that opens a site | `create_site_sign_in_url` |
 | `pl4m check [--owner ID]` / `pl4m check <dir> --path /docs/` | link check, live or as if `<dir>` were mounted; exit 1 on a finding **or** an incomplete check | `check_site_links` |
 
@@ -36,10 +36,15 @@ write service origin for one call.
 
 **No CLI command** for: unmount, move a route, the index, revoking a share,
 renaming, setting a description, listing, creating or sharing folders,
-versions listing, or the org list. Use the MCP tools (`unmount`,
+versions listing, the org or workspace list, or showing a draft to the team.
+Use the MCP tools (`unmount`,
 `plan_move_route`, `move_route`, `configure_index`, `revoke_share`, `update_artifact`,
 `list_folders`, `create_folder`, `share_folder`, `list_versions`,
-`list_orgs`).
+`list_orgs`, `list_workspaces`, `share_with_team`).
+
+Two lines in `pl4m --help` 0.2.0 are out of date. A new page in a team lands in
+your Drafts, not in your reserved folder. Unmounting stops one path; it doesn't
+make a shared page private.
 
 Preview binds `127.0.0.1` only; if its port is taken it exits. Pick another
 `--port`; never kill what holds it. Details:

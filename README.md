@@ -93,7 +93,8 @@ npx @pl4m/cli publish dist/
 | "Turn these notes into a slide deck and publish it" | A deck that opens in the browser, at a link you can present from |
 
 New pages are private until you share them. Until then, the link opens only for
-you or, in a Team workspace, for its members.
+you. In a Team, a new page your agent publishes lands in your Drafts, which only
+you can see.
 
 ## Skills
 

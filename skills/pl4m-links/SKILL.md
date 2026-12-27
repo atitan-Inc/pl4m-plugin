@@ -1,6 +1,6 @@
 ---
 name: pl4m-links
-description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Standard or Pro), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
+description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Standard, Pro or Team), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
 ---
 
 # Link pages with pl4m
@@ -58,12 +58,12 @@ button styles, layouts and custom CSS/JS, and
    `publish_artifact(content=<index.html>, title=<page.title>)`. Keep the
    returned `artifact_id` (write it into the working folder, e.g.
    `pl4m-links/.pl4m-artifact`, so a later edit republishes to the same
-   artifact). Where `list_orgs` reports `releases_on_publish: false`, it's a
-   draft: preview with `get_preview_url(artifact_id, version_id)` (the
+   artifact). Where `list_orgs` reports `releases_on_publish: false`, viewers
+   don't see it yet: preview with `get_preview_url(artifact_id, version_id)` (the
    publish's `version_id`), then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
-6. **Mounting on the site** follows the `pl4m` skill §4: read `list_orgs`
+6. **Mounting on the site** follows the `pl4m` skill §6: read `list_orgs`
    (if `may_enable_site` is false, **stop at the one link** — run
    `plan_mount` only to read `refusal.code` for why), then `plan_mount`,
    show the user the plan, and mount only after an explicit yes. The
@@ -92,7 +92,7 @@ public URL if it's mounted).
 ### When the page is already on the user's site
 
 If the page is mounted, or the user is editing several pages of their site,
-use the site workspace from the `pl4m` skill (§4):
+use the site workspace from the `pl4m` skill (§7):
 
 1. `pl4m pull --site` brings every mounted page into `./pl4m-site/<folder>/`
    and records the live version each came from in `pl4m.site.json`.

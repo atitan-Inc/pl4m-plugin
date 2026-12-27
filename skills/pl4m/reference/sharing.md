@@ -7,10 +7,10 @@ Every artifact has one link, `https://app.pl4m.com/a/<code>`. It's `url` in
 `rollback`; `?path=/about` on it opens a page inside. It carries no credential and doesn't expire: whoever opens it
 is checked at that moment. That's the URL to give the user.
 
-**Private is the default.** A fresh artifact is readable only by its owner
-(and, on an org owner, as that owner's rules allow; for who sees a new
-artifact in a team workspace, see
-[organising.md](organising.md#team-workspaces)).
+**Private is the default.** A fresh artifact is readable only by its owner.
+In a team it lands in your Drafts, which only you can see, unless the publish
+named a team folder or `visibility="workspace"`
+([organising.md](organising.md#team-workspaces)).
 
 ## Who to share with, and how
 
@@ -19,17 +19,18 @@ artifact in a team workspace, see
 with anyone who has the link instead."). On Free, sharing means "Anyone with
 the link", which the user turns on in the app's Share dialog: tell them
 where, and never claim you did it. Shares that already exist keep working and
-can still be revoked. The rows below for people, a team workspace and a
-folder need a paid plan.
+can still be revoked. The rows below that use `share` or
+`share_folder` need a paid plan.
 
 | The user means | Do |
 |---|---|
-| one or more named people | `share(artifact_id, email=…)` for each |
-| a Team workspace ("my team", meaning the org) | `list_orgs`, then `share(artifact_id, org_id=…)`: every member can read, including people who join later |
-| "my team" and it's unclear which | ask: named people, or the whole workspace? |
+| one or more named people, a teammate included | `share(artifact_id, email=…)` for each. It works on a draft too |
+| the whole team, and the page is the team's own | `share_with_team(artifact_id)`, for your own draft. If the publish returned `requested_owner_id`, don't: publish again into that workspace ([organising.md](organising.md#a-workspace-inside-a-team)). Never `share(org_id=…)` with the team that owns the page: it is refused, `SCOPE_CHANGE_REQUIRED` for a draft, `INVALID_STATE` for a page the team can already read |
+| a team, and another owner owns the page (e.g. a personal page) | `list_orgs`, then `share(artifact_id, org_id=…)`: every member can read, including people who join later |
+| "my team" and it's unclear which | ask: named people, or everyone in the team or workspace? |
 | "anyone with the link" | **no tool, on purpose.** The owner turns on general access (view or comment) in the app's Share dialog. Tell them where; never claim you did it |
 | "the public", "put it online", "on my site" | that's a **site mount**: [sites.md](sites.md). Ask first, dry-run first |
-| a whole folder | `share_folder(folder_id, email=…)` (or `user_id`, `org_id`): view only. It reaches what in the folder inherits its sharing, including what is moved in later with `folder_sharing="inherit"`. It never reaches a `keep_private` artifact, and a new page published with `publish_artifact(folder_id=…)` is `keep_private`, whether the folder was shared before or after; pass `folder_sharing="inherit"` (on the publish or with `move_artifact`) once the user agrees that the folder's people may read it, and that it goes public if the folder is published to a site ([organising.md](organising.md#folders)). `revoke_folder_share(folder_id, share_id)` takes it back. No email is sent for a folder share |
+| a whole folder | `share_folder(folder_id, email=…)` (or `user_id`, or `org_id` for a team that doesn't own the folder): view only. It reaches what in the folder inherits its sharing, including what is moved in later with `folder_sharing="inherit"`. It never reaches a `keep_private` artifact, and a new page published with `publish_artifact(folder_id=…)` is `keep_private`, whether the folder was shared before or after; pass `folder_sharing="inherit"` (on the publish or with `move_artifact`) once the user agrees that the folder's people may read it, and that it goes public if the folder is published to a site ([organising.md](organising.md#folders)). `revoke_folder_share(folder_id, share_id)` takes it back. No email is sent for a folder share |
 
 - `share(email=…)` to someone with no account becomes a pending invite
   (`pending: true`; the response looks the same either way, on purpose).

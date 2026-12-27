@@ -131,7 +131,7 @@ Neither writes anything. Both return:
 | `refusal` | the exact error envelope the real call would return |
 | `conflicts[]` | `{kind, path, blocking, message}`. `blocking: true` means the real call would be refused |
 | `route_changes[]` | `{change, path, to_path, artifact_id}`, with `change` one of `add`, `move`, `redirect_add`, `redirect_repoint`, `redirect_remove` |
-| `exposure` | `{audience, makes_public, message}`. A move returns it too, always with `makes_public: false` (one site, one audience) |
+| `exposure` | `{audience, makes_public, message}`: who can read the page at that path afterwards. **A move can return `makes_public: true` too**, when the page goes from a members-only part of a team site into a public section |
 | `broken_links[]` | links that work **now** and would **not** after, in every mounted page. Links that are already broken aren't repeated (that's what the link check is for) |
 | `link_check_complete`, `link_check_note` | `false` means `broken_links` is missing or cut short. **"Nothing listed" doesn't mean nothing breaks** |
 
@@ -156,12 +156,12 @@ Not blocking (it will happen, so say so before you go ahead):
 | `shadowed_by_deeper` | deeper routes keep their own subtrees under this one |
 | `site_not_serving` | no handle is claimed yet, so the site has no address and serves nothing. The mount still works |
 
-**What to show the user before a mount** (one short block, not the raw
-JSON):
+**What to show the user before a mount or a move** (one short block, not the
+raw JSON):
 
 1. the full URL (`site.url` + path), and **who can read it**:
    `exposure.makes_public: true` means anyone on the internet, with no
-   sign-in;
+   sign-in, and needs an explicit yes to exactly that;
 2. any blocking conflict and your proposed fix, or "no conflicts";
 3. each non-blocking conflict, in one line each;
 4. each broken link as `page → href`, or "no links break". Say
@@ -175,7 +175,8 @@ refusal. Don't retry blindly.
 repoints redirects that pointed at the old path. With
 `leave_redirect: false`, every link to the old path breaks, and
 `broken_links` lists them. Keep the redirect unless the user says nothing
-links there.
+links there. A move can also change who reads the page: check `exposure`, and
+treat `makes_public: true` like a public mount.
 
 ## 5. Linking between pages: relative only
 
