@@ -92,9 +92,9 @@ pl4m check [--owner ID]                  # the site as it is now
 pl4m check <dir> --path /docs/           # as if <dir> were mounted at /docs/
 ```
 
-MCP: `check_site_links(owner_id?, local_dir?, path?)`. `local_dir` and
-`path` go together, and `local_dir` works **over stdio only**. Over
-`app.pl4m.com/mcp`, check local files with the CLI.
+MCP: `check_site_links(owner_id?)` checks the live site. A local stdio
+server also takes `local_dir` and `path`, together, for local files; over
+`app.pl4m.com/mcp` they are refused, so check local files with the CLI.
 
 The check runs on the server and reads the site's pages from storage.
 Nothing is fetched from the internet, and nothing is published or mounted by
@@ -118,11 +118,12 @@ checking. Each finding has `page`, `file`, `line`, `column`, `href`,
   `limit`) shows what's left. Over the limit is `RATE_LIMITED` with a retry
   time. Don't loop on it: tell the user when checks are available again.
 
-## 4. Dry runs: `plan_mount` and `move_route(dry_run=true)`
+## 4. Dry runs: `plan_mount` and `plan_move_route`
 
 `plan_mount(artifact_id, path, owner_id?)` takes the same arguments as
-`mount_artifact`. `move_route(from_path, to_path, leave_redirect?,
-owner_id?, dry_run=true)` plans a move. Neither writes anything. Both return:
+`mount_artifact`. `plan_move_route(from_path, to_path, leave_redirect?,
+owner_id?)` takes the same arguments as `move_route` and plans a move.
+Neither writes anything. Both return:
 
 | field | read it as |
 |---|---|
@@ -130,7 +131,7 @@ owner_id?, dry_run=true)` plans a move. Neither writes anything. Both return:
 | `refusal` | the exact error envelope the real call would return |
 | `conflicts[]` | `{kind, path, blocking, message}`. `blocking: true` means the real call would be refused |
 | `route_changes[]` | `{change, path, to_path, artifact_id}`, with `change` one of `add`, `move`, `redirect_add`, `redirect_repoint`, `redirect_remove` |
-| `exposure` | `{audience, makes_public, message}`. A move returns it too, always with `makes_public: false` (one site, one audience) |
+| `exposure` | `{audience, makes_public, message}`: who can read the page at that path afterwards. **A move can return `makes_public: true` too**, when the page goes from a members-only part of a team site into a public section |
 | `broken_links[]` | links that work **now** and would **not** after, in every mounted page. Links that are already broken aren't repeated (that's what the link check is for) |
 | `link_check_complete`, `link_check_note` | `false` means `broken_links` is missing or cut short. **"Nothing listed" doesn't mean nothing breaks** |
 
@@ -155,12 +156,12 @@ Not blocking (it will happen, so say so before you go ahead):
 | `shadowed_by_deeper` | deeper routes keep their own subtrees under this one |
 | `site_not_serving` | no handle is claimed yet, so the site has no address and serves nothing. The mount still works |
 
-**What to show the user before a mount** (one short block, not the raw
-JSON):
+**What to show the user before a mount or a move** (one short block, not the
+raw JSON):
 
 1. the full URL (`site.url` + path), and **who can read it**:
    `exposure.makes_public: true` means anyone on the internet, with no
-   sign-in;
+   sign-in, and needs an explicit yes to exactly that;
 2. any blocking conflict and your proposed fix, or "no conflicts";
 3. each non-blocking conflict, in one line each;
 4. each broken link as `page → href`, or "no links break". Say
@@ -174,7 +175,8 @@ refusal. Don't retry blindly.
 repoints redirects that pointed at the old path. With
 `leave_redirect: false`, every link to the old path breaks, and
 `broken_links` lists them. Keep the redirect unless the user says nothing
-links there.
+links there. A move can also change who reads the page: check `exposure`, and
+treat `makes_public: true` like a public mount.
 
 ## 5. Linking between pages: relative only
 

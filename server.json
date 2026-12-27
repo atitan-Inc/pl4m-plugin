@@ -3,7 +3,7 @@
   "name": "io.github.atitan-Inc/pl4m",
   "title": "Platform (pl4m)",
   "description": "Give agent-built pages, apps and dashboards one lasting link, with versions and sharing.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://pl4m.com",
   "repository": {
     "url": "https://github.com/atitan-Inc/pl4m-plugin",

@@ -30,18 +30,17 @@ carry.
 
 | Argument | On the publish that creates the artifact | On a new version (`artifact_id` passed) |
 |---|---|---|
-| `title`, `slug` | set | **ignored**: rename with `get_artifact(artifact_id, title=…, slug=…)` |
+| `title`, `slug`, `description` | set (`description`: one paragraph, at most 500 characters) | **ignored**: change them with `update_artifact(artifact_id, title=…, description=…, slug=…)` |
 | `tags` (up to 20 names) | attached; unknown names are created | **added** to what it has; never removed (`tag_artifact(remove=…)` does that) |
-| `release` | `True` skips the draft where `releases_on_publish` is false | same |
+| `release` | `True` makes it live at once where `releases_on_publish` is false | same |
 | `kind` | optional override | don't pass it |
-| description | **not an MCP argument yet** (when available, as `publish_artifact(description=…)`); the REST API has it, the connector and CLI don't | |
+| `owner_id`, `visibility` | which owner, and in a team who sees it: your Drafts by default, everyone with `visibility="workspace"` ([organising.md](organising.md#team-workspaces)) | don't pass `visibility`: a new version never changes who sees the page |
+| `folder_id` | files it in that folder (`list_folders`). A new artifact is `keep_private` in any folder, so the folder's shares do not reach it, whether made before or after; pass `folder_sharing="inherit"` once the user agrees. In a folder published to a site with "publish new items" on, `inherit` also puts it at a public address | files it there; `move_artifact` does the same on its own |
 
 A title says what the thing is: "Q3 board update", "Acme proposal v2". Never
-`index.html`, `Untitled`, a file name or a slug. Until the description field
-is reachable, write the one-liner into the page's
-`<meta name="description" content="…">` (it's what link previews read) and
-tell the user, once, that the artifact's own description can't be set from
-here yet.
+`index.html`, `Untitled`, a file name or a slug. Set the artifact's
+`description`, and write the same line into the page's
+`<meta name="description" content="…">` (it's what link previews read).
 
 ## Links inside the page: relative from the first draft
 
@@ -59,7 +58,11 @@ because a remote server can't read your disk. For a built directory:
 ```sh
 pl4m publish dist/ --title "Docs site" --tag docs   # new artifact
 pl4m publish dist/ <artifact-id>                    # new version of an existing one
+pl4m publish dist/ --owner <team>/<slug> --team     # new, in a workspace inside a team
 ```
+
+Use the last one only when the user asked for it: everyone in that workspace
+can open the page at once. On a team, the first one lands in your Drafts.
 
 `npx @pl4m/cli` if `pl4m` isn't installed; sign in once with
 `pl4m login --token` (reads stdin: the user pastes it, never on a command

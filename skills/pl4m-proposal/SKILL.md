@@ -49,9 +49,22 @@ Three rules before the templates:
 ## Sharing is the point
 
 These pages are for other people: publish private, then walk the user
-through the `pl4m` skill's sharing — `share(email=…)` per reader or
-`share(org_id=…)` for the workspace; comment access is set in the app's
-Share dialog. Publishing to a team workspace keeps it `org_members`;
-**never mount a team page on a public site without the explicit yes**.
+through the `pl4m` skill's sharing (§3, §5):
+
+- **Named readers**: `share(email=…)` for each one, a teammate included.
+  Comment access is set in the app's Share dialog.
+- **The whole team**: a page published to a team is a private draft in your
+  Drafts, which only you can see. `share_with_team(artifact_id)` shows it to
+  everyone in the team, never `share(org_id=…)`, which is refused for the
+  team's own page. If the publish returned `requested_owner_id`, don't use
+  `share_with_team`: publish again with that `owner_id` and
+  `visibility="workspace"`, once the user agrees that everyone in that
+  workspace may open it.
+- **A personal page for a team**: `share(org_id=…)`.
+- **On Free**, `share` is refused: sharing there means "Anyone with the
+  link", which the user turns on in the app's Share dialog. Tell them that
+  anyone with the link can open it, and let them decide.
+
+**Never put a team page on a public part of a site without the explicit yes.**
 Print CSS makes the PDF the meeting handout. Update the same artifact
 (same URL) as decisions land — the decision log is why.

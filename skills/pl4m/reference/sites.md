@@ -1,6 +1,8 @@
 # Sites: the public address
 
-Mounting on a site is the one step that can put a page on the open internet.
+A site is the only way a page reaches the open internet, and there are two
+ways onto one: mounting the page, or filing it into a folder published to the
+site with "publish new items" on ([organising.md](organising.md#folders)).
 The flow in detail (pull, preview, check, dry runs, every conflict kind) is
 [site-workspace.md](site-workspace.md); this page is the model.
 
@@ -18,48 +20,78 @@ one link**. To find out why, run `plan_mount` (it writes nothing) and read
 - `QUOTA_EXCEEDED`, or anything else: the plan has no site. Tell the user
   that a public site address needs Standard or higher.
 
-Don't use `tier` from `list_orgs` for this: it never says `unverified`, so a
+Don't guess it from the plan name: a plan never says `unverified`, so a
 user with an unconfirmed email would be told to pay. Don't call
 `mount_artifact` to find out either.
 
-## Who can read it: `site.audience`
+## Who can read a page: its route's `audience`
 
-Read it from `list_site` or `get_site_manifest` every time; don't infer it:
+Read it every time from the route's `audience` (`list_site`,
+`get_site_manifest`), or from `exposure.audience` in a plan. Never infer it
+from the account type:
 
-- `public`: anyone on the internet, no sign-in. Every personal site, and a
-  team workspace's site once its owners or admins have made it public.
-- `org_members`: the workspace's members only. A team workspace's site is
-  members-only unless it's been made public.
+- `public`: anyone on the internet, no sign-in.
+- `org_members`: only the members of the workspace the page belongs to.
+
+`site.audience` is only the rule for the site's **root**. A section can be
+public on a site whose root is members-only, and the reverse. A personal site
+is always `public`.
+
+## Team sites: one site, a section per workspace
 
 Teams (orgs) come from a paid **Team checkout in the app**; no tool creates
-one. `list_orgs` lists those the user belongs to, and `owner_id` on the site
-tools picks one. On an org site, a plain member may only mount under
-`/u/<their-handle>/`. The rest of the site is for owners and admins.
+one. `list_orgs` lists those the user belongs to, `list_workspaces(team_id=…)`
+lists the workspaces inside one, and `owner_id` on the site tools picks one.
+
+- **A team has one site.** Each workspace has the section `/<slug>/` on it. A
+  workspace's `owner_id` on the site tools means the team's site.
+- The root and each section are members-only unless the team's owners or
+  admins make them public. **A page is public only when its path's rule and
+  its workspace's rule are both public.**
+- **`path` is always the full site path**: `/design/about/`, never `/about/`.
+  Nothing is prefixed for you, and a path outside the section is refused.
+  With a workspace's `owner_id`, `site.section.base_path` (`list_site`) gives
+  the prefix.
+- A plain member may only mount under `/u/<their-handle>/`. The rest is for
+  owners and admins.
 
 ## Mount, unmount, move
 
-- **`mount_artifact(artifact_id, path)` puts a page on the site.** On a
-  `public` site that means the open internet. **Run `plan_mount` with the
-  same arguments first**, show the user the result (full URL, who can read
-  it, conflicts, links that break), and **mount only after an explicit
-  yes.** "Put it up" or "deploy it" isn't consent to a public URL.
+- **`mount_artifact(artifact_id, path)` puts a page on the site.** Where the
+  plan's `exposure.audience` is `public`, that means the open internet.
+  **Run `plan_mount` with the same arguments first**, show the user the
+  result (full URL, who can read it, conflicts, links that break), and
+  **mount only after an explicit yes.** "Put it up" or "deploy it" isn't consent to a public URL.
 - A path is a **tree** with the trailing slash added (`/work` means `/work/`
   and everything under it), and the **longest prefix wins**.
 - A site serves **live** versions only. Where `releases_on_publish` is
   false, `release_version` before mounting (`INVALID_STATE` otherwise).
+- **A page in Drafts can't be mounted** (`PRIVATE_NOT_MOUNTABLE`). With the
+  user's OK, `share_with_team` first; or, when its publish returned
+  `requested_owner_id`, publish again into that workspace
+  ([organising.md](organising.md#a-workspace-inside-a-team)) and mount the
+  new page. Releasing a version doesn't take a page out of Drafts.
 - Mount refusals: `QUOTA_EXCEEDED` (no site on this plan: stop at the one
   link), `EMAIL_UNVERIFIED` (the user confirms their email),
   `ABSOLUTE_ASSET_PATH` (a root-absolute `src`/`href`, below),
   `MOUNT_CHECK_INCOMPLETE` (the pre-mount scan couldn't finish: a refusal,
   not a pass, so make the artifact smaller), `FORBIDDEN` (on an org site the
-  hint names the rule), `INVALID_STATE` (no live version).
-- `unmount(path)` makes the page private again. The artifact and its one
-  link are untouched.
+  hint names the rule), `INVALID_STATE` (no live version),
+  `PRIVATE_NOT_MOUNTABLE` (a draft, above).
+- `unmount(path)` stops that path, and nothing else. The page's shares, its
+  general access and any other route it has stay as they are, so don't tell
+  the user it is private again without checking those (`access_state` in
+  `get_artifact`).
 - `move_route(from_path, to_path)` leaves a **301** at the old path by
-  default. Keep it unless nothing links there. **Run it with
-  `dry_run=true` first** and show the result.
-- Renaming an artifact (`get_artifact(title=…)`) never changes its site
-  path; moving its route never changes its title. Neither needs a republish.
+  default. Keep it unless nothing links there. **Run
+  `plan_move_route(from_path, to_path)` first** and show the result.
+  **A move can make a page public**: from a members-only part of a team site
+  into a public section, the plan says `exposure.makes_public: true`. Treat it
+  like a public mount: explicit yes first.
+- Renaming an artifact (`update_artifact(artifact_id, title=…)`) never
+  changes a path it is mounted at; moving its route never changes its title.
+  Neither needs a republish. (Its `slug` is its path only inside a folder
+  published to a site: changing it there takes the old path down.)
 
 ## The built-in index
 
@@ -71,9 +103,13 @@ the index's path always wins. More: [site-workspace.md](site-workspace.md#6-inde
 
 ## Addresses
 
-- `get_site_url(handle)`: on a public site `token` is null. A members-only
-  site gets a 5-minute sign-in URL in `url`. Give people `site_url`, never
-  `url`.
+- A site's address is `site.url` from `list_site`.
+  `create_site_sign_in_url(handle, path=…)` makes a link that opens it at
+  `path`, a full site path such as `/legal/brief/` (default `/`). On a site
+  with no members-only part, `url` is the plain address and nothing is
+  created. Otherwise a member gets a 5-minute sign-in link in `url`, and
+  anyone who has it can open the site as the user. Give people `site_url`,
+  never `url`.
 - **Custom domains** exist (`get_site_manifest` lists them under
   `hostnames`). **No tool or CLI command adds one**: it's a setting in the
   user's Platform account.
@@ -132,7 +168,8 @@ It needs the CLI ([cli.md](cli.md)).
    `releases_on_publish` is true, publishing a mounted artifact **is** a
    release, so step 4 comes first.
 6. **Confirm, then mount, move or release.** `plan_mount` for a first mount,
-   `move_route(dry_run=true)` for a move: show the result, wait for a yes.
+   `plan_move_route` for a move: show the result and who can read the page
+   there, wait for a yes.
    For a page **already mounted**, a new version needs only step 4's check,
    plus the user's OK where it goes live immediately. After any real mount,
    move, release or rollback, run `pl4m check` once more.
@@ -142,4 +179,4 @@ audience (`exposure.makes_public: true` means **anyone on the internet**, in
 those words), each conflict with your fix, and each broken link (or "not
 fully checked" when `link_check_complete` is false, never "no links break").
 Then ask. Every field and conflict kind:
-[site-workspace.md](site-workspace.md#4-dry-runs-plan_mount-and-move_routedry_runtrue).
+[site-workspace.md](site-workspace.md#4-dry-runs-plan_mount-and-plan_move_route).
