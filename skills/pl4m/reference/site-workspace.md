@@ -65,8 +65,8 @@ pl4m preview [--dir DIR] [--port 4321] [--runtime-origin URL]
 - The bar is at `http://127.0.0.1:4321/` and the pages are on port+1
   (`:4322`). stdout is the bar's URL. **Give the user that URL.** The process
   runs until Ctrl-C, so start it in the background.
-- **The routing is the serve Worker's own code**, so local routing matches
-  the site: mounts, the no-slash spelling of a mount, `index.html`, the SPA
+- **The preview routes the way the live site does**, so local routing matches
+  it: mounts, the no-slash spelling of a mount, `index.html`, the SPA
   fallback inside a mount, the owner's `/404` page, the built-in index,
   redirects, reserved prefixes, and every header, CSP included. A route
   serves **its folder as it is on disk**, so edits show on reload.
