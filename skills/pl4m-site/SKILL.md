@@ -59,7 +59,7 @@ The nav marks the current page `aria-current="page"` and its section
 
 ## Two serving facts to design around
 
-Read from the pl4m serve Worker (`workers/serve/src/site.ts`, `serve.ts`):
+How Platform serves a mounted site:
 
 1. **Inside a mount, an unknown extensionless path is served the mount's
    `index.html` with status 200** (the fallback for client-side routes).

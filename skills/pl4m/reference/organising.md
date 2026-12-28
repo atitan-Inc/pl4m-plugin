@@ -179,8 +179,7 @@ ask them or an admin.
 
 ## Tool status
 
-Read from pl4m-app `65919ed5` (`services/api/src/pl4m_api/mcp/tools.py`); the
-machine-readable list is `tools/mcp-tools.json` in the plugin repo.
+The machine-readable list is `tools/mcp-tools.json` in the plugin repo.
 
 | Need | Tool |
 |---|---|

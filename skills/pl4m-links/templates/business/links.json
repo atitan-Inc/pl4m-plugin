@@ -1,18 +1,18 @@
 {
   "version": 1,
   "page": {
-    "title": "Northside Bakery",
-    "description": "Sourdough, pastries and coffee in Portland. Hours, directions, pre-orders and catering.",
+    "title": "Tumblefern Bakery",
+    "description": "Sourdough, pastries and coffee in Maple Hollow. Hours, directions, pre-orders and catering.",
     "favicon": "🥐"
   },
   "profile": {
-    "name": "Northside Bakery",
+    "name": "Tumblefern Bakery",
     "tagline": "Sourdough & coffee since 2014",
-    "location": "Portland, OR",
+    "location": "Maple Hollow, OR",
     "bio": "Naturally leavened bread, baked every morning. Pre-order for pickup, or book us for your event.",
     "avatar": {
-      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzgzNTBmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9Ijc0IiBmaWxsPSIjZmZmZmZmIj5OQjwvdGV4dD48L3N2Zz4=",
-      "alt": "Northside Bakery logo"
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzgzNTBmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSI1MCUiIHk9IjU0JSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9Ijc0IiBmaWxsPSIjZmZmZmZmIj5UQjwvdGV4dD48L3N2Zz4=",
+      "alt": "Tumblefern Bakery logo"
     }
   },
   "socials": [
@@ -72,7 +72,7 @@
           "id": "catering",
           "label": "Book catering",
           "description": "Weddings, offices, parties",
-          "url": "https://cal.example.com/northside/catering"
+          "url": "https://cal.example.com/tumblefern/catering"
         }
       ]
     },
@@ -104,8 +104,8 @@
           "type": "map",
           "id": "directions",
           "title": "Find us",
-          "address": "1234 N Example St\nPortland, OR 97217",
-          "query": "Northside Bakery Portland"
+          "address": "1234 N Example St\nMaple Hollow, OR",
+          "query": "Tumblefern Bakery Maple Hollow"
         }
       ]
     },
@@ -153,7 +153,7 @@
           "items": [
             {
               "q": "Do you have gluten-free options?",
-              "a": "We bake a gluten-free loaf on Saturdays. Our kitchen handles wheat, so it is not suitable for coeliacs."
+              "a": "We bake a gluten-free loaf on Saturdays. Our kitchen handles wheat, so it is not suitable for people with celiac disease."
             },
             {
               "q": "Can I order a custom cake?",
@@ -171,6 +171,6 @@
     }
   ],
   "footer": {
-    "text": "Northside Bakery · 1234 N Example St · (503) 555-0100"
+    "text": "Tumblefern Bakery · 1234 N Example St · (503) 555-0100"
   }
 }

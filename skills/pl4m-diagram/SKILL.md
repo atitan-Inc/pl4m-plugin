@@ -10,8 +10,9 @@ view time, nothing to break under pl4m's CSP. The foundation is
 `pl4m-style` (themes, tokens, checklists); default theme `terminal` for
 dev-facing diagrams, `paper` for everything else.
 `templates/example-diagram.html` (built from its `.src.html`) is the
-rendered reference: the same six-node pipeline in the clean voice and the
-rough.js hand-drawn one, both screenshot-checked.
+rendered reference: the same five-node picture of an online order
+reaching a kitchen, in the clean voice and the rough.js hand-drawn one,
+both screenshot-checked.
 
 ## Pick the diagram type from the question
 
@@ -28,7 +29,7 @@ not one mural.
    example uses columns at x = 85/315/535/755, rows at y = 138 ± 60).
    Flow left→right (or top→bottom for sequence/flowcharts), one direction
    only, no edge doubling back.
-2. **Shapes carry roles**: rounded rect = person/agent, rectangle =
+2. **Shapes carry roles**: rounded rect = person or their app, rectangle =
    service/process, cylinder = store, diamond = decision. Same role, same
    shape, every time.
 3. **Colour marks at most two roles** (e.g. entry point, failure path),
@@ -36,7 +37,7 @@ not one mural.
    `--color-warning`); the shape or label always repeats what colour says
    — never colour alone.
 4. **Edges**: one `<marker>` arrowhead per colour; label edges with what
-   flows (`bytes`, `version`), 12–13px, muted. Node labels ≥ 16px, real
+   flows (`order`, `total`), 12–13px, muted. Node labels ≥ 16px, real
    `<text>`.
 5. **A11y**: the `<svg>` gets `role="img"` + `<title>`/`<desc>` via
    `aria-labelledby`, and a one-line **text alternative** in prose under
