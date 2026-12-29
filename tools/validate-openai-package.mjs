@@ -54,6 +54,9 @@ export function validatePackage(root) {
   check(/^\d+\.\d+\.\d+$/.test(plugin.version ?? ""), "version is semver", plugin.version);
   check([...(plugin.description ?? "")].length <= 1024, "description <=1024 (submission-errors)", String([...(plugin.description ?? "")].length));
   check((plugin.author?.name ?? "").length <= 120 && (plugin.author?.email ?? "").length <= 320 && /^https:\/\//.test(plugin.author?.url ?? ""), "author fields within limits, https url");
+  // One contact address: the Claude manifest is the source, and openai/plugin.json must match it.
+  const contact = JSON.parse(readFileSync(new URL("../.claude-plugin/plugin.json", import.meta.url), "utf8")).author?.email;
+  check(!!contact && plugin.author?.email === contact, "author.email matches .claude-plugin/plugin.json", `${plugin.author?.email} / ${contact}`);
   check(!plugin.homepage || /^https:\/\//.test(plugin.homepage) && plugin.homepage.length <= 2048, "homepage https");
   check((plugin.keywords ?? []).length <= 25, "keywords <=25", String((plugin.keywords ?? []).length));
 
