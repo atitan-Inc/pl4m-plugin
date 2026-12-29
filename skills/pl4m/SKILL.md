@@ -183,9 +183,9 @@ Custom domains, the index, relative links:
 
 ## Errors and storage
 
-Every result has `ok`; on failure `errors[]` has a `code`, location and
-`hint`: fix the input and call again. Don't loop
-on `RATE_LIMITED` or retry `QUOTA_EXCEEDED`. Full table:
+Every result has `ok`; on failure `errors[]` has `code`, location, `hint`: fix
+and retry. Don't loop on `RATE_LIMITED` or retry `QUOTA_EXCEEDED`.
+`allow_url`: show the user, wait, retry once. Table:
 [reference/errors.md](reference/errors.md). Pages that save data
 (`window.storage`, `claude.use("db")`):
 [reference/storage.md](reference/storage.md).

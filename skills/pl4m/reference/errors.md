@@ -21,7 +21,7 @@ The size and rate limits themselves are in [publishing.md](publishing.md#limits)
 | `QUOTA_EXCEEDED` | a plan limit (account storage, artifact count, folder count) or a feature the plan lacks: mounting on a site or claiming a handle on Free ("may not publish to a site on the free tier"), a custom domain on Free or Standard, and on Free `share` ("Sharing with specific people needs a paid plan. On this plan you can share with anyone who has the link instead."), `share_folder` ("this account may not share folders on its plan") or `folder_sharing="inherit"` into a folder whose people could not already read the page | read the hint; the user frees space or upgrades. Not retryable. On a mount: stop at the one link. On a refused `share`: on Free, sharing means "Anyone with the link", which the user turns on in the app's Share dialog; ask them, never claim you did it |
 | `RATE_LIMITED` | the per-minute publish limit (30 per credential and per owner) or the hourly cap per owner; the message names which. From `check_site_links` / `pl4m check`: the owner's hourly link checks (`site.link_checks_per_hour`) are used up | per-minute: wait 60 s and retry once (the hint only says "wait a few seconds", and the `Retry-After` value doesn't reach MCP results). Hourly ("publishes an hour"): stop and tell the user; it resets within the hour. A link check: don't loop; `pl4m check` prints the wait, so tell the user when checks are back. A dry-run plan is never refused for it: it answers with `link_check_complete: false` instead |
 | `UNAUTHORIZED` | the connector isn't signed in, or its sign-in was revoked | ask the user to reconnect the `pl4m` server (`/mcp` in Claude Code) |
-| `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write` |
+| `FORBIDDEN` | the credential's role or scope doesn't allow it (one code for all denials) | ask for access. Retrying won't help. `unmount`/`move_route` need `sites:read` **and** `sites:write`. **First look for `allow_url` in the error**: it comes with this same code when the connection is only missing a permission, and then the user can allow it. See [a missing permission](#a-missing-permission) |
 | `NOT_FOUND` | no such thing **for this credential** (also the answer for someone else's) | check the id; for site paths, the hint lists the paths that exist |
 | `INVALID_STATE` | e.g. releasing a version that isn't `ready`, mounting with no live version, rolling back with nothing earlier, `share(org_id=…)` with the team that owns a page it can already read, `move_artifact` of a draft into a team folder | release first / publish a fix / no share is needed / `share_with_team(artifact_id, folder_id=…)` if the whole team may see it |
 | `SCOPE_CHANGE_REQUIRED` | `share(org_id=…)` or `share_folder(org_id=…)` named the team that owns the draft | for a page, `share_with_team(artifact_id)` once the user agrees that the whole team may see it. If its publish returned `requested_owner_id`, publish again with that `owner_id` and `visibility="workspace"` instead. For one teammate, `share(artifact_id, email=…)`. No tool shows a whole draft folder to the team; the app does |
@@ -72,3 +72,23 @@ so the version was stored but not made live, and nobody but the owner can read
 the artifact. Remove the offending link and publish again. If the match is
 wrong, the user takes it up with Platform support. Ordinary publishes are
 scanned too but only *recorded*: nothing is taken down without a Web Risk match.
+
+## A missing permission
+
+When a call needs a permission the connection doesn't have, the connector
+asks for it. Your client may open a sign-in to approve it by itself (it got a
+403 `insufficient_scope`). If not, the result has `ok: false`, code
+`FORBIDDEN`, a sentence saying what is missing, and an `allow_url`. Look for
+the `allow_url`, not the code: `FORBIDDEN` without one can't be allowed this
+way.
+
+- Show the user the link and say what it is for in one line. Once they say
+  they allowed it, make the same call once.
+- Don't reconnect the server for this, and don't ask for more than the call
+  needed.
+- If the result says the user said no, carry on without it and don't ask
+  again.
+- If it says their role can't do it, a workspace admin has to. A new
+  permission won't help.
+- If it says the app has asked too often in the last hour, wait and try
+  later. Don't send the user another link.
