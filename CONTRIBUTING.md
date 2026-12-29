@@ -26,6 +26,7 @@ claude plugin validate .                 # manifests, skills, MCP config
 npm install                              # dev-only: ajv, playwright-core
 npm run build-templates                  # links.json -> index.html for each template
 npm run validate                         # templates + fixtures, skill drift (tools, links, CLI), inlined-copy drift
+npm run check-emails                     # contact emails are on pl4m.site
 npm run build-examples                   # .src.html -> .html, site templates -> dist/
 npm run render-examples                  # every example under pl4m's CSP -> docs/examples/
 npm run screenshots                      # headless Chromium under pl4m's CSP -> docs/screenshots/
@@ -36,7 +37,7 @@ The plugin itself has no dependencies; `package.json` is only for these checks.
 `render-examples` and `screenshots` need a Chromium that Playwright can find, or
 `CHROMIUM=/path/to/chrome-headless-shell`. They rewrite the committed images, and
 small rendering differences are normal, so commit only the images your change
-affects. CI runs `npm run validate` only.
+affects. CI runs `npm run validate` and `npm run check-emails` only.
 
 ## How the pieces fit
 
@@ -54,7 +55,7 @@ affects. CI runs `npm run validate` only.
 ## Open a pull request
 
 1. Branch from `main` and make your change.
-2. Run `npm run validate` and `claude plugin validate .`.
+2. Run `npm run validate`, `npm run check-emails` and `claude plugin validate .`.
 3. Open a pull request against `main` with a
    [Conventional Commit](https://www.conventionalcommits.org) title, such as
    `fix(pl4m-links): escape link titles` or `docs: clarify the install steps`.

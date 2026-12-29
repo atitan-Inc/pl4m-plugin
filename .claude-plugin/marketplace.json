@@ -3,7 +3,7 @@
   "description": "Give your agent instantly deployable webpages. The pl4m MCP server, plus skills for pages, link-in-bio, decks, docs, reports, diagrams and art.",
   "owner": {
     "name": "aTitan Inc.",
-    "email": "info@atitan.tech",
+    "email": "info@pl4m.site",
     "url": "https://pl4m.com"
   },
   "plugins": [
