@@ -90,3 +90,5 @@ way.
   again.
 - If it says their role can't do it, a workspace admin has to. A new
   permission won't help.
+- If it says the app has asked too often in the last hour, wait and try
+  later. Don't send the user another link.
