@@ -4,7 +4,8 @@
   "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
   "mcpServers": {
     "pl4m": {
-      "httpUrl": "https://app.pl4m.com/mcp"
+      "type": "http",
+      "url": "https://app.pl4m.com/mcp"
     }
   }
 }
