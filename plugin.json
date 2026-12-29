@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pl4m",
+  "version": "0.5.1",
+  "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
+  "author": {
+    "name": "aTitan Inc.",
+    "email": "info@pl4m.site",
+    "url": "https://pl4m.com"
+  },
+  "homepage": "https://pl4m.com",
+  "repository": "https://github.com/atitan-Inc/pl4m-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pl4m",
+    "platform",
+    "publish",
+    "hosting",
+    "artifacts",
+    "mcp",
+    "link-in-bio"
+  ]
+}
