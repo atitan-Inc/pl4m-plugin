@@ -1,6 +1,7 @@
 # CI for the pl4m plugin. Every PR and every push to main runs `validate`
 # (`npm run validate`: Ajv and build.mjs must agree on every links.json
-# template and fixture). `ci-ok` is the one aggregate check to gate merges on.
+# template and fixture) and `npm run check-emails` (contact emails are on
+# pl4m.site). `ci-ok` is the one aggregate check to gate merges on.
 # Screenshots and example renders need a browser and are not run here.
 
 name: CI
@@ -31,6 +32,8 @@ jobs:
       - run: npm ci
 
       - run: npm run validate
+
+      - run: npm run check-emails
 
   # `if: always()` so it reports red (not skipped) when validate fails or is
   # cancelled.

@@ -9,7 +9,8 @@
     "screenshots": "node tools/screenshots.mjs",
     "build-examples": "node tools/build-examples.mjs",
     "render-examples": "node tools/render-examples.mjs",
-    "gallery": "node tools/gallery.mjs"
+    "gallery": "node tools/gallery.mjs",
+    "check-emails": "node tools/check-emails.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
