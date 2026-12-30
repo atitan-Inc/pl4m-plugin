@@ -1,0 +1,5 @@
+# Left out of the ClawHub package, which must stay under 4 MB.
+# The README shows the pictures in docs/gallery/.
+docs/*
+!docs/gallery/
+tools/

@@ -16,8 +16,10 @@
 2. **release-please opens a release PR.** On every push to `main`,
    `.github/workflows/release-please.yml` opens or updates one PR titled like
    `chore(main): release 0.6.0` (the next `feat:` after 0.5.1). It bumps
-   `.release-please-manifest.json`, `$.version` in `.claude-plugin/plugin.json`
-   and `.cursor-plugin/plugin.json`, and prepends to `CHANGELOG.md`. `server.json` is deliberately not bumped: its
+   `.release-please-manifest.json` and `$.version` in every plugin manifest
+   listed under `extra-files` in `release-please-config.json`, and prepends to
+   `CHANGELOG.md`. `npm run validate` fails if a manifest with a version is
+   missing from that list. `server.json` is deliberately not bumped: its
    version follows the live MCP server, not the plugin.
 3. **Merging that PR is the release.** release-please then creates the tag
    `vX.Y.Z` (no component prefix: `include-component-in-tag: false`) and the

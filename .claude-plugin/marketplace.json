@@ -1,6 +1,6 @@
 {
   "name": "pl4m",
-  "description": "Give your agent instantly deployable webpages. The pl4m MCP server, plus skills for pages, link-in-bio, decks, docs, reports, diagrams and art.",
+  "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
   "owner": {
     "name": "aTitan Inc.",
     "email": "info@pl4m.site",
@@ -11,7 +11,7 @@
       "name": "pl4m",
       "displayName": "Platform",
       "source": "./",
-      "description": "Give your agent instantly deployable webpages. The pl4m MCP server, plus skills for pages, link-in-bio, decks, docs, reports, diagrams and art.",
+      "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
       "category": "productivity",
       "tags": ["publishing", "hosting", "mcp"]
     }

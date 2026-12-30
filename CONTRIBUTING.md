@@ -12,9 +12,13 @@ Fixes and new ideas are welcome. For a security problem, follow
 | `.claude-plugin/marketplace.json` | The marketplace listing that `/plugin marketplace add` reads |
 | `.mcp.json` | The `pl4m` MCP server entry, `https://app.pl4m.com/mcp`. Claude Code loads it as part of the plugin; you don't copy it anywhere. You sign in with OAuth on first use, so no token or key lives in this repo or in your config |
 | `.cursor-plugin/plugin.json` | The Cursor plugin manifest. It loads `skills/` and `mcp.json`. Use it or a hand-written `~/.cursor/mcp.json` entry, never both |
-| `mcp.json` | The same server entry, for the Cursor plugin |
+| `plugin.json` | The [Agent Plugins](https://agent-plugins.org) manifest, which Hermes reads. Never add a `plugin.yaml` next to it: Hermes would read that instead and not load the server |
+| `mcp.json` | The same server entry, for Hermes and the Cursor plugin. Hermes needs its `$schema` and `type` |
+| `gemini-extension.json` | The Gemini CLI extension manifest, with the same server entry. Gemini CLI finds `skills/` by itself |
+| `orca-plugin.json` | The Orca plugin manifest, with the same server entry. Orca plugins cannot carry skills yet |
+| `.clawhubignore` | What to leave out of a ClawHub package. OpenClaw itself reads `.cursor-plugin/plugin.json` |
 | `server.json` | The MCP Registry listing for the same remote server. Not something you install |
-| `llms-install.md` | Install steps for Cline |
+| `llms-install.md` | Install steps for Cline and other agents |
 | `tools/` | The checks and build scripts below |
 | `docs/examples/`, `docs/screenshots/` | Rendered examples, written by the scripts below |
 | `docs/cli/` | Pictures for the [`@pl4m/cli`](https://www.npmjs.com/package/@pl4m/cli) page on npm |
@@ -25,7 +29,7 @@ Fixes and new ideas are welcome. For a security problem, follow
 claude plugin validate .                 # manifests, skills, MCP config
 npm install                              # dev-only: ajv, playwright-core
 npm run build-templates                  # links.json -> index.html for each template
-npm run validate                         # templates + fixtures, skill drift (tools, links, CLI), inlined-copy drift
+npm run validate                         # manifests, templates + fixtures, skill drift (tools, links, CLI), inlined-copy drift
 npm run check-emails                     # contact emails are on pl4m.site
 npm run build-examples                   # .src.html -> .html, site templates -> dist/
 npm run render-examples                  # every example under pl4m's CSP -> docs/examples/
@@ -41,6 +45,9 @@ affects. CI runs `npm run validate` and `npm run check-emails` only.
 
 ## How the pieces fit
 
+- **Manifests.** Each host reads its own file. `tools/check-manifests.mjs` (part
+  of `npm run validate`) keeps their name, version, description and server
+  address the same, and checks that a release bumps every version.
 - **Skills and the MCP server.** `tools/check-skills.mjs` (part of
   `npm run validate`) keeps every tool the skills cite in step with the MCP
   server.
