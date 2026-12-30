@@ -128,7 +128,7 @@ Neither writes anything. Both return:
 | field | read it as |
 |---|---|
 | `would_succeed` | whether the real call would work, as far as a read can tell. A change in between can still refuse it |
-| `address` | the full URL the page would have, the one to give people afterwards. Empty when the change would be refused or the site has no address |
+| `address` | the full URL the page would have, the one to give people afterwards |
 | `refusal` | the exact error envelope the real call would return |
 | `conflicts[]` | `{kind, path, blocking, message}`. `blocking: true` means the real call would be refused |
 | `route_changes[]` | `{change, path, to_path, artifact_id}`, with `change` one of `add`, `move`, `redirect_add`, `redirect_repoint`, `redirect_remove` |

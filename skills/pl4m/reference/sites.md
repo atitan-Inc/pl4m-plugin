@@ -105,16 +105,15 @@ the index's path always wins. More: [site-workspace.md](site-workspace.md#6-inde
 ## Addresses
 
 - A site's address is `site.address` from `list_site`: on the custom domain
-  once one is live and the front page is public, else on
-  `<handle>.pl4m.site`. Each entry in `routes[]` has its own `address`, the
-  full URL to give people for that page, by the same rule.
-  `site.url` is always the platform address.
+  once one is live and the front page is public, else on `<handle>.pl4m.site`.
+  Each entry in `routes[]` has its own `address`, the full URL to give people
+  for that page, by the same rule. `site.url` is always the platform address.
 - `create_site_sign_in_url(handle, path=…)` (`site.handle`) makes a link that
-  opens the site at `path`, a full site path such as `/legal/brief/`
-  (default `/`). On a site with no members-only part, `url` is the plain
-  address and nothing is created. Otherwise a member gets a 5-minute sign-in link in `url`, and
-  anyone who has it can open the site as the user. Give people `address`,
-  never `url`.
+  opens the site at `path`, a full site path such as `/legal/brief/` (default
+  `/`). On a site with no members-only part, `url` is the plain address and
+  nothing is created. Otherwise a member gets a 5-minute sign-in link in
+  `url`, and anyone who has it can open the site as the user. Give people
+  `address`, never `url`.
 - **Custom domains** need a plan that has them, and an owner or admin to
   change them. `list_domains` shows them. `add_domain(hostname=…)` returns the
   DNS records the user must add; then `check_domain(hostname=…)` looks again,
