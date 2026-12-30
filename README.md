@@ -177,6 +177,6 @@ Some things to know before you use it:
 - **Feeds.** One of them, `latest-post.mjs`, fetches the feed URL you give it.
   That is a network call to that third-party address.
 - **Emails.** Sharing a page with people sends them an email. Replying to a
-  comment emails the page's owner and the others in the thread.
+  comment sends an email too.
 - **Public pages.** Putting a page on a site can make it public to anyone on
   the internet.
