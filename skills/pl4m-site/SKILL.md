@@ -79,9 +79,11 @@ How Platform serves a mounted site:
 `sitemap.xml` lists every non-standalone page as an absolute URL under
 `site.json`'s `url` ([sitemaps.org](https://www.sitemaps.org/protocol.html):
 `<loc>` must be absolute, and a sitemap may only list URLs under its own
-folder). Set `url` from `list_site`'s `site.url` plus the mount path once
-the user has chosen one. Until then the example's `your-handle` placeholder
-is in the file: don't submit it anywhere.
+folder). Once the user has chosen a mount path, set `url` to `list_site`'s
+`site.address` plus that path, without doubling the slash; once the site is
+mounted, the route's own `address` is the full URL, path included. Until
+`url` is set, the example's `your-handle` placeholder is in the file: don't
+submit it anywhere.
 
 ## Publish, check, mount
 

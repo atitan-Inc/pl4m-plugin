@@ -72,8 +72,8 @@ button styles, layouts and custom CSS/JS, and
      index answers at `/` by default; a route mounted there wins over it, so
      to keep the index, use `/links` or move the index with
      `configure_index` (send every field).
-   - After mounting, set `page.url` to the public URL, rebuild, and
-     republish, so the canonical/og:url tags are right.
+   - After mounting, set `page.url` to the page's `address` in `list_site`,
+     rebuild, and republish, so the canonical/og:url tags are right.
 7. **Hand over**: print the public URL (or the one link if not mounted, which is
    always the case on Free), the
    artifact id, where `links.json` lives, and how to update ("tell me what to
@@ -120,8 +120,8 @@ Two different rules apply, and they don't conflict:
 - **Link blocks in `links.json` take absolute URLs only.** The schema allows
   `https:`, `http:`, `mailto:`, `tel:` and `sms:`, and refuses anything else
   — `javascript:` and relative paths included. So a link block that points
-  at a sibling page on the same site uses the page's full public URL
-  (`https://<handle>.pl4m.site/about/`, with the trailing slash) — which
+  at a sibling page on the same site uses that page's full
+  `address` from `list_site` (with the trailing slash) — which
   exists only once that page is **mounted**. Before the mount, leave the
   block out and add it after, rather than guessing the URL. Never use an
   artifact host (`<code>.pl4m.site`) or an `app.pl4m.com/a/<code>` link for
