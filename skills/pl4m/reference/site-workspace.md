@@ -128,6 +128,7 @@ Neither writes anything. Both return:
 | field | read it as |
 |---|---|
 | `would_succeed` | whether the real call would work, as far as a read can tell. A change in between can still refuse it |
+| `address` | the full URL the page would have, the one to give people afterwards. Empty when the change would be refused or the site has no address |
 | `refusal` | the exact error envelope the real call would return |
 | `conflicts[]` | `{kind, path, blocking, message}`. `blocking: true` means the real call would be refused |
 | `route_changes[]` | `{change, path, to_path, artifact_id}`, with `change` one of `add`, `move`, `redirect_add`, `redirect_repoint`, `redirect_remove` |
@@ -159,7 +160,7 @@ Not blocking (it will happen, so say so before you go ahead):
 **What to show the user before a mount or a move** (one short block, not the
 raw JSON):
 
-1. the full URL (`site.url` + path), and **who can read it**:
+1. the full URL (the plan's `address`), and **who can read it**:
    `exposure.makes_public: true` means anyone on the internet, with no
    sign-in, and needs an explicit yes to exactly that;
 2. any blocking conflict and your proposed fix, or "no conflicts";
