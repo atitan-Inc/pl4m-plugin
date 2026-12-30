@@ -83,12 +83,33 @@ Every client uses the same address: `https://app.pl4m.com/mcp`.
   **Streamable HTTP**, the address, **Save**, **Restart**, then **Authenticate**.
 - **Codex**: `codex mcp add pl4m --url https://app.pl4m.com/mcp`, then
   `codex mcp login pl4m`.
-- **Gemini CLI**: `gemini mcp add --transport http --scope user pl4m https://app.pl4m.com/mcp`,
-  then `/mcp auth pl4m` inside Gemini CLI.
+- **Gemini CLI**: `gemini extensions install https://github.com/atitan-Inc/pl4m-plugin`,
+  then `/mcp auth pl4m` inside Gemini CLI. Adds the skills too.
+- **Hermes**: `hermes plugins install atitan-Inc/pl4m-plugin --enable`, then
+  `hermes mcp login pl4m`. Adds the skills too.
+- **OpenClaw**: the first command adds the skills, the other two connect the
+  server and sign you in:
+  ```sh
+  openclaw plugins install pl4m --marketplace atitan-Inc/pl4m-plugin
+  openclaw mcp set pl4m '{"url":"https://app.pl4m.com/mcp","transport":"streamable-http","auth":"oauth"}'
+  openclaw mcp login pl4m
+  ```
+- **Factory Droid**: `droid plugin marketplace add https://github.com/atitan-Inc/pl4m-plugin`,
+  then `droid plugin install pl4m@pl4m-plugin` and `droid mcp auth pl4m`.
+  Installs the skills too.
+- **OpenCode**: `opencode mcp add pl4m --url https://app.pl4m.com/mcp --global`,
+  then `opencode mcp auth pl4m`.
+- **T3 Code** (documented, not run: this follows
+  [its docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md)):
+  add the server in **Settings**, **Tools**, or put this in
+  `~/.t3/userdata/settings.json`, then choose **Sign in** when T3 Code offers it:
+  ```json
+  { "mcpServers": { "pl4m": { "url": "https://app.pl4m.com/mcp" } } }
+  ```
 - **Anything else**: add a remote MCP server (Streamable HTTP, OAuth) at the
   address above. Cline steps are in [llms-install.md](llms-install.md).
 
-These connect the server only, apart from the Cursor plugin. The skills are plain
+Unless a line says it adds the skills, it connects the server only. The skills are plain
 Markdown, so any agent that reads instructions can use them: copy the folders
 from [`skills/`](skills/) into its skills or instructions directory.
 
@@ -144,4 +165,6 @@ Working on the plugin itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The plugin sends nothing anywhere by itself. It connects your agent to the
 `pl4m` MCP server, Platform's own service at `app.pl4m.com`, and Platform's
-terms and privacy policy apply to what you publish there.
+[terms](https://pl4m.com/terms) and [privacy policy](https://pl4m.com/privacy)
+apply to what you publish there. You need a Platform account. When you sign in,
+your agent's app stores the access token, not this plugin.
