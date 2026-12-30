@@ -17,6 +17,7 @@ Fixes and new ideas are welcome. For a security problem, follow
 | `gemini-extension.json` | The Gemini CLI extension manifest, with the same server entry. Gemini CLI finds `skills/` by itself |
 | `orca-plugin.json` | The Orca plugin manifest, with the same server entry. Orca plugins cannot carry skills yet |
 | `.clawhubignore` | What to leave out of a ClawHub package. OpenClaw itself reads `.cursor-plugin/plugin.json` |
+| `openai/` | The OpenAI plugin directory package: its manifest, `mcp.json` and the `get-started` skill. See [RELEASING.md](RELEASING.md#openai-plugin-directory) |
 | `server.json` | The MCP Registry listing for the same remote server. Not something you install |
 | `llms-install.md` | Install steps for Cline and other agents |
 | `tools/` | The checks and build scripts below |

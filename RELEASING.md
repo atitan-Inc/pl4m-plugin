@@ -37,6 +37,13 @@ from the Claude/Cursor manifests so Claude Code installs are untouched.
 taken from `.claude-plugin/plugin.json`. `openai/plugin.json` is also bumped by
 release-please. `npm run validate` builds and checks the package on every PR.
 
+To check the package by hand:
+
+```sh
+npm run validate-openai      # builds in memory, checks OpenAI's limits, runs the negative fixtures
+node tools/validate-openai-package.mjs dist/pl4m-openai-plugin-<version>.zip   # check a built ZIP
+```
+
 **The ZIP is uploaded by hand, and only by Tyler.** No workflow or agent submits
 it. After a release, build the ZIP from the release tag and hand it to Tyler,
 who uploads it in the OpenAI dashboard. The review details and test cases in

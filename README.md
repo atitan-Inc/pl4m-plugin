@@ -161,17 +161,6 @@ Your agent picks the right one from what you ask for.
 
 Working on the plugin itself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## OpenAI plugin directory
-
-The ChatGPT plugin-directory package is built from `openai/` (plus the shared
-logo assets and `LICENSE`):
-
-```sh
-npm run build-openai-zip     # dist/pl4m-openai-plugin-<version>.zip, reproducible
-npm run validate-openai      # builds in memory, checks OpenAI's limits, runs the negative fixtures
-node tools/validate-openai-package.mjs dist/pl4m-openai-plugin-<version>.zip   # check a built ZIP
-```
-
 ## Privacy
 
 The plugin sends nothing anywhere by itself. It connects your agent to the
