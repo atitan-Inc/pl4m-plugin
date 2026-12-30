@@ -110,9 +110,13 @@ the index's path always wins. More: [site-workspace.md](site-workspace.md#6-inde
   created. Otherwise a member gets a 5-minute sign-in link in `url`, and
   anyone who has it can open the site as the user. Give people `site_url`,
   never `url`.
-- **Custom domains** exist (`get_site_manifest` lists them under
-  `hostnames`). **No tool or CLI command adds one**: it's a setting in the
-  user's Platform account.
+- **Custom domains** need a plan that has them, and an owner or admin to
+  change them. `list_domains` shows them. `add_domain(hostname=…)` returns the
+  DNS records the user must add; then `check_domain(hostname=…)` looks again,
+  and is what makes a finished domain go live. `remove_domain(hostname=…)`
+  without `confirm` writes nothing and says what would stop. With it, a live
+  domain and every link to it stop at once, so get the user's yes first. No
+  CLI command adds or removes one.
 
 ## Linking between pages: relative, never `/about`
 
