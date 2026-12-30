@@ -35,18 +35,22 @@ from the Claude/Cursor manifests so Claude Code installs are untouched.
 `npm run build-openai-zip` writes `dist/pl4m-openai-plugin-<version>.zip`
 (deterministic: same inputs give the same sha256); the `version` inside it is
 taken from `.claude-plugin/plugin.json`. `openai/plugin.json` is also bumped by
-release-please. After a release, build the ZIP from the release tag and hand it
-to Tyler, who uploads it himself in the OpenAI dashboard. `npm run validate`
-builds and checks the package on every PR.
+release-please. `npm run validate` builds and checks the package on every PR.
 
-Do not upload until https://app.pl4m.com/api/v1/meta shows 1.2.0 and https://pl4m.com/support returns 200.
+**The ZIP is uploaded by hand, and only by Tyler.** No workflow or agent submits
+it. After a release, build the ZIP from the release tag and hand it to Tyler,
+who uploads it in the OpenAI dashboard. The review details and test cases in
+`openai/plugin.json` are the source of truth for the submission. OpenAI's own
+skill scan, MCP scan and domain verification can only run on their side.
+
+The package needs server v1.2.0 or later, which is live. Before an upload, check
+that https://app.pl4m.com/api/v1/meta still shows 1.2.0 or later and that
+https://pl4m.com/support returns 200.
 
 The test cases in `openai/plugin.json` name server tools in `tools_triggered`.
-The validator checks those names against `tools/pl4m-mcp-tools.json`, a list
-taken from the hosty server's `mcp/tools.py`. Update that list when the server
-adds or removes a tool. Its `since_1_2_0` entries (the folder tools,
-`update_artifact`, `move_artifact`, `share_with_team`) are not on the live
-server until v1.2.0 ships.
+The validator checks those names against `current` in `tools/mcp-tools.json`,
+the same list `tools/check-skills.mjs` checks the skills against. Update that
+list when the server adds or removes a tool.
 
 ### The reviewer's test account
 

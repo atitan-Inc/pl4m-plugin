@@ -3,7 +3,7 @@
 // https://developers.openai.com/plugins/deploy/submission-errors (read 2026-12-25). Where they differ, the
 // stricter one is used: root `description` is 1024 (submission-errors: "`description` must be 1,024
 // characters or fewer"); `interface.longDescription` is 4000 on both pages.
-// Tool names in test cases are checked against tools/pl4m-mcp-tools.json (taken from the hosty server).
+// Tool names in test cases are checked against the keys of `current` in tools/mcp-tools.json (a snapshot of the hosted server's tools/list).
 // Schemas in tools/schemas/ are vendored from https://agent-plugins.org/schemas/1.0.0/{plugin,mcp}.schema.json (fetched 2026-12-25).
 // It cannot run OpenAI's own checks (skill scan, domain verification, MCP scan, tool scan).
 // Usage:
@@ -151,7 +151,7 @@ export function validatePackage(root) {
   check((tc?.positive ?? []).length === 5, "exactly 5 positive test cases", String(tc?.positive?.length));
   check((tc?.negative ?? []).length === 3, "exactly 3 negative test cases", String(tc?.negative?.length));
   for (const [i, c] of (tc?.positive ?? []).entries()) check(c.description && c.prompt && c.tools_triggered && c.expected_behavior && c.description.length <= 4000, `positive[${i}] has description, prompt, tools_triggered, expected_behavior`);
-  const known = JSON.parse(readFileSync(join(here, "pl4m-mcp-tools.json"), "utf8")).tools;
+  const known = Object.keys(JSON.parse(readFileSync(join(here, "mcp-tools.json"), "utf8")).current);
   for (const [i, c] of (tc?.positive ?? []).entries()) {
     const names = String(c.tools_triggered ?? "").split(",").map((s) => s.trim()).filter(Boolean);
     const unknown = names.filter((x) => !known.includes(x));
