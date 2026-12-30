@@ -168,3 +168,15 @@ The plugin sends nothing anywhere by itself. It connects your agent to the
 [terms](https://pl4m.com/terms) and [privacy policy](https://pl4m.com/privacy)
 apply to what you publish there. You need a Platform account. When you sign in,
 your agent's app stores the access token, not this plugin.
+
+Some things to know before you use it:
+
+- **Scripts on your computer.** Some skills include small Node.js scripts that
+  your agent may run on your computer to build pages. You can read their source
+  in [`skills/`](skills/).
+- **Feeds.** One of them, `latest-post.mjs`, fetches the feed URL you give it.
+  That is a network call to that third-party address.
+- **Emails.** Sharing a page with people sends them an email. Replying to a
+  comment emails the page's owner and the others in the thread.
+- **Public pages.** Putting a page on a site can make it public to anyone on
+  the internet.
