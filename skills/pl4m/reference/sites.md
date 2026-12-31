@@ -149,7 +149,7 @@ moves.
 ## The site workspace, in order
 
 Use it for multi-page sites and built directories (a single-file page only
-needs `download_version` → `publish_artifact`, [versions.md](versions.md)).
+needs pull, edit, publish: [versions.md](versions.md#editing-something-already-published)).
 It needs the CLI ([cli.md](cli.md)).
 
 1. **Pull.** `pl4m pull --site` writes `./pl4m-site/` (one folder per mounted

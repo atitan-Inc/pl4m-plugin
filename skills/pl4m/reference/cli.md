@@ -3,7 +3,9 @@
 `pl4m` (from `npx @pl4m/cli`, or installed) wraps the same API as the MCP
 server. Checked against `pl4m --help` from CLI 0.4.0. Use it for:
 
-- **built directories** (the hosted MCP refuses `file_path`),
+- **anything already on disk**: a single `.html` or `.jsx` file, or a built
+  directory (the hosted MCP refuses `file_path`; never retype a file into
+  `content`),
 - big uploads (an MCP call is one request body),
 - the site workspace (pull, preview, check),
 - when the MCP server isn't connected.

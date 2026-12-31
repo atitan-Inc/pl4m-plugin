@@ -8,8 +8,8 @@ carry.
 
 | What you have | Publish as | How |
 |---|---|---|
-| One self-contained HTML file (inline CSS/JS, CDN imports) | `html` | `publish_artifact(content="<!doctype html>…", title=…)` |
-| One React/JSX component, the kind Claude renders as an artifact | `jsx` | `publish_artifact(content=<the .jsx source>)`; built against Claude's library set |
+| One self-contained HTML file (inline CSS/JS, CDN imports) | `html` | already on disk: `pl4m publish page.html --title "…"` ([below](#publishing-a-file-or-directory-from-disk-needs-the-cli)). Only text you just wrote, not on disk: `publish_artifact(content="<!doctype html>…", title=…)` |
+| One React/JSX component, the kind Claude renders as an artifact | `jsx` | the same: `pl4m publish widget.jsx --title "…"` from disk, `publish_artifact(content=<the .jsx source>)` for text you just wrote; built against Claude's library set |
 | A multi-file app (Vite, Next static export, Astro, …) | `vite`, a built directory | run the build yourself, then publish the **output** directory with the CLI (below) |
 
 - The kind is sniffed from `content`; pass `kind` only to override. An
@@ -50,23 +50,34 @@ publishes with only a warning (`ABSOLUTE_ASSET_PATH`) but **blocks the later
 mount**: under `/work/` it would resolve outside the artifact. Details and
 worked examples: [sites.md](sites.md#linking-between-pages-relative-never-about).
 
-## Publishing a directory needs the CLI
+## Publishing a file or directory from disk needs the CLI
 
 Over `https://app.pl4m.com/mcp`, `file_path` is refused (`VALIDATION_ERROR`)
-because a remote server can't read your disk. For a built directory:
+because a remote server can't read your disk. Publish anything that already
+exists there, a single file included, with the CLI:
 
 ```sh
+pl4m publish page.html --title "Q3 report" --tag report   # one .html or .jsx file
+pl4m publish page.html <artifact-id>                # new version of an existing one
 pl4m publish dist/ --title "Docs site" --tag docs   # new artifact
 pl4m publish dist/ <artifact-id>                    # new version of an existing one
 pl4m publish dist/ --owner <team>/<slug> --team     # new, in a workspace inside a team
 ```
 
-Use the last one only when the user asked for it: everyone in that workspace
-can open the page at once. On a team, the first one lands in your Drafts.
+**Never read a file and retype or paste it into
+`publish_artifact(content=…)`**, above all one with embedded images, `data:`
+URIs or large inline assets. Retyping can truncate it or corrupt the base64,
+and the whole file has to fit in one request body. `content` is only for text
+you have just written that is nowhere on disk. The CLI sets no description:
+follow with `update_artifact(artifact_id, description=…)`.
+
+Use `--owner … --team` only when the user asked for it: everyone in that
+workspace can open the page at once. Without it, on a team, a new page lands
+in your Drafts.
 
 `npx @pl4m/cli` if `pl4m` isn't installed; sign in once with
 `pl4m login --token` (reads stdin: the user pastes it, never on a command
-line). The CLI packs the directory into one archive and uploads it, skipping
+line). The CLI packs a directory into one archive and uploads it, skipping
 dotfiles, `*.pem`/`*.key` and anything outside the directory. Each skipped
 path is printed: read them. On a local stdio MCP server, `file_path` works
 and the skips come back as `SKIPPED_FILES` warnings.
@@ -82,8 +93,8 @@ and the skips come back as `SKIPPED_FILES` warnings.
 
 Over a size limit: compress images, drop source maps, split, and publish the
 build output, not the source tree. A tool call over HTTP is one request
-body, so publish very large `content` through the CLI. Every code:
-[errors.md](errors.md).
+body: if `content` is very large, save it to a file and use the CLI. Every
+code: [errors.md](errors.md).
 
 ## `taken_down`
 
