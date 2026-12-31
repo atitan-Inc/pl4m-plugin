@@ -58,11 +58,16 @@ exists there, a single file included, with the CLI:
 
 ```sh
 pl4m publish page.html --title "Q3 report" --tag report   # one .html or .jsx file
+pl4m publish big.html --kind html --title "Big"     # new single file over 8 MiB: name the kind
 pl4m publish page.html <artifact-id>                # new version of an existing one
 pl4m publish dist/ --title "Docs site" --tag docs   # new artifact
 pl4m publish dist/ <artifact-id>                    # new version of an existing one
 pl4m publish dist/ --owner <team>/<slug> --team     # new, in a workspace inside a team
 ```
+
+A **new** single file over 8 MiB needs `--kind html` (or `--kind jsx`).
+Without it the CLI creates the artifact as `vite` and the publish fails with
+`NO_INDEX_HTML`. Updating an existing artifact by id works without it.
 
 **Never read a file and retype or paste it into
 `publish_artifact(content=…)`**, above all one with embedded images, `data:`
@@ -86,7 +91,7 @@ and the skips come back as `SKIPPED_FILES` warnings.
 
 | Limit | Value |
 |---|---|
-| A single HTML/JSX file | 16 MiB |
+| A single HTML/JSX file | 16 MiB; a new one over 8 MiB needs `--kind html` or `--kind jsx` in the CLI |
 | A directory archive | 50 MiB compressed (refused outright, not trimmed), 200 MiB unpacked |
 | Files in a directory | 2,000, and 25 MiB per file |
 | Publishes | 30 per minute per credential and per owner, plus an hourly cap per owner |

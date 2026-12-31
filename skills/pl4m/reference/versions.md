@@ -36,10 +36,15 @@ accurate. Check the tool schema before ever claiming you recorded a note.
 
 ## Editing something already published
 
-For a single-file page: `pl4m pull <artifact-id>` (or `download_version`) →
-edit the file → `pl4m publish <file> <artifact-id>`. Don't retype it into
-`content` ([why](publishing.md#publishing-a-file-or-directory-from-disk-needs-the-cli)).
+For a single-file HTML page: `pl4m pull <artifact-id>` (or
+`download_version`) → edit the file → `pl4m publish <file> <artifact-id>`.
+Don't retype it into `content`
+([why](publishing.md#publishing-a-file-or-directory-from-disk-needs-the-cli)).
 The URL doesn't change.
+
+For a JSX page, a pull returns the built files (`index.html`, `mount.js`,
+`artifact.js`), not the JSX source. Edit the original `.jsx` and publish that
+to the same artifact id.
 
 **Download first whenever you didn't make the live bytes in this session.**
 Someone (the user, a teammate, another agent) may have published since.

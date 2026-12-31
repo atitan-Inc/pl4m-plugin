@@ -122,7 +122,7 @@ Details: [reference/versions.md](reference/versions.md).
 
 The one link (`https://app.pl4m.com/a/<code>`, the `url` in results) is
 private: whoever opens it is checked. If the user hasn't said who it's for,
-ask once (just them, specific people, or the public) default: just them.
+ask once (just them, specific people, or the public); default to just them.
 
 - **On Free**, `share` and `share_folder` are refused (`QUOTA_EXCEEDED`):
   sharing means "Anyone with the link", which the user turns on in the app.

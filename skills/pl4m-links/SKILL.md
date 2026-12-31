@@ -61,7 +61,8 @@ button styles, layouts and custom CSS/JS, and
    `pl4m-links/.pl4m-artifact`, so a later edit republishes to the same
    artifact). Where `list_orgs` reports `releases_on_publish: false`, viewers
    don't see it yet: preview with `get_preview_url(artifact_id, version_id)` (the
-   new version's id, from `list_versions`), then
+   version id is in the CLI's `release it with: pl4m release <id> <version-id>`
+   line), then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
 6. **Mounting on the site** follows the `pl4m` skill §6: read `list_orgs`
