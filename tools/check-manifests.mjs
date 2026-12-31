@@ -2,8 +2,9 @@
 //
 //   1. Every manifest has the same name, version and description, and the same
 //      server name and URL.
-//      mcp.json also keeps the $schema and server type that Agent Plugins
-//      hosts such as Hermes need.
+//      mcp.json also keeps the server type that Agent Plugins hosts such as
+//      Hermes need, and its $schema is exactly the one the Agent Plugins
+//      schema requires (MCP_SCHEMA below).
 //   2. release-please-config.json bumps every manifest that has a version, and
 //      names no file or field that does not exist.
 //   3. There is no root plugin.yaml: Hermes would read it instead of
@@ -32,6 +33,7 @@ const URL_ = "https://app.pl4m.com/mcp";
 const REGISTRY_NAME = "io.github.atitan-Inc/pl4m";
 const SOURCE = ".claude-plugin/plugin.json"; // the others are compared with this one
 const RELEASE_CONFIG = "release-please-config.json";
+const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"; // the $schema in mcp.json
 const MCP_TYPE = "streamable-http"; // the server type in mcp.json
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
@@ -95,7 +97,7 @@ export function checkManifests(root) {
     if (spec.version) same(file, "version", m.version, source.version);
     for (const d of spec.descriptions?.(m) ?? []) same(file, "description", d, source.description);
     if (spec.servers) same(file, "MCP servers", JSON.stringify(spec.servers(m)), JSON.stringify([[NAME, URL_]]));
-    if (spec.schema && !(typeof m.$schema === "string" && m.$schema.trim())) problems.push(`${file}: no $schema`);
+    if (spec.schema) same(file, "$schema", m.$schema, MCP_SCHEMA);
     for (const [name, type] of spec.types?.(m) ?? []) same(file, `type of server ${name}`, type, MCP_TYPE);
   }
   const registry = read("server.json");
@@ -176,6 +178,7 @@ const FAULTS = [
   ]),
   ["mcp.json has another URL", (t) => t.edit("mcp.json", (m) => (m.mcpServers[NAME].url += "/")), "mcp.json"],
   ["mcp.json has no $schema", (t) => t.edit("mcp.json", (m) => delete m.$schema), "mcp.json"],
+  ["mcp.json has another $schema", (t) => t.edit("mcp.json", (m) => (m.$schema = "https://example.com/x.json")), "mcp.json"],
   ["mcp.json has no server type", (t) => t.edit("mcp.json", (m) => delete m.mcpServers[NAME].type), "mcp.json"],
   [".mcp.json has another server name", (t) => t.edit(".mcp.json", (m) => (m.mcpServers = { other: m.mcpServers[NAME] })), ".mcp.json"],
   ["orca-plugin.json has another URL", (t) => t.edit("orca-plugin.json", (m) => (m.contributes.mcpServers[0].url += "/")), "orca-plugin.json"],

@@ -176,7 +176,6 @@ Some things to know before you use it:
   in [`skills/`](skills/).
 - **Feeds.** One of them, `latest-post.mjs`, fetches the feed URL you give it.
   That is a network call to that third-party address.
-- **Emails.** Sharing a page with people sends them an email. Replying to a
-  comment sends an email too.
+- **Emails.** Sharing a page with people sends them an email.
 - **Public pages.** Putting a page on a site can make it public to anyone on
   the internet.
