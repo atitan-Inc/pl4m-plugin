@@ -56,7 +56,7 @@ one embedded JSON block. Foundation and checklists: `pl4m-style`.
   to the user when their CSV has people in it.
 - No live fetches (`connect-src` blocks them) and no storage-based
   collection — a "dashboard" here is a published snapshot. Refresh =
-  regenerate from new data, `publish_artifact(artifact_id=…)`, same URL.
+  regenerate from new data, `pl4m publish <file> <artifact-id>`, same URL.
 - Never invent or smooth numbers. The JSON is the user's data verbatim;
   derived figures (percent change) are computed in the page's JS where
   they can be checked.

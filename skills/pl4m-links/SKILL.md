@@ -55,12 +55,14 @@ button styles, layouts and custom CSS/JS, and
    browser for the user, or describe/screenshot it if you can. Iterate on the
    config, never on the HTML.
 5. **Publish privately**:
-   `publish_artifact(content=<index.html>, title=<page.title>)`. Keep the
-   returned `artifact_id` (write it into the working folder, e.g.
+   `pl4m publish pl4m-links/index.html --title "<page.title>"` (the page is on
+   disk, so it goes through the CLI: `pl4m` skill §7). Keep the artifact id it
+   prints (write it into the working folder, e.g.
    `pl4m-links/.pl4m-artifact`, so a later edit republishes to the same
    artifact). Where `list_orgs` reports `releases_on_publish: false`, viewers
    don't see it yet: preview with `get_preview_url(artifact_id, version_id)` (the
-   publish's `version_id`), then
+   version id is in the CLI's `release it with: pl4m release <id> <version-id>`
+   line), then
    `release_version` once the user is happy. Give the user the one link
    (`url`) to look at.
 6. **Mounting on the site** follows the `pl4m` skill §6: read `list_orgs`
@@ -82,7 +84,8 @@ button styles, layouts and custom CSS/JS, and
 
 ### Updating later
 
-Edit `links.json` → `build.mjs` → `publish_artifact(content=…, artifact_id=…)`.
+Edit `links.json` → `build.mjs` →
+`pl4m publish pl4m-links/index.html <artifact-id>`.
 No re-mount is needed: the site serves whatever version is live. If the
 working folder is gone, the published page carries its config in
 `<script id="pl4m-links-config" type="application/json">`, so recover
