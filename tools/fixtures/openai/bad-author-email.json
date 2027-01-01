@@ -1,0 +1,1 @@
+{"expect":"author.email matches .claude-plugin/plugin.json","set":{"plugin.json":{"author/email":"other@example.com"}}}

@@ -1,0 +1,1 @@
+{"expect":"no headers","set":{"mcp.json":{"mcpServers/pl4m/headers":{"Authorization":"Bearer x"}}}}
