@@ -1,7 +1,7 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
   "author": {
     "name": "aTitan Inc.",

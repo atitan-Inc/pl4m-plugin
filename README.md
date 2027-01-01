@@ -82,7 +82,7 @@ it in the background, and never installs or updates it. If Hermes asks about "No
 dependencies" while it installs the plugin, answer no: they are for working on this
 repo.
 
-**Updating from 0.5 or older.** The new version needs Hermes 1.1.2: run
+**Updating from 0.6 or older.** The new version needs Hermes 1.1.2: run
 `hermes update` first. An older Hermes keeps the version it has. After the update
 Hermes can't publish until you press **Connect Platform** once. You don't have to
 sign in again.

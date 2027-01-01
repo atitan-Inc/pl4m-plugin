@@ -1,6 +1,6 @@
 # The Hermes plugin. Hermes reads this file and not plugin.json, which is for other hosts.
 name: pl4m
-version: 0.5.1 # x-release-please-version
+version: 0.6.0 # x-release-please-version
 description: Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.
 author: aTitan Inc.
 license: MIT
