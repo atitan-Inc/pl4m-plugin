@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.6.0](https://github.com/atitan-Inc/pl4m-plugin/compare/v0.5.1...v0.6.0) (2027-01-01)
+
+
+### Features
+
+* install in Hermes, Orca, Gemini CLI and OpenClaw ([#25](https://github.com/atitan-Inc/pl4m-plugin/issues/25)) ([58a3a72](https://github.com/atitan-Inc/pl4m-plugin/commit/58a3a72345a4d3414b79bca9edffffb1a031b9c1))
+
+
+### Bug Fixes
+
+* reply comments no longer email; check mcp.json $schema exactly ([#28](https://github.com/atitan-Inc/pl4m-plugin/issues/28)) ([49add8b](https://github.com/atitan-Inc/pl4m-plugin/commit/49add8b7da395746178df0a95507715b5d80939e))
+* **skills:** a member's folder has their name, or "Member" ([#30](https://github.com/atitan-Inc/pl4m-plugin/issues/30)) ([78b7dda](https://github.com/atitan-Inc/pl4m-plugin/commit/78b7dda65ffa9ed47f2613a6379961998a2cc443))
+* **skills:** a missing permission can be allowed: look for allow_url ([#15](https://github.com/atitan-Inc/pl4m-plugin/issues/15)) ([1175e15](https://github.com/atitan-Inc/pl4m-plugin/commit/1175e152226e98e5824432e61902058a0d56f680))
+* **skills:** a single existing file goes through the CLI, not publish_artifact ([#29](https://github.com/atitan-Inc/pl4m-plugin/issues/29)) ([956c989](https://github.com/atitan-Inc/pl4m-plugin/commit/956c989b7af5cf9c592288041ecb0386b54bff56))
+* **skills:** give people a site's address, not site.url ([#27](https://github.com/atitan-Inc/pl4m-plugin/issues/27)) ([50a5165](https://github.com/atitan-Inc/pl4m-plugin/commit/50a5165084b51662aabf8f8b46d849e0370c6988))
+* **skills:** list the 7 newer live tools and drop "no tool adds a domain" ([#26](https://github.com/atitan-Inc/pl4m-plugin/issues/26)) ([35ad7c5](https://github.com/atitan-Inc/pl4m-plugin/commit/35ad7c519b5feaa44d997f7a2bfeb6220cdddc6e))
+* **skills:** match the v1.2.0 tool surface ([#14](https://github.com/atitan-Inc/pl4m-plugin/issues/14)) ([6ff398e](https://github.com/atitan-Inc/pl4m-plugin/commit/6ff398e6963736cea3c8870069554ad90a4e01a9))
+* **skills:** say pl4m can't collect emails; cli reference checked against CLI 0.4.1 ([#31](https://github.com/atitan-Inc/pl4m-plugin/issues/31)) ([4a9aa96](https://github.com/atitan-Inc/pl4m-plugin/commit/4a9aa967d6b935f48cfe7b5b24e444fec7255a46))
+
 ## 0.5.1
 
 Shipped from main before tagging began; the baseline `v0.5.1` release is cut
