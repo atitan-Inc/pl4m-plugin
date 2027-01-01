@@ -171,11 +171,11 @@ result has `requested_owner_id`, the workspace you aimed at. Then:
 
 ### Members' folders
 
-Each member has a **reserved folder** (named after them): everybody in the
-workspace can read it; only that member can file into it or change what is
-in it. `publish_artifact(visibility="workspace")` without a `folder_id`
-lands there. Never try to move, rename or delete another member's items;
-ask them or an admin.
+Each member has a **reserved folder** (with their name, or "Member" if they
+had none): everybody in the workspace can read it; only that member can file
+into it or change what is in it. `publish_artifact(visibility="workspace")`
+without a `folder_id` lands there. Never try to move, rename or delete
+another member's items; ask them or an admin.
 
 ## Tool status
 
