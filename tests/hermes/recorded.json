@@ -1,0 +1,168 @@
+{
+  "ready": {
+    "type": "ready",
+    "protocol": 1,
+    "cli": "0.4.1",
+    "features": [
+      "open",
+      "inline",
+      "probe"
+    ],
+    "port": 55822,
+    "account": null
+  },
+  "open one.html": {
+    "ok": true,
+    "page": "p_c64830b873b420a8",
+    "url": "http://1kcpdqatuc20rui252m7uc7071.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 30,
+    "hash": "sha256:d77ed849cee4eef7c8311257fcd9e752baa662e9484eed76b4d1c994d2592947",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": false
+  },
+  "status one.html": {
+    "ok": true,
+    "requested": false,
+    "page": "p_c64830b873b420a8",
+    "url": "http://1kcpdqatuc20rui252m7uc7071.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 30,
+    "hash": "sha256:d77ed849cee4eef7c8311257fcd9e752baa662e9484eed76b4d1c994d2592947",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": false
+  },
+  "inline one.html": {
+    "ok": true,
+    "url": "data:text/html;charset=utf-8;base64,PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3Vuc2FmZS1pbmxpbmUnICd1bnNhZmUtZXZhbCcgYmxvYjogaHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbSBodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQgaHR0cHM6Ly9jZG4udGFpbHdpbmRjc3MuY29tIGh0dHBzOi8vY29kZS5qcXVlcnkuY29tIGh0dHBzOi8vdW5wa2cuY29tIGh0dHBzOi8vcnVudGltZS5wbDRtLnNpdGU7IHN0eWxlLXNyYyAnc2VsZicgJ3Vuc2FmZS1pbmxpbmUnIGh0dHBzOi8vY2RuanMuY2xvdWRmbGFyZS5jb20gaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnRhaWx3aW5kY3NzLmNvbSBodHRwczovL2NvZGUuanF1ZXJ5LmNvbSBodHRwczovL3VucGtnLmNvbSBodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tIGh0dHBzOi8vcnVudGltZS5wbDRtLnNpdGU7IGNvbm5lY3Qtc3JjICdzZWxmJyBodHRwczovL2NkbmpzLmNsb3VkZmxhcmUuY29tIGh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldCBodHRwczovL2Nkbi50YWlsd2luZGNzcy5jb20gaHR0cHM6Ly9jb2RlLmpxdWVyeS5jb20gaHR0cHM6Ly91bnBrZy5jb20gaHR0cHM6Ly9ydW50aW1lLnBsNG0uc2l0ZTsgaW1nLXNyYyAnc2VsZicgZGF0YTogYmxvYjogaHR0cHM6OyBtZWRpYS1zcmMgJ3NlbGYnIGRhdGE6IGJsb2I6IGh0dHBzOjsgZm9udC1zcmMgJ3NlbGYnIGRhdGE6IGh0dHBzOi8vY2RuanMuY2xvdWRmbGFyZS5jb20gaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnRhaWx3aW5kY3NzLmNvbSBodHRwczovL2NvZGUuanF1ZXJ5LmNvbSBodHRwczovL3VucGtnLmNvbSBodHRwczovL2ZvbnRzLmdzdGF0aWMuY29tOyB3b3JrZXItc3JjICdzZWxmJyBibG9iOjsgZnJhbWUtc3JjICdub25lJzsgb2JqZWN0LXNyYyAnbm9uZSc7IGJhc2UtdXJpICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnIj4KPHRpdGxlPlBhZ2UgcHJldmlldzwvdGl0bGU+CjxzdHlsZT5odG1sLCBib2R5IHsgbWFyZ2luOiAwOyBoZWlnaHQ6IDEwMCUgfSBpZnJhbWUgeyBkaXNwbGF5OiBibG9jazsgd2lkdGg6IDEwMCU7IGhlaWdodDogMTAwJTsgYm9yZGVyOiAwIH08L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PjxpZnJhbWUgdGl0bGU9IlBhZ2UgcHJldmlldyIgc2FuZGJveD0iYWxsb3ctc2NyaXB0cyIgc3JjZG9jPSI8dGl0bGU+T25lPC90aXRsZT48aDE+b25lPC9oMT4iPjwvaWZyYW1lPjwvYm9keT4KPC9odG1sPgo=",
+    "hash": "sha256:d77ed849cee4eef7c8311257fcd9e752baa662e9484eed76b4d1c994d2592947"
+  },
+  "close": {
+    "ok": true
+  },
+  "open data.html": {
+    "ok": true,
+    "page": "p_88d56f804ddd1687",
+    "url": "http://0q0fd2a31q9gch12gt198tg6eb.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 35,
+    "hash": "sha256:9b116a31aa2cae9a07cb8a076b5510d9948e8bd1bb4054a1701f31fd2e7f2d8a",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": true
+  },
+  "status data.html": {
+    "ok": true,
+    "requested": false,
+    "page": "p_88d56f804ddd1687",
+    "url": "http://0q0fd2a31q9gch12gt198tg6eb.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 35,
+    "hash": "sha256:9b116a31aa2cae9a07cb8a076b5510d9948e8bd1bb4054a1701f31fd2e7f2d8a",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": true
+  },
+  "inline data.html": {
+    "ok": true,
+    "url": "data:text/html;charset=utf-8;base64,PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3Vuc2FmZS1pbmxpbmUnICd1bnNhZmUtZXZhbCcgYmxvYjogaHR0cHM6Ly9jZG5qcy5jbG91ZGZsYXJlLmNvbSBodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQgaHR0cHM6Ly9jZG4udGFpbHdpbmRjc3MuY29tIGh0dHBzOi8vY29kZS5qcXVlcnkuY29tIGh0dHBzOi8vdW5wa2cuY29tIGh0dHBzOi8vcnVudGltZS5wbDRtLnNpdGU7IHN0eWxlLXNyYyAnc2VsZicgJ3Vuc2FmZS1pbmxpbmUnIGh0dHBzOi8vY2RuanMuY2xvdWRmbGFyZS5jb20gaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnRhaWx3aW5kY3NzLmNvbSBodHRwczovL2NvZGUuanF1ZXJ5LmNvbSBodHRwczovL3VucGtnLmNvbSBodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tIGh0dHBzOi8vcnVudGltZS5wbDRtLnNpdGU7IGNvbm5lY3Qtc3JjICdzZWxmJyBodHRwczovL2NkbmpzLmNsb3VkZmxhcmUuY29tIGh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldCBodHRwczovL2Nkbi50YWlsd2luZGNzcy5jb20gaHR0cHM6Ly9jb2RlLmpxdWVyeS5jb20gaHR0cHM6Ly91bnBrZy5jb20gaHR0cHM6Ly9ydW50aW1lLnBsNG0uc2l0ZTsgaW1nLXNyYyAnc2VsZicgZGF0YTogYmxvYjogaHR0cHM6OyBtZWRpYS1zcmMgJ3NlbGYnIGRhdGE6IGJsb2I6IGh0dHBzOjsgZm9udC1zcmMgJ3NlbGYnIGRhdGE6IGh0dHBzOi8vY2RuanMuY2xvdWRmbGFyZS5jb20gaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnRhaWx3aW5kY3NzLmNvbSBodHRwczovL2NvZGUuanF1ZXJ5LmNvbSBodHRwczovL3VucGtnLmNvbSBodHRwczovL2ZvbnRzLmdzdGF0aWMuY29tOyB3b3JrZXItc3JjICdzZWxmJyBibG9iOjsgZnJhbWUtc3JjICdub25lJzsgb2JqZWN0LXNyYyAnbm9uZSc7IGJhc2UtdXJpICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnIj4KPHRpdGxlPlBhZ2UgcHJldmlldzwvdGl0bGU+CjxzdHlsZT5odG1sLCBib2R5IHsgbWFyZ2luOiAwOyBoZWlnaHQ6IDEwMCUgfSBpZnJhbWUgeyBkaXNwbGF5OiBibG9jazsgd2lkdGg6IDEwMCU7IGhlaWdodDogMTAwJTsgYm9yZGVyOiAwIH08L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PjxpZnJhbWUgdGl0bGU9IlBhZ2UgcHJldmlldyIgc2FuZGJveD0iYWxsb3ctc2NyaXB0cyIgc3JjZG9jPSI8c2NyaXB0PmxvY2FsU3RvcmFnZS54ID0gMTwvc2NyaXB0PiI+PC9pZnJhbWU+PC9ib2R5Pgo8L2h0bWw+Cg==",
+    "hash": "sha256:9b116a31aa2cae9a07cb8a076b5510d9948e8bd1bb4054a1701f31fd2e7f2d8a"
+  },
+  "open react.jsx": {
+    "ok": false,
+    "code": "NEEDS_BUILD",
+    "message": "This page needs to be published before it can be shown."
+  },
+  "open site": {
+    "ok": true,
+    "page": "p_b15c2fd073d6990c",
+    "url": "http://4ms8u16jnpbbu7hvnlgo00f56h.localhost:55822/_pl4m/frame",
+    "files": 2,
+    "bytes": 27,
+    "hash": "sha256:adcc4ae21bcee975a7058992d95a52d518a59d2dd8c192c5e35378f361f6de2e",
+    "skipped": [
+      {
+        "path": ".env",
+        "why": "dotfiles and dot-directories are not published"
+      }
+    ],
+    "skipped_count": 1,
+    "saves_data": false
+  },
+  "status site": {
+    "ok": true,
+    "requested": false,
+    "page": "p_b15c2fd073d6990c",
+    "url": "http://4ms8u16jnpbbu7hvnlgo00f56h.localhost:55822/_pl4m/frame",
+    "files": 2,
+    "bytes": 27,
+    "hash": "sha256:adcc4ae21bcee975a7058992d95a52d518a59d2dd8c192c5e35378f361f6de2e",
+    "skipped": [
+      {
+        "path": ".env",
+        "why": "dotfiles and dot-directories are not published"
+      }
+    ],
+    "skipped_count": 1,
+    "saves_data": false
+  },
+  "inline site": {
+    "ok": false,
+    "code": "NEEDS_FILES",
+    "message": "This page needs other files, so it can only be shown on the computer it is on."
+  },
+  "open big.html": {
+    "ok": true,
+    "page": "p_36515991e1c1d6cf",
+    "url": "http://00bv85l7fvk16ivllrdl9u0gfp.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 2000000,
+    "hash": "sha256:005de7689c5ae5bf0528616d5aebbf885efb48e7638460d057a06a04ce1b45b0",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": false
+  },
+  "status big.html": {
+    "ok": true,
+    "requested": false,
+    "page": "p_36515991e1c1d6cf",
+    "url": "http://00bv85l7fvk16ivllrdl9u0gfp.localhost:55822/_pl4m/frame",
+    "files": 1,
+    "bytes": 2000000,
+    "hash": "sha256:005de7689c5ae5bf0528616d5aebbf885efb48e7638460d057a06a04ce1b45b0",
+    "skipped": [],
+    "skipped_count": 0,
+    "saves_data": false
+  },
+  "inline big.html": {
+    "ok": false,
+    "code": "TOO_BIG",
+    "message": "This page is too big, so it can only be shown on the computer it is on."
+  },
+  "open gone.html": {
+    "ok": false,
+    "code": "NOT_FOUND",
+    "message": "/pages/gone.html does not exist."
+  },
+  "closed": {
+    "ok": false,
+    "code": "NOT_FOUND",
+    "message": "This page is not open."
+  },
+  "probe": {
+    "ok": true,
+    "page": "p_e92478a693ccbe6a",
+    "url": "http://3q91ovqenpj7tc656mkh5s0qib.localhost:55822/_pl4m/frame"
+  },
+  "status probe": {
+    "ok": true,
+    "requested": false
+  },
+  "unknown": {
+    "ok": false,
+    "code": "UNKNOWN_COMMAND",
+    "message": "This viewer doesn't know that command."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "pl4m",
+  "label": "Platform",
+  "api": "plugin_api.py"
+}

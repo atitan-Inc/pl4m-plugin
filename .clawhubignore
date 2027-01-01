@@ -3,3 +3,10 @@
 docs/*
 !docs/gallery/
 tools/
+# The Hermes plugin.
+plugin.yaml
+__init__.py
+hermes/
+dashboard/
+desktop/
+tests/

@@ -10,10 +10,15 @@
     "build-examples": "node tools/build-examples.mjs",
     "render-examples": "node tools/render-examples.mjs",
     "gallery": "node tools/gallery.mjs",
-    "check-emails": "node tools/check-emails.mjs"
+    "check-emails": "node tools/check-emails.mjs",
+    "test-hermes": "python3 -m unittest discover -s tests/hermes",
+    "test-window": "node --test tests/desktop/*.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "playwright-core": "^1.57.0"
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.57.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

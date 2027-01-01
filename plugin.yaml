@@ -1,0 +1,16 @@
+# The Hermes plugin. Hermes reads this file and not plugin.json, which is for other hosts.
+name: pl4m
+version: 0.5.1 # x-release-please-version
+description: Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.
+author: aTitan Inc.
+license: MIT
+homepage: https://pl4m.com
+requires_hermes: ">=1.1.2"
+provides_tools:
+  - pl4m_show_page
+config_schema:
+  cli_path:
+    type: str
+    default: ""
+    label: Path of the command-line tool
+    description: "Only needed when Hermes doesn't find pl4m by itself. The whole path, such as /opt/homebrew/bin/pl4m."

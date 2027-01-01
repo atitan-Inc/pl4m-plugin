@@ -17,8 +17,10 @@ clone, nothing to install for the server itself, and no API key.
 
 ## Other agents
 
-- **Hermes**: `hermes plugins install atitan-Inc/pl4m-plugin --enable`, then
-  `hermes mcp login pl4m`.
+- **Hermes** 1.1.2 or newer: `hermes plugins install atitan-Inc/pl4m-plugin --enable`,
+  then `hermes mcp add pl4m --url https://app.pl4m.com/mcp --auth oauth`.
+  `npm install -g @pl4m/cli` lets Hermes show pages in its window, and the person
+  turns on **Platform** there ([README](README.md#hermes)).
 - **Gemini CLI**: `gemini extensions install https://github.com/atitan-Inc/pl4m-plugin`,
   then `/mcp auth pl4m` inside Gemini CLI.
 - **OpenClaw**:

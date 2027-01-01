@@ -1,7 +1,8 @@
 # CI for the pl4m plugin. Every PR and every push to main runs `validate`
 # (`npm run validate`: the plugin manifests must agree, Ajv and build.mjs must
 # agree on every links.json template and fixture, and more) and `npm run check-emails` (contact emails are on
-# pl4m.site). `ci-ok` is the one aggregate check to gate merges on.
+# pl4m.site). `hermes` and `window` test the two halves of the Hermes plugin, and
+# `hermes-validate` has Hermes itself check the package. `ci-ok` is the one aggregate check to gate merges on.
 # Screenshots and example renders need a browser and are not run here.
 
 name: CI
@@ -35,19 +36,85 @@ jobs:
 
       - run: npm run check-emails
 
-  # `if: always()` so it reports red (not skipped) when validate fails or is
+  # The Python half needs nothing but Python. The oldest and the newest that Hermes runs on.
+  hermes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - run: npm run test-hermes
+
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run test-window
+
+  # Hermes v1.1.2, the oldest that plugin.yaml allows, by its commit.
+  hermes-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HERMES_COMMIT: d8778557d325ba4ad5c7da02ec9717c7e7b72e66
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - uses: actions/checkout@v4
+        with:
+          repository: NousResearch/hermes-agent
+          ref: ${{ env.HERMES_COMMIT }}
+          path: hermes-agent
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install Hermes
+        working-directory: hermes-agent
+        run: |
+          pip install --quiet uv
+          uv sync --frozen --no-dev --extra mcp
+
+      - name: Check the package
+        env:
+          HERMES_HOME: ${{ runner.temp }}/hermes-home
+        working-directory: hermes-agent
+        run: |
+          mkdir -p "$HERMES_HOME"
+          .venv/bin/python -m hermes_cli.main plugins validate ../plugin --require-sdk
+
+  # `if: always()` so it reports red (not skipped) when a job fails or is
   # cancelled.
   ci-ok:
-    needs: [validate]
+    needs: [validate, hermes, window, hermes-validate]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Fail unless validate succeeded
+      - name: Fail unless every job succeeded
         env:
-          RESULT: ${{ needs.validate.result }}
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          if [ "$RESULT" != "success" ]; then
-            echo "::error::validate result was '$RESULT'"
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if ! echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' > /dev/null; then
+            echo "::error::not every job succeeded"
             exit 1
           fi
-          echo "validate succeeded"

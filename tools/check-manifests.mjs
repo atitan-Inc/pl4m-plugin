@@ -7,8 +7,10 @@
 //      schema requires (MCP_SCHEMA below).
 //   2. release-please-config.json bumps every manifest that has a version, and
 //      names no file or field that does not exist.
-//   3. There is no root plugin.yaml: Hermes would read it instead of
-//      plugin.json and would not load the MCP server.
+//   3. plugin.yaml, which Hermes reads instead of plugin.json, has the same
+//      name, version and description, needs the Hermes that the plugin is built
+//      for, and has the line that release-please finds its version by. The
+//      window's half and its routes use the same name.
 //   4. Every skill's description is valid YAML without quotes. Hermes and other
 //      strict parsers refuse a plain value with ": " or " #" in it.
 //
@@ -35,6 +37,10 @@ const SOURCE = ".claude-plugin/plugin.json"; // the others are compared with thi
 const RELEASE_CONFIG = "release-please-config.json";
 const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"; // the $schema in mcp.json
 const MCP_TYPE = "streamable-http"; // the server type in mcp.json
+const HERMES = "plugin.yaml";
+const HERMES_NEEDS = ">=1.1.2"; // the release that hermes/ and desktop/ are tested with
+const HERMES_ROUTES = "dashboard/manifest.json";
+const HERMES_WINDOW = "desktop/plugin.js";
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 
 const server = (key) => (m) => Object.entries(m.mcpServers ?? {}).map(([name, s]) => [name, s[key]]);
@@ -112,22 +118,34 @@ export function checkManifests(root) {
   const released = read(".release-please-manifest.json");
   if (released) same(".release-please-manifest.json", 'version of "."', released["."], source.version);
   const extra = read(RELEASE_CONFIG)?.packages?.["."]?.["extra-files"] ?? [];
-  const bumped = new Set(extra.filter((e) => e.type === "json" && e.jsonpath === "$.version").map((e) => e.path));
-  const withVersion = versioned(root);
+  const bumped = new Set(extra.filter((e) => (e.type === "json" && e.jsonpath === "$.version") || (e.type === "generic" && e.path === HERMES)).map((e) => e.path));
+  const withVersion = [...versioned(root), ...(existsSync(join(root, HERMES)) ? [HERMES] : [])];
   for (const file of withVersion) {
-    if (!bumped.has(file)) problems.push(`${RELEASE_CONFIG}: extra-files does not bump $.version in ${file}, so a release would leave it behind`);
-    if (!MANIFESTS[file]) same(file, "version", JSON.parse(readFileSync(join(root, file), "utf8")).version, source.version);
+    if (!bumped.has(file)) problems.push(`${RELEASE_CONFIG}: extra-files does not bump the version in ${file}, so a release would leave it behind`);
+    if (!MANIFESTS[file] && file !== HERMES) same(file, "version", JSON.parse(readFileSync(join(root, file), "utf8")).version, source.version);
   }
   for (const e of extra) {
     const path = e.path ?? e;
     if (path === "server.json") problems.push(`${RELEASE_CONFIG}: server.json must not be bumped: its version follows the MCP server, not the plugin`);
-    else if (!bumped.has(path) || !withVersion.includes(path)) problems.push(`${RELEASE_CONFIG}: extra-files entry ${path} does not name a $.version that exists`);
+    else if (!bumped.has(path) || !withVersion.includes(path)) problems.push(`${RELEASE_CONFIG}: extra-files entry ${path} does not name a version that exists`);
   }
 
-  // 3. No native Hermes manifest.
-  for (const file of ["plugin.yaml", "plugin.yml"]) {
-    if (existsSync(join(root, file))) problems.push(`${file}: remove it. Hermes reads it instead of plugin.json, and then does not load the MCP server`);
+  // 3. The Hermes plugin. Its plugin.yaml is ours to write, so a few plain lines are enough to read it.
+  if (!existsSync(join(root, HERMES))) problems.push(`${HERMES}: missing. Hermes would install the package without the card and the panel`);
+  else {
+    const text = readFileSync(join(root, HERMES), "utf8");
+    const value = (key) => new RegExp(`^${key}: (?:"(.*?)"|(.*?))(?: +#.*)?$`, "m").exec(text)?.slice(1).find((v) => v !== undefined);
+    same(HERMES, "name", value("name"), NAME);
+    same(HERMES, "version", value("version"), source.version);
+    same(HERMES, "description", value("description"), source.description);
+    same(HERMES, "requires_hermes", value("requires_hermes"), HERMES_NEEDS);
+    // release-please's "generic" updater changes only lines with this mark, and says nothing when there is none.
+    if (!/^version: \S+ +# x-release-please-version$/m.test(text)) problems.push(`${HERMES}: the version line has no "# x-release-please-version", so a release would leave it behind`);
   }
+  const routes = read(HERMES_ROUTES);
+  if (routes) same(HERMES_ROUTES, "name", routes.name, NAME);
+  const window_ = existsSync(join(root, HERMES_WINDOW)) ? readFileSync(join(root, HERMES_WINDOW), "utf8") : "";
+  same(HERMES_WINDOW, "id", /^export default \{\n {2}id: '([^']*)'/m.exec(window_)?.[1], NAME);
 
   // 4. Skill descriptions are plain YAML.
   for (const skill of readdirSync(join(root, "skills"))) {
@@ -144,7 +162,7 @@ export function checkManifests(root) {
 function problemsWhenBroken(breakIt) {
   const dir = mkdtempSync(join(tmpdir(), "pl4m-manifests-"));
   try {
-    for (const f of [...Object.keys(MANIFESTS), "server.json", RELEASE_CONFIG, ".release-please-manifest.json", "skills/pl4m/SKILL.md"]) {
+    for (const f of [...Object.keys(MANIFESTS), "server.json", RELEASE_CONFIG, ".release-please-manifest.json", "skills/pl4m/SKILL.md", HERMES, HERMES_ROUTES, HERMES_WINDOW]) {
       mkdirSync(dirname(join(dir, f)), { recursive: true });
       cpSync(join(repo, f), join(dir, f));
     }
@@ -153,6 +171,11 @@ function problemsWhenBroken(breakIt) {
         const m = JSON.parse(readFileSync(join(dir, file), "utf8"));
         change(m);
         writeFileSync(join(dir, file), JSON.stringify(m));
+      },
+      replace(file, from, to) {
+        const text = readFileSync(join(dir, file), "utf8");
+        if (!text.includes(from)) throw new Error(`self-test: ${file} has no ${from}`);
+        writeFileSync(join(dir, file), text.replace(from, to));
       },
       write(file, text) {
         mkdirSync(dirname(join(dir, file)), { recursive: true });
@@ -189,7 +212,15 @@ const FAULTS = [
   ["release-please names a file that is gone", (t) => t.edit(RELEASE_CONFIG, (c) => extraFiles(c).push({ type: "json", path: "gone.json", jsonpath: "$.version" })), RELEASE_CONFIG],
   [".release-please-manifest.json has another version", (t) => t.edit(".release-please-manifest.json", (m) => (m["."] = "9.9.9")), ".release-please-manifest.json"],
   ["a new manifest is not in release-please", (t) => t.write(".new-plugin/plugin.json", '{"version":"0.0.1"}'), RELEASE_CONFIG],
-  ["there is a plugin.yaml", (t) => t.write("plugin.yaml", "name: pl4m\n"), "plugin.yaml"],
+  ["plugin.yaml is missing", (t) => t.remove(HERMES), HERMES],
+  ["plugin.yaml has another name", (t) => t.replace(HERMES, "name: pl4m", "name: other"), HERMES],
+  ["plugin.yaml has another version", (t) => t.replace(HERMES, /^version: \S+/m.exec(readFileSync(join(repo, HERMES), "utf8"))[0], "version: 9.9.9"), HERMES],
+  ["plugin.yaml has another description", (t) => t.replace(HERMES, "description: ", "description: More. "), HERMES],
+  ["plugin.yaml asks for another Hermes", (t) => t.replace(HERMES, HERMES_NEEDS, ">=1.0.0"), HERMES],
+  ["release-please can't find the version in plugin.yaml", (t) => t.replace(HERMES, "# x-release-please-version", ""), HERMES],
+  ["release-please does not bump plugin.yaml", (t) => t.edit(RELEASE_CONFIG, (c) => extraFiles(c).splice(extraFiles(c).findIndex((e) => e.path === HERMES), 1)), RELEASE_CONFIG],
+  ["the routes for Hermes' window have another name", (t) => t.edit(HERMES_ROUTES, (m) => (m.name = "other")), HERMES_ROUTES],
+  ["the half for Hermes' window has another id", (t) => t.replace(HERMES_WINDOW, "id: 'pl4m'", "id: 'other'"), HERMES_WINDOW],
   ["a skill description is not valid YAML", (t) => t.write("skills/pl4m/SKILL.md", "---\nname: pl4m\ndescription: One thing: another\n---\n"), "skills/pl4m/SKILL.md"],
 ];
 
@@ -204,5 +235,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`FAIL  self-test: nothing was reported when ${what}`);
   }
   if (problems.length || missed) process.exit(1);
-  console.log(`PASS  manifests agree (${Object.keys(MANIFESTS).length} files, and server.json's URL); ${FAULTS.length} broken copies were all reported`);
+  console.log(`PASS  manifests agree (${Object.keys(MANIFESTS).length} files, plugin.yaml, and server.json's URL); ${FAULTS.length} broken copies were all reported`);
 }

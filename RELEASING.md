@@ -16,7 +16,7 @@
 2. **release-please opens a release PR.** On every push to `main`,
    `.github/workflows/release-please.yml` opens or updates one PR titled like
    `chore(main): release 0.6.0` (the next `feat:` after 0.5.1). It bumps
-   `.release-please-manifest.json` and `$.version` in every plugin manifest
+   `.release-please-manifest.json` and the version in every plugin manifest
    listed under `extra-files` in `release-please-config.json`, and prepends to
    `CHANGELOG.md`. `npm run validate` fails if a manifest with a version is
    missing from that list. `server.json` is deliberately not bumped: its
@@ -27,6 +27,13 @@
    package (`package.json` is private, dev-only), and the MCP Registry entry
    is only updated by hand (see "Publishing to the MCP Registry" below). Users
    get the new version from the marketplace on `/plugin marketplace update`.
+
+**Hermes doesn't wait for the release.** `hermes plugins install` and
+`hermes plugins update` take the newest commit on `main`, whatever its version, and
+Hermes looks once a day and updates by itself. Only a change that adds a tool, a hook
+or a permission waits for the person. So for Hermes, merging a pull request is the
+release. If the plugin needs something
+new from `@pl4m/cli`, release that first.
 
 ## Reading the current version
 
