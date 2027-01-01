@@ -1,7 +1,7 @@
 # The `pl4m` CLI
 
 `pl4m` (from `npx @pl4m/cli`, or installed) wraps the same API as the MCP
-server. Checked against `pl4m --help` from CLI 0.4.0. Use it for:
+server. Checked against `pl4m --help` from CLI 0.4.1. Use it for:
 
 - **anything already on disk**: a single `.html` or `.jsx` file, or a built
   directory (the hosted MCP refuses `file_path`; never retype a file into

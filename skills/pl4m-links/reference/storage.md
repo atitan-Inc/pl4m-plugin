@@ -58,7 +58,7 @@ Until they are:
   Buttondown, Beehiiv, ConvertKit, a Google Form), or
 - a `contact` block (opens the visitor's mail app; nothing stored).
 
-Collected-email capture is **coming soon**, pending storage rules. Don't build a
+pl4m can't collect emails in a page. Don't build a
 workaround in `custom.js`: posting to a third-party endpoint is blocked by the
 page's CSP (`connect-src` is the page's origin plus a few script CDNs;
 `form-action 'none'`), and storing it in the
