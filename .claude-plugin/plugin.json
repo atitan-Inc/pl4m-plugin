@@ -1,7 +1,7 @@
 {
   "name": "pl4m",
   "displayName": "Platform",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Give your agent instantly deployable webpages. Includes the pl4m MCP server and skills for publishing and for building pages, link-in-bio pages, decks, docs, reports, diagrams and art.",
   "author": {
     "name": "aTitan Inc.",
@@ -13,5 +13,13 @@
   "termsOfServiceUrl": "https://pl4m.com/terms",
   "repository": "https://github.com/atitan-Inc/pl4m-plugin",
   "license": "MIT",
-  "keywords": ["pl4m", "platform", "publish", "hosting", "artifacts", "mcp", "link-in-bio"]
+  "keywords": [
+    "pl4m",
+    "platform",
+    "publish",
+    "hosting",
+    "artifacts",
+    "mcp",
+    "link-in-bio"
+  ]
 }
