@@ -65,7 +65,7 @@ def serve(**more: object) -> None:
             say({"id": number, "ok": True, "cwd": os.getcwd(), "env": dict(os.environ), "args": sys.argv[2:], "pid": os.getpid()})
             continue
         if do == "open":
-            if command["path"].startswith("/slow/"):
+            if "/slow/" in command["path"]:
                 time.sleep(0.5)
             name = os.path.basename(command["path"])
             # A snapshot and a page with any other name are one plain file.
@@ -108,6 +108,9 @@ def leaves_an_heir() -> None:
 
 MODES = {
     "ok": serve,
+    "wrapper-of-a-stubborn-one": lambda: subprocess.run([sys.executable, __file__, "stubborn", *sys.argv[2:]]),
+    "stubborn": lambda: (serve(), time.sleep(600)),
+    "newer": lambda: serve(cli="9.9.9"),
     "deaf": lambda: (say(RECORDED["ready"]), time.sleep(600)),
     "noisy": lambda: ([print("x" * 1000, file=sys.stderr) for _ in range(500)], serve()),
     "wrapper": lambda: wrapper("ok"),

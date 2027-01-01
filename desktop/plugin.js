@@ -336,21 +336,24 @@ function usePage(app, cardId, active, insist = false) {
     let original = null
     let working = null
     let wanted = false
+    // Somebody asked, or the file changed. Without it, this only looks if all is still well.
+    let loud = false
+    let drawn = false
 
     const letGo = page => page && app.release(page, holder)
 
-    const openOnce = async () => {
-      let view
-
-      try {
-        view = await app.open(cardId, holder, insist)
-      } catch {
-        view = { state: 'notice', notice: 'INTERNAL' }
-      }
+    const openOnce = async mayKeep => {
+      // `null` is no answer, as from a gateway that is starting again.
+      const answer = await app.open(cardId, holder, insist).catch(() => null)
+      const view = answer ?? { state: 'notice', notice: 'INTERNAL' }
 
       if (!live) {
         letGo(view.page)
 
+        return
+      }
+
+      if (mayKeep && drawn && (!answer || view.state === 'waiting')) {
         return
       }
 
@@ -362,18 +365,26 @@ function usePage(app, cardId, active, insist = false) {
       }
 
       before.forEach(page => page !== shown && page !== original && letGo(page))
-      setState(old => ({ view: view.state === 'waiting' ? null : view, version: old.version + 1, waiting: view.state === 'waiting' }))
+      drawn = view.state !== 'waiting'
+      setState(old => ({
+        view: drawn ? view : null,
+        // The same copy again is the page that is there, perhaps with a form half filled in. An address of the
+        // viewer stays the same when the file changes, so there the frame always loads again.
+        version: old.version + (view.url?.startsWith('data:') && view.url === old.view?.url ? 0 : 1)
+      }))
     }
 
     /** One at a time. What comes in between is one more time afterwards. */
-    const open = () => {
+    const open = (quiet = false) => {
       wanted = true
+      loud ||= !quiet
 
       return (working ??= (async () => {
         try {
           while (wanted && live) {
-            wanted = false
-            await openOnce()
+            const mayKeep = !loud
+            wanted = loud = false
+            await openOnce(mayKeep)
           }
         } finally {
           working = null
@@ -395,7 +406,7 @@ function usePage(app, cardId, active, insist = false) {
 
         // Closed meanwhile, after a sleep or a restart. Or nobody could say yet where this window is.
         if (live && (answers.some(answer => answer?.open === false) || !pages.length)) {
-          await open()
+          await open(true)
         }
       } finally {
         asking = false

@@ -10,7 +10,7 @@ from unittest import mock
 
 from support import LONG, Events, TempCase, fake, gone
 
-from hermes import inline, runtime as module
+from hermes import inline, runtime as module, viewer as viewer_module
 from hermes.answers import Session
 from hermes.folders import HermesFolders
 from hermes.paths import Refused
@@ -217,6 +217,72 @@ class Process(RuntimeCase):
         self.runtime.status()
         self.mode = "ok"
         self.assertEqual(self.runtime.status(again=True)["tool"], "OK")
+
+    def test_check_again_after_an_update_runs_the_new_release(self) -> None:
+        """The viewer is healthy and the file is the same, as with the shim of a version manager."""
+        self.assertEqual(self.runtime.status()["version"], "0.4.1")
+        before = self.runtime.keeper.get().pid
+        self.mode = "newer"
+        self.assertEqual(self.runtime.status()["version"], "0.4.1")
+        found = self.runtime.status(again=True)
+        self.assertEqual((found["tool"], found["version"]), ("OK", "9.9.9"))
+        self.assertTrue(gone(before))
+
+    def test_a_tool_that_is_gone_is_never_ok(self) -> None:
+        card = self.card(self.one())
+        self.probe()
+        page = str(self.open(card)["page"])
+        before = self.runtime.keeper.get().pid
+        self.host.cli = "/gone/pl4m"
+        found = self.runtime.status()
+        self.assertEqual((found["tool"], found["file"]), ("CLI_MISSING", None))
+        # Only said: who looks at a page keeps it.
+        self.assertEqual(self.runtime.here(page, HOLDER), {"open": True})
+        self.assertEqual(self.runtime.status(again=True)["tool"], "CLI_MISSING")
+        self.assertTrue(gone(before))
+        self.assertIsNone(self.runtime.keeper.running())
+
+    def test_a_page_that_opens_while_somebody_checks_again_gets_an_answer(self) -> None:
+        """The viewer ends with the page half opened, so that opening gets no answer from it."""
+        card = self.card(self.one())
+        self.probe()
+        asked, answers = Events(), Events()
+        ask = Viewer.ask
+
+        def told(viewer: Viewer, command: str, timeout: float, **fields: object) -> dict[str, object]:
+            if command == "open":
+                asked("open")
+                command = "hang"
+            return ask(viewer, command, timeout, **fields)
+
+        def opening() -> None:
+            try:
+                answers(self.open(card)["state"])
+            except BaseException as error:  # noqa: BLE001 -- which one is the test's message
+                answers(error)
+
+        with mock.patch.object(Viewer, "ask", told):
+            threading.Thread(target=opening, daemon=True).start()
+            asked.wait_for(bool)
+            self.runtime.status(again=True)
+            answers.wait_for(bool)
+        self.assertEqual(answers.seen, [("page",)])
+
+    def test_a_page_that_opened_too_late_is_closed_when_nobody_wants_it(self) -> None:
+        slow = self.page("home/slow/one.html")
+        with mock.patch.object(module, "OPEN_SECONDS", 0.1), mock.patch.object(viewer_module, "ANSWER_SECONDS", LONG):
+            self.card(slow)
+        deadline = time.monotonic() + 10
+        while not self.runtime.opened._pages and time.monotonic() < deadline:
+            time.sleep(0.01)
+        [page] = self.runtime.opened._pages
+        viewer = self.runtime.keeper.get()
+        viewer.ask("status", LONG, page=page)
+        later = time.monotonic() + 1000
+        self.runtime.opened._now = lambda: later
+        self.runtime.opened.sweep()
+        with self.assertRaisesRegex(ViewerError, "not open"):
+            viewer.ask("status", LONG, page=page)
 
     def test_the_status_names_an_old_tools_version_and_a_different_outer_page(self) -> None:
         tool = Path(str(self.host.cli))

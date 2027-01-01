@@ -301,6 +301,76 @@ test('without the tool the page still shows, with the command to copy', async t 
   assert.deepEqual(frames(box), [FRAME])
 })
 
+// --- a page without the command-line tool ------------------------------------------------------------
+
+const focus = () => settle(() => window.dispatchEvent(new Event('focus')))
+
+/** A panel whose page has no id. `say(...)` changes what the next open answers, or throws. */
+async function toolless(t) {
+  let answer = () => page({ tool: 'CLI_MISSING', page: undefined, local: false, url: 'data:text/html,one' })
+  const ctx = gateway({ [OPEN]: () => answer(), 'GET /status': () => ({ tool: 'CLI_MISSING', looked: [] }), 'POST /check-again': () => ({ tool: 'CLI_MISSING', looked: [] }) })
+  return { ...(await panel(t, ctx)), say: next => (answer = next) }
+}
+
+test('looking away and back leaves a page without the tool as it is', async t => {
+  const { box, ctx } = await toolless(t)
+  const frame = box.querySelector('iframe')
+  await focus()
+  await focus()
+  assert.equal(ctx.count(OPEN), 3)
+  assert.ok(box.querySelector('iframe') === frame)
+})
+
+test('a changed file without the tool shows on the next look', async t => {
+  const { box, say } = await toolless(t)
+  const frame = box.querySelector('iframe')
+  say(() => page({ tool: 'CLI_MISSING', page: undefined, local: false, url: 'data:text/html,two' }))
+  await focus()
+  assert.deepEqual(frames(box), ['data:text/html,two'])
+  assert.ok(box.querySelector('iframe') !== frame)
+})
+
+test('asking for the page again draws it anew, also when it is the same', async t => {
+  const { box } = await toolless(t)
+  const frame = box.querySelector('iframe')
+  await click(box, 'Check again')
+  assert.deepEqual(frames(box), ['data:text/html,one'])
+  assert.ok(box.querySelector('iframe') !== frame)
+})
+
+test('a gateway that doesn’t answer for a moment takes no page away, and a real answer does', async t => {
+  const { box, say } = await toolless(t)
+  const frame = box.querySelector('iframe')
+  say(() => Promise.reject(new Error('503')))
+  await focus()
+  assert.ok(box.querySelector('iframe') === frame)
+  say(() => ({ state: 'notice', notice: 'CLEANED_UP', title: 'x', path: '~/x' }))
+  await focus()
+  assert.match(box.textContent, /cleaned up/)
+  assert.deepEqual(frames(box), [])
+})
+
+test('with the tool too, a page that was closed stays on screen until the gateway answers', async t => {
+  let back = true
+  const { box, ctx } = await panel(t, gateway({ [HERE]: () => ({ open: false }), [OPEN]: () => (back ? page() : Promise.reject(new Error('503'))) }))
+  const frame = box.querySelector('iframe')
+  back = false
+  await focus()
+  assert.equal(ctx.count(OPEN), 2)
+  assert.ok(box.querySelector('iframe') === frame)
+  back = true
+  await focus()
+  assert.ok(box.querySelector('iframe') !== frame)
+})
+
+test('when somebody asks and nobody answers, that is said', async t => {
+  const { box, say } = await toolless(t)
+  say(() => Promise.reject(new Error('503')))
+  await click(box, 'Check again')
+  assert.match(box.textContent, /could not be shown/)
+  assert.deepEqual(frames(box), [])
+})
+
 // --- Connect ------------------------------------------------------------------------------------------
 
 test('Connect says what it found, and “Reconnect” when it was connected before', async t => {

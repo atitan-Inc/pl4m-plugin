@@ -170,6 +170,22 @@ class Process(ViewerCase):
             self.until(lambda inner=inner: gone(inner))
             self.assertTrue(gone(viewer.pid), mode)
 
+    def test_a_child_that_does_not_end_by_itself_is_ended(self) -> None:
+        def closed(viewer: Viewer) -> None:
+            viewer.close()
+
+        def wrapper_died(viewer: Viewer) -> None:
+            os.kill(viewer.pid, signal.SIGKILL)
+
+        for end in (closed, wrapper_died):
+            with self.subTest(end.__name__):
+                viewer = self.start("wrapper-of-a-stubborn-one")
+                inner = int(viewer.ask("facts", LONG)["pid"])
+                self.addCleanup(lambda inner=inner: gone(inner) or os.kill(inner, signal.SIGKILL))
+                self.assertNotEqual(inner, viewer.pid)
+                end(viewer)
+                self.until(lambda inner=inner: gone(inner), 10.0)
+
     def test_the_end_of_the_process_counts_not_the_end_of_its_output(self) -> None:
         viewer = self.start("leaves-a-heir")
         heir = int(viewer.ready["heir"])
@@ -178,8 +194,8 @@ class Process(ViewerCase):
         self.assertFalse(viewer.alive)
         self.assertFalse(gone(heir))
 
-    def until(self, wanted: object) -> None:
-        deadline = time.monotonic() + LONG
+    def until(self, wanted: object, seconds: float = LONG) -> None:
+        deadline = time.monotonic() + seconds
         while not wanted():  # type: ignore[operator]
             self.assertLess(time.monotonic(), deadline)
             time.sleep(0.01)

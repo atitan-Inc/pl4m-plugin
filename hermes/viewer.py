@@ -349,9 +349,18 @@ class ViewerKeeper:
     def check_again(self) -> None:
         """Forgets an old, slow or missing tool, so that the next use looks again."""
         with self._lock:
-            self._failed = None
-            self._wait_until = 0.0
-            self._starts.clear()
+            self._forget()
+
+    def start_over(self) -> None:
+        """The same, and ends the viewer that runs. The next use starts the tool that is there now."""
+        with self._lock:
+            self._end()
+            self._forget()
+
+    def _forget(self) -> None:
+        self._failed = None
+        self._wait_until = 0.0
+        self._starts.clear()
 
     def replace_frozen(self) -> bool:
         """Ends a viewer that no longer reacts. The next use starts another."""

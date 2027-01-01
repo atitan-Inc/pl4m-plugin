@@ -37,6 +37,8 @@ class Facts(TempCase):
             '<p style="background:url(a.png)">',
             "<script type=module>import x from './x.js'</script>",
             "<script>fetch('/data.json')</script>",
+            "<script>fetch('data.json').then(draw)</script>",
+            '<script>await fetch( "data/2026.csv", {})</script>',
         ):
             self.assertTrue(pages.needs_other_files(text.encode()), text)
 
@@ -48,6 +50,8 @@ class Facts(TempCase):
             '<link rel="canonical" href="/x">',
             "<style>a{fill:url(#gradient)}</style>",
             "<script>const a = 'x/y'</script>",
+            "<script type=module>import React from 'react'; import 'three'; await import('chart.js')</script>",
+            "<script>fetch('https://x.example/a.json'); fetch('//x.example/a'); fetch('data:,x'); fetch('blob:x'); fetch(url)</script>",
             "",
         ):
             self.assertFalse(pages.needs_other_files(text.encode()), text)

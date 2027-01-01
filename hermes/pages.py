@@ -102,7 +102,9 @@ _SOURCES = {
 }
 _LINKS = {"stylesheet", "icon", "preload", "modulepreload", "manifest"}
 _CSS_FILE = re.compile(r"""(?:url\(\s*["']?|@import\s+["'])([^"')\s]+)""", re.IGNORECASE)
-_JS_FILE = re.compile(r"""(?:\bfrom\s{0,20}|\bimport\s{0,20}\(?\s{0,20}|\bfetch\(\s{0,20})["'](\.{0,2}/[^"']{1,500})["']""")
+# A bare name in an import is a package, and in a `fetch` a file beside the page.
+_JS_FILE = re.compile(r"""(?:\bfrom\s{0,20}|\bimport\s{0,20}\(?\s{0,20})["'](\.{0,2}/[^"']{1,500})["']""")
+_JS_FETCH = re.compile(r"""\bfetch\(\s{0,20}["']([^"']{1,500})["']""")
 _ELSEWHERE = re.compile(r"(?:[a-z][a-z0-9+.-]*:|//|#)", re.IGNORECASE)
 
 
@@ -151,8 +153,10 @@ class _Files(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._inside == "style":
             self._css(data)
-        elif self._inside == "script" and _JS_FILE.search(data):
-            self.found = True
+        elif self._inside == "script":
+            self.found = self.found or _JS_FILE.search(data) is not None
+            for address in _JS_FETCH.findall(data):
+                self._look(address)
 
     def _css(self, text: str) -> None:
         for address in _CSS_FILE.findall(text):

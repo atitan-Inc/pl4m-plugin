@@ -340,10 +340,13 @@ class Runtime:
     # --- the settings page --------------------------------------------------------------------
 
     def status(self, again: bool = False) -> dict[str, object]:
-        """The command-line tool: which one, and whether it works. Starts it if need be."""
+        """The command-line tool: which one, and whether it works. Starts it if need be.
+
+        `again` ends the viewer that runs, also a healthy one: after an update it is still the old release. The
+        tool's file doesn't tell, because the shims of version managers stay the same.
+        """
         if again:
-            self.keeper.replace_frozen()
-            self.keeper.check_again()
+            self.keeper.start_over()
         search = self._search()
         found: dict[str, object] = {
             "install": INSTALL_COMMAND,
@@ -351,13 +354,16 @@ class Runtime:
             "where": search.where,
             "looked": [_display(Path(one)) for one in search.looked],
         }
+        if search.file is None:
+            # A viewer from before may still run. Its pages stay, and only the tool is missing.
+            return {**found, "tool": "CLI_MISSING", "version": ""}
         try:
             viewer = self._viewer()
         except ViewerError as error:
-            old = error.code == "CLI_OLD" and search.file is not None
+            old = error.code == "CLI_OLD"
             return {**found, "tool": error.code, "version": self._old_version(search.file) if old else ""}
         version = str(viewer.ready.get("cli") or "")[:40]
-        older = inline.compare_shells(search.file.resolve(), version) if search.file else None
+        older = inline.compare_shells(search.file.resolve(), version)
         return {**found, "tool": {"cli": "CLI_BEHIND", "plugin": "PLUGIN_BEHIND", None: "OK"}[older], "version": version}
 
     def _old_version(self, cli: Path) -> str:
