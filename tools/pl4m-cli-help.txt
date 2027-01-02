@@ -1,7 +1,10 @@
 pl4m — publish artifacts to Platform
 
-  pl4m login --token                      read a personal API token from stdin
-  pl4m logout                             forget it
+  pl4m login                              sign in from the browser (a key for 90 days)
+        --paste                           no browser on this computer: paste a code instead
+        --no-open                         print the link, open nothing
+        --token                           read an API key from stdin instead
+  pl4m logout                             forget the key here; it does not revoke it
 
   pl4m publish <file|dir|archive> [id]    publish; a directory is zipped client-side
         --title T  --slug S  --owner ID  --release  --kind html|jsx|vite
@@ -33,10 +36,11 @@ pl4m — publish artifacts to Platform
                                           the whole site into ./pl4m-site/: a folder per
                                           path + pl4m.site.json; never overwrites a local
                                           change unless --force, and says what moved
-  pl4m preview [--dir DIR] [--port 4321] [--runtime-origin URL]
-                                          serve ./pl4m-site/ on http://127.0.0.1:4321/
-                                          under the app's top bar (pages on port+1),
-                                          with the site's routing and headers; local only
+  pl4m preview <file.html|folder>         show a page on http://127.0.0.1:4321/ before you
+                                          publish it, and again on every edit; local only
+  pl4m preview [--dir DIR]                the same for ./pl4m-site/, routed like the site
+        [--port 4321]                     the pages are on the next port up
+        [--runtime-origin URL]            where a built React page loads React from
 
   pl4m tag <id> [--add a,b] [--remove c]  tag or untag an artifact by name
   pl4m tags [--owner ID]                  the workspace's tags and their counts
@@ -55,6 +59,12 @@ pl4m — publish artifacts to Platform
 
   pl4m share <id> --to <email|user-id>    share with a person, on a paid plan (--org for an org id)
                    [--message TEXT]       a note for the notification email
+  pl4m link <id>                          what "Anyone with the link" asks for on a page
+        --anyone view|comment             opens the page to anyone with the link, straight away
+        --anyone off                      turns the link off
+        --require-sign-in on|off          ...an account as well
+        --set-password | --remove-password  ...a password (asked for, or read from stdin;
+                                          never an argument). On a paid plan
   pl4m share-with-team <id> [--folder ID] one of your Drafts becomes visible to the team
                    [--inherit|--keep-private]  ...into a folder shared with people (Free: private)
   pl4m release <id> [version-id]          make a version live
@@ -64,6 +74,13 @@ pl4m — publish artifacts to Platform
   pl4m site mount <id> <path>             put an artifact on your site AT A PUBLIC URL
   pl4m site open <handle> [path]          print a URL that opens a site (any handle) at a path
   pl4m site domains [--owner ID]          your custom domains, and the records each needs
+  pl4m site domains add <hostname>        add one, and get its DNS records (--allow-root for a root)
+  pl4m site domains check <hostname>      look at its DNS and certificate now
+  pl4m site domains remove <hostname>     take it off the site; asks for its name, or --confirm NAME
+  pl4m username check <name>              is this username (or a team's site address) free?
+  pl4m username claim <name>              claim it FOR GOOD; asks for its name, or --confirm NAME
+                                          a claim, and changing domains, need an API key with
+                                          sites:manage, which a default key does not have
   pl4m check [--owner ID]                 check every link on your site (server side)
   pl4m check <dir> --path /docs/          ...as if <dir> were mounted at /docs/
                                           exit 1 if a link is broken or the check is incomplete
@@ -73,9 +90,10 @@ pl4m — publish artifacts to Platform
 
 Exit codes, the same for every command: 0 done, 1 refused, 2 usage (nothing
 sent), 3 update the CLI, 4 auth (token, scope or role), 5 plan or quota,
-6 network or server, 7 published but waiting for an admin.
+6 network or server, 7 waiting for a person, such as an admin to put a page on
+the site.
 
-Auth: `pl4m login --token`, or PL4M_TOKEN in the environment. The token is
+Auth: `pl4m login`, or PL4M_TOKEN in the environment (the only way in CI). A token is
 never accepted as an argument — it would be in your shell history and in `ps`.
 
 When a newer release exists, one hint line appears on stderr at most once a day.
@@ -98,12 +116,18 @@ no token. A team workspace's site is members-only unless its owners or admins
 made it public, so check `audience` in `pl4m site list` before mounting.
 Un-mounting makes it private again.
 
-`pl4m preview` is not the site. It answers only on 127.0.0.1, only to its own
-Host name, and serves each path from its folder with the serve Worker's own
-routing, so what you see is what the site would serve once published. A path
-you add to pl4m.site.json by hand ("/contact/": { "folder": "contact" }) is
-served too. JSX pages need --runtime-origin for their runtime to load.
-The bar's Share and Versions act on the real artifact through a local proxy
+`pl4m preview` is not the site. It answers only on this computer. It serves what
+`pl4m publish` would send and says what it leaves out: dotfiles, keys and links
+that lead outside. One file is that one file, and a folder needs an index.html.
+An edit loads the page again, from the address you opened and from the top.
+A pl4m-site/ is served path by path with the serve Worker's own routing, so what
+you see is what the site would serve once published. The pages have an address of their
+own, http://<random>.localhost:4322/, new for each run, so a page can't read
+your other local apps' cookies. Chrome, Edge and Firefox open it; Safari may
+not, and the bar then says so.
+A path you add to pl4m.site.json by hand ("/contact/": { "folder": "contact" })
+is served too. A .jsx or .tsx file has to be published before it can be shown.
+For a site, the bar's Share and Versions act on the real artifact through a local proxy
 that adds your `pl4m login` token; the token never reaches the browser.
 An unpublished folder gets a Publish button, which asks first.
 

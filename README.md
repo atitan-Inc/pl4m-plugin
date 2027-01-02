@@ -119,11 +119,10 @@ Longer version, per client: https://pl4m.com/connect.md and https://docs.pl4m.co
 
 ### Without MCP
 
-The CLI publishes a file or a built folder from your disk. Create a token under
-[Connect agents](https://app.pl4m.com/settings/agents) in the Platform app, then:
+The CLI publishes a file or a built folder from your disk:
 
 ```sh
-npx @pl4m/cli login --token     # paste the token when it waits for input
+npx @pl4m/cli login             # press Allow in your browser
 npx @pl4m/cli publish dist/
 ```
 
