@@ -16,7 +16,8 @@ argument (shell history, `ps`). `pl4m logout` forgets the key here; it doesn't
 revoke it.
 
 The key from `pl4m login` lasts 90 days and can read, publish and share. **The
-site, domain and username commands, `pl4m check` and `pl4m pull --site` need more.**
+site, domain and username commands, `pl4m check`, `pl4m pull --site` and
+`pl4m publish --site-path` (`none` too) need more.**
 For those the user makes a key with the site permissions in
 [Agents & API keys](https://app.pl4m.com/settings/agents?tab=keys), runs
 `pl4m login --token` and pastes it there, never in the chat.

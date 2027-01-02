@@ -2,8 +2,8 @@
 
 - **The `pl4m` server is installed but signed out:** it only needs its sign-in. Ask
   your user to do it (`/mcp` in Claude Code).
-- **You can run commands, but your app can't sign in to an MCP server:** use the CLI,
-  after `npx @pl4m/cli login` ([cli.md](cli.md)).
+- **You can run commands, your user is at that computer, and your app can't sign in
+  to an MCP server:** use the CLI, after `npx @pl4m/cli login` ([cli.md](cli.md)).
 
 In any other case:
 
