@@ -2,19 +2,19 @@
   "ready": {
     "type": "ready",
     "protocol": 1,
-    "cli": "0.4.1",
+    "cli": "0.4.2",
     "features": [
       "open",
       "inline",
       "probe"
     ],
-    "port": 55822,
+    "port": 60369,
     "account": null
   },
   "open one.html": {
     "ok": true,
-    "page": "p_c64830b873b420a8",
-    "url": "http://1kcpdqatuc20rui252m7uc7071.localhost:55822/_pl4m/frame",
+    "page": "p_1eacffacfd165146",
+    "url": "http://089vj8nmmifo19br0ccacscc41.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 30,
     "hash": "sha256:d77ed849cee4eef7c8311257fcd9e752baa662e9484eed76b4d1c994d2592947",
@@ -25,8 +25,8 @@
   "status one.html": {
     "ok": true,
     "requested": false,
-    "page": "p_c64830b873b420a8",
-    "url": "http://1kcpdqatuc20rui252m7uc7071.localhost:55822/_pl4m/frame",
+    "page": "p_1eacffacfd165146",
+    "url": "http://089vj8nmmifo19br0ccacscc41.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 30,
     "hash": "sha256:d77ed849cee4eef7c8311257fcd9e752baa662e9484eed76b4d1c994d2592947",
@@ -44,8 +44,8 @@
   },
   "open data.html": {
     "ok": true,
-    "page": "p_88d56f804ddd1687",
-    "url": "http://0q0fd2a31q9gch12gt198tg6eb.localhost:55822/_pl4m/frame",
+    "page": "p_796223284971ea61",
+    "url": "http://132vj4d7sstec41u0qjr42j1c8.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 35,
     "hash": "sha256:9b116a31aa2cae9a07cb8a076b5510d9948e8bd1bb4054a1701f31fd2e7f2d8a",
@@ -56,8 +56,8 @@
   "status data.html": {
     "ok": true,
     "requested": false,
-    "page": "p_88d56f804ddd1687",
-    "url": "http://0q0fd2a31q9gch12gt198tg6eb.localhost:55822/_pl4m/frame",
+    "page": "p_796223284971ea61",
+    "url": "http://132vj4d7sstec41u0qjr42j1c8.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 35,
     "hash": "sha256:9b116a31aa2cae9a07cb8a076b5510d9948e8bd1bb4054a1701f31fd2e7f2d8a",
@@ -77,8 +77,8 @@
   },
   "open site": {
     "ok": true,
-    "page": "p_b15c2fd073d6990c",
-    "url": "http://4ms8u16jnpbbu7hvnlgo00f56h.localhost:55822/_pl4m/frame",
+    "page": "p_0225dfcf87d5512c",
+    "url": "http://6b4agmt1g8m23v200i2t62dto8.localhost:60369/_pl4m/frame",
     "files": 2,
     "bytes": 27,
     "hash": "sha256:adcc4ae21bcee975a7058992d95a52d518a59d2dd8c192c5e35378f361f6de2e",
@@ -94,8 +94,8 @@
   "status site": {
     "ok": true,
     "requested": false,
-    "page": "p_b15c2fd073d6990c",
-    "url": "http://4ms8u16jnpbbu7hvnlgo00f56h.localhost:55822/_pl4m/frame",
+    "page": "p_0225dfcf87d5512c",
+    "url": "http://6b4agmt1g8m23v200i2t62dto8.localhost:60369/_pl4m/frame",
     "files": 2,
     "bytes": 27,
     "hash": "sha256:adcc4ae21bcee975a7058992d95a52d518a59d2dd8c192c5e35378f361f6de2e",
@@ -115,8 +115,8 @@
   },
   "open big.html": {
     "ok": true,
-    "page": "p_36515991e1c1d6cf",
-    "url": "http://00bv85l7fvk16ivllrdl9u0gfp.localhost:55822/_pl4m/frame",
+    "page": "p_8f94f7eac5a66e6b",
+    "url": "http://300ekgkjd91ot55llei6c8uqtu.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 2000000,
     "hash": "sha256:005de7689c5ae5bf0528616d5aebbf885efb48e7638460d057a06a04ce1b45b0",
@@ -127,8 +127,8 @@
   "status big.html": {
     "ok": true,
     "requested": false,
-    "page": "p_36515991e1c1d6cf",
-    "url": "http://00bv85l7fvk16ivllrdl9u0gfp.localhost:55822/_pl4m/frame",
+    "page": "p_8f94f7eac5a66e6b",
+    "url": "http://300ekgkjd91ot55llei6c8uqtu.localhost:60369/_pl4m/frame",
     "files": 1,
     "bytes": 2000000,
     "hash": "sha256:005de7689c5ae5bf0528616d5aebbf885efb48e7638460d057a06a04ce1b45b0",
@@ -153,8 +153,8 @@
   },
   "probe": {
     "ok": true,
-    "page": "p_e92478a693ccbe6a",
-    "url": "http://3q91ovqenpj7tc656mkh5s0qib.localhost:55822/_pl4m/frame"
+    "page": "p_cc0498d12330f81e",
+    "url": "http://4c0jfi3pmc86hv63c72qc16tst.localhost:60369/_pl4m/frame"
   },
   "status probe": {
     "ok": true,

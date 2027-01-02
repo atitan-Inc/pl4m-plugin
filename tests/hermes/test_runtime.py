@@ -220,10 +220,10 @@ class Process(RuntimeCase):
 
     def test_check_again_after_an_update_runs_the_new_release(self) -> None:
         """The viewer is healthy and the file is the same, as with the shim of a version manager."""
-        self.assertEqual(self.runtime.status()["version"], "0.4.1")
+        self.assertEqual(self.runtime.status()["version"], "0.4.2")
         before = self.runtime.keeper.get().pid
         self.mode = "newer"
-        self.assertEqual(self.runtime.status()["version"], "0.4.1")
+        self.assertEqual(self.runtime.status()["version"], "0.4.2")
         found = self.runtime.status(again=True)
         self.assertEqual((found["tool"], found["version"]), ("OK", "9.9.9"))
         self.assertTrue(gone(before))

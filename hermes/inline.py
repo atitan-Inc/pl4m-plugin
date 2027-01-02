@@ -23,7 +23,7 @@ MAX_ADDRESS_BYTES = 2_097_152
 _BYTE_ORDER_MARK = "\N{ZERO WIDTH NO-BREAK SPACE}"
 SHELL_FILE = Path(__file__).with_name("page-shell.html")
 # The release of the command-line tool that SHELL_FILE is from.
-SHELL_CLI = (0, 4, 1)
+SHELL_CLI = (0, 4, 2)
 
 
 def own_shell() -> str:

@@ -123,6 +123,9 @@ class WhichIsOlder(TempCase):
         shell.write_text("another")
         self.assertEqual(inline.compare_shells(cli, "9.0.0"), "plugin")
         self.assertEqual(inline.compare_shells(cli, "0.0.9"), "cli")
+        # The releases on both sides of the one that our copy is from.
+        self.assertEqual(inline.compare_shells(cli, "0.4.1"), "cli")
+        self.assertEqual(inline.compare_shells(cli, "0.4.2"), "plugin")
         self.assertEqual(inline.compare_shells(cli, "nonsense"), "cli")
 
 
