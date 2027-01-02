@@ -10,9 +10,9 @@ server. Checked against `pl4m --help` from CLI 0.4.1. Use it for:
 - the site workspace (pull, preview, check),
 - when the MCP server isn't connected.
 
-**Auth**: `PL4M_TOKEN` in the environment, or `pl4m login --token`, which
-reads the token from **stdin**. Never pass a token as an argument (shell
-history, `ps`). Ask the user to paste it themselves. `pl4m logout` forgets it.
+**Auth**: `pl4m login` (the user presses Allow in the browser), or `PL4M_TOKEN`
+in the environment. Never pass a token as an argument (shell history, `ps`).
+`pl4m logout` forgets it.
 
 | Command | Does | MCP equivalent |
 |---|---|---|

@@ -80,9 +80,8 @@ Use `--owner … --team` only when the user asked for it: everyone in that
 workspace can open the page at once. Without it, on a team, a new page lands
 in your Drafts.
 
-`npx @pl4m/cli` if `pl4m` isn't installed; sign in once with
-`pl4m login --token` (reads stdin: the user pastes it, never on a command
-line). The CLI packs a directory into one archive and uploads it, skipping
+`npx @pl4m/cli` if `pl4m` isn't installed; sign in once with `pl4m login` (the
+user presses Allow in the browser). The CLI packs a directory into one archive and uploads it, skipping
 dotfiles, `*.pem`/`*.key` and anything outside the directory. Each skipped
 path is printed: read them. On a local stdio MCP server, `file_path` works
 and the skips come back as `SKIPPED_FILES` warnings.

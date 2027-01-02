@@ -106,6 +106,8 @@ Every client uses the same address: `https://app.pl4m.com/mcp`.
   ```json
   { "mcpServers": { "pl4m": { "url": "https://app.pl4m.com/mcp" } } }
   ```
+- **An agent in a chat** (iMessage, Telegram) that can't add an MCP server: in a
+  private chat, ask it to read https://pl4m.com/connect.md.
 - **Anything else**: add a remote MCP server (Streamable HTTP, OAuth) at the
   address above. Cline steps are in [llms-install.md](llms-install.md).
 

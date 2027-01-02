@@ -5,10 +5,10 @@ description: Publish, update, version, share and host artifacts on Platform (pl4
 
 # Publishing with Platform (pl4m)
 
-The `pl4m` MCP server (`https://app.pl4m.com/mcp`, OAuth, no key in any file)
-publishes, versions, shares, tags and mounts artifacts. **`tools/list` is the
-authority on names and arguments**: read a tool's description before calling
-it.
+The `pl4m` MCP server (`https://app.pl4m.com/mcp`) publishes, versions, shares,
+tags and mounts artifacts. No `pl4m` tools?
+[Connect first](reference/connecting.md). **`tools/list` is the authority on
+names and arguments**: read a tool's description before calling it.
 
 ## Every time
 
