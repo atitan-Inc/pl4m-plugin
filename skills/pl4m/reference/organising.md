@@ -114,9 +114,9 @@ Tags organise; they never change who can read anything.
   explicit yes first.
 - Share a whole folder with `share_folder`, revoke with
   `revoke_folder_share` ([sharing.md](sharing.md)).
-- If `create_folder` answers `QUOTA_EXCEEDED` (the plan's folder cap: 25 on
-  Free), tags are the organising tool: say so once, then do everything else
-  for real.
+- If `create_folder` answers `QUOTA_EXCEEDED` (folders are capped until the
+  user confirms their email; no plan caps them after that), tags are the
+  organising tool: say so once, then do everything else for real.
 
 **Always tell the user where things went**: title, tags, folder, and the
 link.
