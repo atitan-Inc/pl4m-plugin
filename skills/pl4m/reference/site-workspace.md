@@ -113,7 +113,7 @@ checking. Each finding has `page`, `file`, `line`, `column`, `href`,
   hit. The CLI exits 1 on any finding **and** on an incomplete check, so
   `pl4m check && …` is safe to chain.
 - **It's metered.** Each check counts against `site.link_checks_per_hour`,
-  the site owner's budget: 30 on Free and Standard, 120 on Pro and Team,
+  the site owner's budget: 30 on Free, 120 on Pro and Team,
   5 unverified. The link half of a dry run counts too. `usage` (`used` /
   `limit`) shows what's left. Over the limit is `RATE_LIMITED` with a retry
   time. Don't loop on it: tell the user when checks are available again.

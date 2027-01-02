@@ -1,6 +1,6 @@
 ---
 name: pl4m-links
-description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Standard, Pro or Team), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
+description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Pro or Team), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
 ---
 
 # Link pages with pl4m

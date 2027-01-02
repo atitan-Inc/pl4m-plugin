@@ -83,8 +83,8 @@ Shapes, JSX errors, limits:
   Unless `may_enable_site` is false, move with
   `folder_sharing="keep_private"`, which keeps it off, or get an explicit yes
   first. The same goes for `share_with_team(folder_id=…)`.
-- If `create_folder` answers `QUOTA_EXCEEDED` (the plan's folder cap: 25 on
-  Free), organise with tags and say so once.
+- If `create_folder` answers `QUOTA_EXCEEDED` (capped until the user
+  confirms their email), organise with tags and say so once.
 - **Teams**: a new page with no `folder_id` or `visibility` lands in your
   Drafts, which only you can see (the result says `visibility: "private"`).
   `share_with_team(artifact_id)` shows it to the whole team; a team
