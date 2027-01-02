@@ -11,7 +11,7 @@ The flow in detail (pull, preview, check, dry runs, every conflict kind) is
 An owner's **site** is `https://<handle>.pl4m.site/`, and `list_site`
 reports it as `site.url` (absent until a handle is claimed). The one to give
 people is `site.address` ([Addresses](#addresses)). **Sites are a
-paid feature (Standard, Pro and Team).** Call `list_orgs` first. If
+paid feature (Pro and Team).** Call `list_orgs` first. If
 `may_enable_site` is false, the owner can't mount anything, so **stop at the
 one link**. To find out why, run `plan_mount` (it writes nothing) and read
 `refusal.code`:
@@ -19,7 +19,7 @@ one link**. To find out why, run `plan_mount` (it writes nothing) and read
 - `EMAIL_UNVERIFIED`: the account's email isn't confirmed. Tell the user to
   confirm it (free, one click in the app), then try again.
 - `QUOTA_EXCEEDED`, or anything else: the plan has no site. Tell the user
-  that a public site address needs Standard or higher.
+  that a public site address needs Pro or Team.
 
 Don't guess it from the plan name: a plan never says `unverified`, so a
 user with an unconfirmed email would be told to pay. Don't call

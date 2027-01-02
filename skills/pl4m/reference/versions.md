@@ -6,7 +6,7 @@ Call `list_orgs` once. For each owner it reports `releases_on_publish`,
 `may_claim_handle` and `may_enable_site`. Decide from the flags, not from a
 plan name.
 
-- **`releases_on_publish: true`** (today: Free and Standard): a publish goes
+- **`releases_on_publish: true`** (today: Free): a publish goes
   live immediately. Every publish to a mounted artifact **is** a release, so
   check before you publish.
 - **`releases_on_publish: false`** (today: Pro and Team): a publish is an
@@ -69,7 +69,7 @@ makes a new version and loses the history's meaning. If there's nothing
 earlier (`INVALID_STATE`), publish a fix instead.
 
 **How far back you can roll** depends on the plan, not on the flag: Free
-keeps the live version plus one previous (one step back); Standard, Pro and
-Team keep the full history. `list_versions` shows what's actually there.
+keeps the live version plus one previous (one step back); Pro and Team keep
+the full history. `list_versions` shows what's actually there.
 
 Viewers see a release or rollback within about ten seconds.
