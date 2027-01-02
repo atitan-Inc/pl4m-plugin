@@ -144,7 +144,7 @@ Neither writes anything. Both return:
 | `reserved` | `/_pl4m/` or `/_t/`, or `/u/` on an org site | pick another path |
 | `invalid_path` | not a valid site path | fix the spelling |
 | `not_authorised` | this credential may not route there (on an org site, a plain member only gets `/u/<their-handle>/`) | an owner or admin does it, or use the member's own section |
-| `handle_hold` | `/u/<handle>/` on an org site, where the handle was given up and is held for its previous holder for 90 days | pick another path |
+| `handle_hold` | `/u/<handle>/` on an org site, where the handle was changed less than 90 days ago and is held for its former owner | pick another path |
 | `section_unavailable` | `/u/<handle>/` where nobody holds the handle, or the holder isn't a current member | pick another path, or an owner or admin decides |
 
 Not blocking (it will happen, so say so before you go ahead):
