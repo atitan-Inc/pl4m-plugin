@@ -119,8 +119,7 @@ the index's path always wins. More: [site-workspace.md](site-workspace.md#6-inde
   DNS records the user must add; then `check_domain(hostname=…)` looks again,
   and is what makes a finished domain go live. `remove_domain(hostname=…)`
   without `confirm` writes nothing and says what would stop. With it, a live
-  domain and every link to it stop at once, so get the user's yes first. No
-  CLI command adds or removes one.
+  domain and every link to it stop at once, so get the user's yes first.
 
 ## Linking between pages: relative, never `/about`
 
