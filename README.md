@@ -53,6 +53,40 @@ On Claude Code 2.1.275 or later, installing is one step:
 `claude plugin marketplace add atitan-Inc/pl4m-plugin`, then
 `claude plugin install pl4m@pl4m`.
 
+### Hermes
+
+With Hermes 1.1.2 or newer, this plugin also shows your pages inside Hermes: a
+card in the chat, and the page beside it in a side panel that reloads as the page
+changes. It works in Hermes Desktop and the Webapp.
+
+```
+hermes plugins install atitan-Inc/pl4m-plugin --enable
+npm install -g @pl4m/cli
+```
+
+Then, in Hermes:
+
+1. **Turn on the screen.** Hermes has two switches for a plugin. `--enable` was the
+   first. The second is in **Hermes Market → Plugins** (**Capabilities → Plugins** in
+   the classic look): turn on **Platform**.
+2. **Connect Platform.** Open **Settings → Plugins → Platform** and press
+   **Connect Platform**. Your browser opens, and you sign in there. Without a
+   window, use `hermes mcp add pl4m --url https://app.pl4m.com/mcp --auth oauth`.
+
+Ask for a page, and it appears in the chat. It is on your computer only, until you
+ask Hermes to publish it.
+
+The second command installs the Platform command-line tool, which the plugin uses
+to show pages. Without it you still see pages that are one file. The plugin starts
+it in the background, and never installs or updates it. If Hermes asks about "Node
+dependencies" while it installs the plugin, answer no: they are for working on this
+repo.
+
+**Updating from 0.6 or older.** The new version needs Hermes 1.1.2: run
+`hermes update` first. An older Hermes keeps the version it has. After the update
+Hermes can't publish until you press **Connect Platform** once. You don't have to
+sign in again.
+
 ### Other agents
 
 Every client uses the same address: `https://app.pl4m.com/mcp`.
@@ -85,8 +119,6 @@ Every client uses the same address: `https://app.pl4m.com/mcp`.
   `codex mcp login pl4m`.
 - **Gemini CLI**: `gemini extensions install https://github.com/atitan-Inc/pl4m-plugin`,
   then `/mcp auth pl4m` inside Gemini CLI. Adds the skills too.
-- **Hermes**: `hermes plugins install atitan-Inc/pl4m-plugin --enable`, then
-  `hermes mcp login pl4m`. Adds the skills too.
 - **OpenClaw**: the first command adds the skills, the other two connect the
   server and sign you in:
   ```sh
@@ -117,11 +149,12 @@ Longer version, per client: https://pl4m.com/connect.md and https://docs.pl4m.co
 
 ### Without MCP
 
-The CLI publishes a file or a built folder from your disk. Create a token under
-[Connect agents](https://app.pl4m.com/settings/agents) in the Platform app, then:
+The CLI publishes a file or a built folder from your disk. `login` opens Platform in
+your browser: check the account and press **Allow**. Only to use an API key you made
+yourself, run `login --token` instead and paste the key.
 
 ```sh
-npx @pl4m/cli login --token     # paste the token when it waits for input
+npx @pl4m/cli login
 npx @pl4m/cli publish dist/
 ```
 
