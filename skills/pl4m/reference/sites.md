@@ -44,8 +44,13 @@ user with an unconfirmed email would be told to pay. Don't call
   claim the old name. `app.pl4m.com` links never change.
 - After a change, update `--owner <old>/…`, saved `/u/<old>/…` paths, and links
   between pages that use the full old address.
-- A free site stops at 10,000 requests a day or 100,000 a month: visitors see
-  "temporarily unavailable" until the next day or month. It has no custom domain.
+- **A name** has lowercase letters, digits and hyphens, up to 32 characters. A
+  new one can't have two hyphens in a row, or end in a hyphen plus five
+  characters shaped like a free address's ending, such as `dana-7k2q5`. Names
+  that already exist stay as they are.
+- On Free, past 10,000 requests a day or 100,000 a month across the account, the
+  site and its "Anyone with the link" pages show "temporarily unavailable" until
+  the next day or month. A free site has no custom domain.
 
 ## Who can read a page: its route's `audience`
 
