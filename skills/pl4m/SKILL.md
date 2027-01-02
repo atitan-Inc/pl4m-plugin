@@ -163,7 +163,7 @@ Details: [reference/sharing.md](reference/sharing.md).
   get an explicit yes, as for a mount. `unmount(path)` stops only that path;
   shares and other routes stay.
 
-Custom domains, the index, relative links:
+Site names, custom domains, index, relative links:
 [reference/sites.md](reference/sites.md).
 
 ## 7. Files on disk and multi-page sites

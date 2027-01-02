@@ -10,20 +10,42 @@ The flow in detail (pull, preview, check, dry runs, every conflict kind) is
 
 An owner's **site** is `https://<handle>.pl4m.site/`, and `list_site`
 reports it as `site.url` (absent until a handle is claimed). The one to give
-people is `site.address` ([Addresses](#addresses)). **Sites are a
-paid feature (Pro and Team).** Call `list_orgs` first. If
+people is `site.address` ([Addresses](#addresses)). **Every person has a site,
+on Free too; a team needs a paid plan for its own.** Call `list_orgs` first. If
 `may_enable_site` is false, the owner can't mount anything, so **stop at the
 one link**. To find out why, run `plan_mount` (it writes nothing) and read
 `refusal.code`:
 
 - `EMAIL_UNVERIFIED`: the account's email isn't confirmed. Tell the user to
   confirm it (free, one click in the app), then try again.
-- `QUOTA_EXCEEDED`, or anything else: the plan has no site. Tell the user
-  that a public site address needs Pro or Team.
+- `QUOTA_EXCEEDED`, or anything else: this owner has no site, e.g. a team
+  without a paid plan.
+  Tell the user what the refusal says.
 
 Don't guess it from the plan name: a plan never says `unverified`, so a
 user with an unconfirmed email would be told to pay. Don't call
 `mount_artifact` to find out either.
+
+## The site's name
+
+- **On Free** the address is a word the person chooses plus a short ending
+  Platform adds, like `dana-7k2q5.pl4m.site`. The word isn't reserved for them,
+  and nobody can choose the ending. **On Pro and Team** they choose the whole
+  name.
+- **The person picks the word or name, never you.** If `site.url` is absent,
+  ask them to choose it in the app, under Settings → Personal site (a team's:
+  its Settings → Site & domain). Pages already mounted become public with the
+  first address.
+- **Show the exact address before anything is published there**: the plan's
+  `address`, ending included. Never guess the ending.
+- **Never change a name yourself.** Ask the person to change it in
+  Settings. It can change once every 30 days. The old address leads to the new
+  one for 30 days, then stops; from 90 days after the change, somebody else can
+  claim the old name. `app.pl4m.com` links never change.
+- After a change, update `--owner <old>/…`, saved `/u/<old>/…` paths, and links
+  between pages that use the full old address.
+- A free site stops at 10,000 requests a day or 100,000 a month: visitors see
+  "temporarily unavailable" until the next day or month. It has no custom domain.
 
 ## Who can read a page: its route's `audience`
 
@@ -54,7 +76,8 @@ lists the workspaces inside one, and `owner_id` on the site tools picks one.
   With a workspace's `owner_id`, `site.section.base_path` (`list_site`) gives
   the prefix.
 - A plain member may only mount under `/u/<their-handle>/`. The rest is for
-  owners and admins.
+  owners and admins. A member whose own address is a free one (word plus
+  ending) has no section.
 
 ## Mount, unmount, move
 
@@ -72,7 +95,7 @@ lists the workspaces inside one, and `owner_id` on the site tools picks one.
   `requested_owner_id`, publish again into that workspace
   ([organising.md](organising.md#a-workspace-inside-a-team)) and mount the
   new page. Releasing a version doesn't take a page out of Drafts.
-- Mount refusals: `QUOTA_EXCEEDED` (no site on this plan: stop at the one
+- Mount refusals: `QUOTA_EXCEEDED` (this owner has no site: stop at the one
   link), `EMAIL_UNVERIFIED` (the user confirms their email),
   `ABSOLUTE_ASSET_PATH` (a root-absolute `src`/`href`, below),
   `MOUNT_CHECK_INCOMPLETE` (the pre-mount scan couldn't finish: a refusal,

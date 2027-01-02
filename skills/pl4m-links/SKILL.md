@@ -1,6 +1,6 @@
 ---
 name: pl4m-links
-description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and, on a plan with a site (Pro or Team), put it on the user's pl4m site once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
+description: Build a polished link-in-bio page (a Linktree-style page, but fully configurable) from a conversation, publish it with Platform (pl4m), and put it on the user's pl4m site (every person has one, on Free too) once they confirm. Use when the user wants a link page, link in bio, "linktree", profile/landing page with links, socials and buttons, a creator/business/portfolio card page, or wants to add, remove or reorder links on one they already have. Renders from one links.json (JSON Schema included) with four templates (minimal, creator, business, portfolio), themes, scheduled and pinned links, product, booking, FAQ, countdown, latest-post, hours and map blocks, and optional per-link click counts.
 ---
 
 # Link pages with pl4m
@@ -68,16 +68,16 @@ button styles, layouts and custom CSS/JS, and
 6. **Mounting on the site** follows the `pl4m` skill §6: read `list_orgs`
    (if `may_enable_site` is false, **stop at the one link** — run
    `plan_mount` only to read `refusal.code` for why), then `plan_mount`,
-   show the user the plan, and mount only after an explicit yes. The
-   L-specific choices:
+   show the user the plan, and mount only after an explicit yes. On Free the
+   site's address is a word the user picks plus an ending Platform adds: show
+   the exact address first. The L-specific choices:
    - Mount at `/links/` unless the user wants the page at `/`. The built-in
      index answers at `/` by default; a route mounted there wins over it, so
      to keep the index, use `/links` or move the index with
      `configure_index` (send every field).
    - After mounting, set `page.url` to the page's `address` in `list_site`,
      rebuild, and republish, so the canonical/og:url tags are right.
-7. **Hand over**: print the public URL (or the one link if not mounted, which is
-   always the case on Free), the
+7. **Hand over**: print the public URL (or the one link if not mounted), the
    artifact id, where `links.json` lives, and how to update ("tell me what to
    change; I'll edit links.json, rebuild and republish to the same artifact.
    The URL doesn't change").
