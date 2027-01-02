@@ -19,8 +19,9 @@ one link**. To find out why, run `plan_mount` (it writes nothing) and read
 - `EMAIL_UNVERIFIED`: the account's email isn't confirmed. Tell the user to
   confirm it (free, one click in the app), then try again.
 - `QUOTA_EXCEEDED`, or anything else: this owner has no site, e.g. a team
-  without a paid plan.
-  Tell the user what the refusal says.
+  without a paid plan. Tell the user what the refusal says. If a team stops
+  paying, its site goes offline and the team keeps its name. The site comes back
+  if the team subscribes again.
 
 Don't guess it from the plan name: a plan never says `unverified`, so a
 user with an unconfirmed email would be told to pay. Don't call
